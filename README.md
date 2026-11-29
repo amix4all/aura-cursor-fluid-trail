@@ -16,7 +16,7 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 
 1. Install [Windhawk](https://windhawk.net/).
 2. Open the Windhawk mod editor.
-3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail.cpp).
+3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp).
 4. Enable the mod and adjust the settings.
 
 ## Languages
