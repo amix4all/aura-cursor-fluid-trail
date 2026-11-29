@@ -15,6 +15,7 @@
 // @description:it-IT Aggiunge scie personalizzabili, effetti di clic e un puntatore neon animato originale.
 // @description:es-ES Añade rastros personalizables, efectos de clic y un puntero de neón animado original.
 // @version         2.10
+// @license         MIT
 // @author          amix4all
 // @github          https://github.com/amix4all
 // @homepage        https://www.instagram.com/bitsyflicks/
