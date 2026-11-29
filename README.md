@@ -2,6 +2,8 @@
 
 A customizable Windhawk mod that adds animated cursor trails, procedural click effects, and neon animated system cursors to Windows.
 
+Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
+
 ## Features
 
 - Customizable three-color neon trails
