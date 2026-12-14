@@ -9,7 +9,11 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 - Customizable three-color neon trails
 - Multiple trail styles
 - Click animations and particle effects
-- Animated pointer designs
+- Animated pointer designs with a transparent outline (optional soft tint or dark glass fill)
+- Darkwave neon default palette: magenta, ultraviolet and cyan
+- Ready-made color presets (Darkwave, Synthwave, Cyberpunk, Vaporwave, Aurora, Neon Fire, Ghost Ice) plus fully custom colors
+- Normal Windows cursor over taskbar and Alt+Tab previews, so the pointer never disappears
+- Automatic pause in fullscreen games and presentations
 - Support for `pt-BR`, `pt-PT`, French, German, Italian, and Spanish
 
 ## Installation
@@ -18,6 +22,27 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 2. Open the Windhawk mod editor.
 3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp).
 4. Enable the mod and adjust the settings.
+
+## What's new in 2.15
+
+- The mod is now a Windhawk tool mod: it runs in its own `windhawk.exe` process and Explorer only hosts one small window, so it no longer loads inside other programs.
+- Exiting from the tray, disabling the mod or killing the process always restores your real cursors, and nothing stays on screen after Exit.
+
+## What's new in 2.14
+
+- The mod now loads only in `explorer.exe` and no longer hooks `SetCursor` in other processes. Cursors that apps draw themselves are left alone.
+- Exiting from the tray menu or restarting Explorer always restores your real Windows cursors. The tray icon comes back after an Explorer restart.
+
+## What's new in 2.13
+
+- New **Color Preset** setting with 7 ready-made neon palettes. Choose **Custom** to keep using the three color pickers; presets never erase the colors you saved.
+
+## What's new in 2.12
+
+- Default colors are now a darkwave neon palette (`#FF2BD6`, `#7B2FFF`, `#00E5FF`). Colors you already saved are kept; reset them in the mod settings to try the new ones.
+- "Outline + rotating gradient" is transparent again. The new **Pointer Fill** setting offers Transparent (default), Soft color tint, or the previous Dark glass.
+- Fixed the pointer disappearing over taskbar thumbnails and Alt+Tab previews (**Native Cursor on Taskbar Previews**). The overlay is also excluded from Windows Peek.
+- New **Pause in Fullscreen Apps and Games** option: hides effects and gives the normal cursor back while a fullscreen game or presentation runs.
 
 ## Languages
 
