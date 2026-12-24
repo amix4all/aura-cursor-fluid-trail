@@ -1057,6 +1057,49 @@
     $description:de-DE: Zeiger, Leuchten und Spur pulsieren mit der Wiedergabe auf dem Standard-Audioausgang (nur der Lautstärkepegel wird gelesen, es wird nichts aufgenommen). Auch im Tray-Menü verfügbar.
     $description:it-IT: Il puntatore, il bagliore e la scia pulsano con ciò che viene riprodotto sull'uscita audio predefinita (si legge solo il livello del volume, non si registra nulla). Disponibile anche nel menu dell'icona nella barra.
     $description:es-ES: El puntero, su brillo y el rastro laten con lo que suene en la salida de audio predeterminada (solo se lee el nivel de volumen, no se graba nada). También disponible en el menú del icono de la bandeja.
+  - MusicStyle: both
+    $name: Reaction style
+    $name:pt-PT: Estilo da reação
+    $name:pt-BR: Estilo da reação
+    $name:fr-FR: Style de réaction
+    $name:de-DE: Reaktionsstil
+    $name:it-IT: Stile di reazione
+    $name:es-ES: Estilo de reacción
+    $description: Pulse = the pointer grows and glows with the beat. Visualizer = the lines of the pointer vibrate like an audio spectrum (Galaxy design; the Classic design uses the pulse). Both combines them. The visualizer analyses the sound playing on your default output in memory only; nothing is recorded, saved or sent.
+    $description:pt-PT: Pulso = o ponteiro cresce e brilha ao ritmo. Visualizador = as linhas do ponteiro vibram como um espetro de áudio (design Galaxy; o design Clássico usa o pulso). Ambos combina os dois. O visualizador analisa o som da saída predefinida apenas em memória; nada é gravado, guardado nem enviado.
+    $description:pt-BR: Pulso = o ponteiro cresce e brilha no ritmo. Visualizador = as linhas do ponteiro vibram como um espectro de áudio (design Galaxy; o design Clássico usa o pulso). Ambos combina os dois. O visualizador analisa o som da saída padrão apenas na memória; nada é gravado, salvo nem enviado.
+    $description:fr-FR: Impulsion = le pointeur grossit et brille avec le rythme. Visualiseur = les lignes du pointeur vibrent comme un spectre audio (design Galaxy ; le design Classique utilise l'impulsion). Les deux combine les deux. Le visualiseur analyse le son de la sortie par défaut en mémoire uniquement ; rien n'est enregistré, sauvegardé ni envoyé.
+    $description:de-DE: Puls = der Zeiger wächst und leuchtet im Takt. Visualizer = die Linien des Zeigers vibrieren wie ein Audiospektrum (Galaxy-Design; das klassische Design nutzt den Puls). Beides kombiniert beide. Der Visualizer analysiert den Ton des Standardausgangs nur im Arbeitsspeicher; nichts wird aufgenommen, gespeichert oder gesendet.
+    $description:it-IT: Impulso = il puntatore cresce e brilla a ritmo. Visualizzatore = le linee del puntatore vibrano come uno spettro audio (design Galaxy; il design Classico usa l'impulso). Entrambi li combina. Il visualizzatore analizza il suono dell'uscita predefinita solo in memoria; nulla viene registrato, salvato o inviato.
+    $description:es-ES: Pulso = el puntero crece y brilla con el ritmo. Visualizador = las líneas del puntero vibran como un espectro de audio (diseño Galaxy; el diseño Clásico usa el pulso). Ambos combina los dos. El visualizador analiza el sonido de la salida predeterminada solo en memoria; nada se graba, guarda ni envía.
+    $options:
+    - pulse: Pulse
+    - visualizer: Visualizer
+    - both: Both
+    $options:pt-PT:
+    - pulse: Pulso
+    - visualizer: Visualizador
+    - both: Ambos
+    $options:pt-BR:
+    - pulse: Pulso
+    - visualizer: Visualizador
+    - both: Ambos
+    $options:fr-FR:
+    - pulse: Impulsion
+    - visualizer: Visualiseur
+    - both: Les deux
+    $options:de-DE:
+    - pulse: Puls
+    - visualizer: Visualizer
+    - both: Beides
+    $options:it-IT:
+    - pulse: Impulso
+    - visualizer: Visualizzatore
+    - both: Entrambi
+    $options:es-ES:
+    - pulse: Pulso
+    - visualizer: Visualizador
+    - both: Ambos
   - MusicStrength: 100
     $name: Pulse strength
     $name:pt-PT: Intensidade da pulsação
@@ -1389,7 +1432,7 @@ pointer and the effects always share the same colors.
 Credits: splitting the work into a tool process plus a small band window in Explorer follows the design of the Simple Cursor Trail mod (MIT license).
 
 Smart extras (each one has its own on/off setting, grouped in the mod settings):
-- Music reaction: the pointer, its glow and the trail pulse with the audio that is playing (only the loudness level of the default output is read; nothing is recorded). It can also be toggled from the tray menu.
+- Music reaction: the pointer, its glow and the trail pulse with the audio that is playing (only the loudness level of the default output is read; nothing is recorded). It can also be toggled from the tray menu. Choose Pulse, Visualizer (the lines of the pointer vibrate like an audio spectrum) or Both.
 - File type label: a small neon pill with the extension (for example PNG) or type appears next to the cursor over files in File Explorer, the desktop and file dialogs.
 - Caps Lock badge: a CAPS pill shows next to the cursor while Caps Lock is on.
 - Shake to find: shake the mouse quickly and the pointer briefly grows with pulse rings.
@@ -1448,7 +1491,7 @@ por isso o ponteiro e os efeitos partilham sempre as mesmas cores.
 Créditos: a divisão em processo próprio mais uma pequena janela no Explorer segue o desenho do mod Simple Cursor Trail (licença MIT).
 
 Extras inteligentes (cada um com a sua opção de ligar/desligar, agrupados nas definições do mod):
-- Reação à música: o ponteiro, o brilho e o rasto pulsam com o áudio que está a tocar (só é lido o nível de volume da saída predefinida; nada é gravado). Também se liga/desliga no menu da bandeja.
+- Reação à música: o ponteiro, o brilho e o rasto pulsam com o áudio que está a tocar (só é lido o nível de volume da saída predefinida; nada é gravado). Também se liga/desliga no menu da bandeja. Escolhe Pulso, Visualizador (as linhas do ponteiro vibram como um espetro de áudio) ou Ambos.
 - Etiqueta do tipo de ficheiro: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre ficheiros no Explorador de Ficheiros, no ambiente de trabalho e em janelas de ficheiros.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Abanar para encontrar: abana o rato rapidamente e o ponteiro cresce por instantes com anéis de pulso.
@@ -1494,7 +1537,7 @@ por isso o ponteiro e os efeitos partilham sempre as mesmas cores.
 Créditos: a divisão em processo próprio mais uma pequena janela no Explorer segue o desenho do mod Simple Cursor Trail (licença MIT).
 
 Extras inteligentes (cada um com sua própria opção de ligar/desligar, agrupados nas configurações do mod):
-- Reação à música: o ponteiro, o brilho e o rastro pulsam com o áudio que está tocando (só o nível de volume da saída padrão é lido; nada é gravado). Também liga/desliga no menu da bandeja.
+- Reação à música: o ponteiro, o brilho e o rastro pulsam com o áudio que está tocando (só o nível de volume da saída padrão é lido; nada é gravado). Também liga/desliga no menu da bandeja. Escolha Pulso, Visualizador (as linhas do ponteiro vibram como um espectro de áudio) ou Ambos.
 - Etiqueta do tipo de arquivo: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre arquivos no Explorador de Arquivos, na área de trabalho e em janelas de arquivos.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Balançar para encontrar: balance o mouse rapidamente e o ponteiro cresce por instantes com anéis de pulso.
@@ -1544,7 +1587,7 @@ clic et des palettes prêtes à l'emploi.
 Crédits : la séparation en un processus dédié et une petite fenêtre dans Explorer s'inspire du mod Simple Cursor Trail (licence MIT).
 
 Extras intelligents (chacun avec son propre réglage, regroupés dans les paramètres du mod) :
-- Réaction à la musique : le pointeur, sa lueur et la traînée pulsent avec l'audio en cours (seul le niveau sonore de la sortie par défaut est lu ; rien n'est enregistré). Aussi activable depuis le menu de la zone de notification.
+- Réaction à la musique : le pointeur, sa lueur et la traînée pulsent avec l'audio en cours (seul le niveau sonore de la sortie par défaut est lu ; rien n'est enregistré). Aussi activable depuis le menu de la zone de notification. Choisissez Impulsion, Visualiseur (les lignes du pointeur vibrent comme un spectre audio) ou Les deux.
 - Étiquette du type de fichier : une petite pastille néon avec l'extension (par exemple PNG) ou le type apparaît près du curseur sur les fichiers dans l'Explorateur, le Bureau et les boîtes de dialogue.
 - Indicateur Verr. Maj : une pastille CAPS s'affiche près du curseur tant que Verr. Maj est actif.
 - Secouer pour retrouver : secouez la souris et le pointeur grossit brièvement avec des anneaux d'impulsion.
@@ -1592,7 +1635,7 @@ Farbpaletten in einem Mod.
 Danksagung: Die Aufteilung in einen eigenen Prozess und ein kleines Fenster in Explorer folgt dem Design des Mods Simple Cursor Trail (MIT-Lizenz).
 
 Intelligente Extras (jedes mit eigenem Schalter, in den Mod-Einstellungen gruppiert):
-- Musikreaktion: Zeiger, Leuchten und Spur pulsieren mit der laufenden Wiedergabe (nur der Lautstärkepegel des Standardausgangs wird gelesen; es wird nichts aufgenommen). Auch im Tray-Menü schaltbar.
+- Musikreaktion: Zeiger, Leuchten und Spur pulsieren mit der laufenden Wiedergabe (nur der Lautstärkepegel des Standardausgangs wird gelesen; es wird nichts aufgenommen). Auch im Tray-Menü schaltbar. Wählbar: Puls, Visualizer (die Linien des Zeigers vibrieren wie ein Audiospektrum) oder Beides.
 - Dateityp-Beschriftung: Eine kleine Neon-Pille mit der Erweiterung (z. B. PNG) oder dem Typ erscheint neben dem Cursor über Dateien im Explorer, auf dem Desktop und in Dateidialogen.
 - Feststelltaste-Anzeige: Eine CAPS-Pille erscheint neben dem Cursor, solange die Feststelltaste aktiv ist.
 - Schütteln zum Finden: Schnelles Schütteln der Maus lässt den Zeiger kurz mit Impulsringen wachsen.
@@ -1640,7 +1683,7 @@ tavolozze pronte.
 Crediti: la divisione in un processo dedicato e una piccola finestra in Explorer segue il design del mod Simple Cursor Trail (licenza MIT).
 
 Extra intelligenti (ognuno con la propria opzione, raggruppati nelle impostazioni del mod):
-- Reazione alla musica: puntatore, bagliore e scia pulsano con l'audio in riproduzione (si legge solo il livello del volume dell'uscita predefinita; non si registra nulla). Attivabile anche dal menu della barra.
+- Reazione alla musica: puntatore, bagliore e scia pulsano con l'audio in riproduzione (si legge solo il livello del volume dell'uscita predefinita; non si registra nulla). Attivabile anche dal menu della barra. Scegli Impulso, Visualizzatore (le linee del puntatore vibrano come uno spettro audio) o Entrambi.
 - Etichetta del tipo di file: una piccola pillola neon con l'estensione (ad es. PNG) o il tipo compare accanto al cursore sui file in Esplora file, sul desktop e nelle finestre di dialogo.
 - Badge Bloc Maiusc: una pillola CAPS compare accanto al cursore finché Bloc Maiusc è attivo.
 - Scuoti per trovare: scuotendo rapidamente il mouse il puntatore si ingrandisce un attimo con anelli di impulso.
@@ -1688,7 +1731,7 @@ listas para usar.
 Créditos: la división en un proceso propio y una pequeña ventana en Explorer sigue el diseño del mod Simple Cursor Trail (licencia MIT).
 
 Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del mod):
-- Reacción a la música: el puntero, su brillo y el rastro laten con el audio que suena (solo se lee el nivel de volumen de la salida predeterminada; no se graba nada). También se activa desde el menú de la bandeja.
+- Reacción a la música: el puntero, su brillo y el rastro laten con el audio que suena (solo se lee el nivel de volumen de la salida predeterminada; no se graba nada). También se activa desde el menú de la bandeja. Elige Pulso, Visualizador (las líneas del puntero vibran como un espectro de audio) o Ambos.
 - Etiqueta del tipo de archivo: una pequeña píldora neón con la extensión (por ejemplo PNG) o el tipo aparece junto al cursor sobre archivos en el Explorador, el escritorio y los cuadros de diálogo.
 - Insignia de Bloq Mayús: una píldora CAPS aparece junto al cursor mientras Bloq Mayús está activado.
 - Agitar para encontrar: agita el ratón rápidamente y el puntero crece un instante con anillos de pulso.
@@ -1702,6 +1745,8 @@ Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del
 #include <windows.h>
 #include <shellapi.h>
 #include <dwmapi.h>
+#include <mmsystem.h>
+#include <mmreg.h>
 #include <mmdeviceapi.h>
 #include <uiautomationclient.h>
 #include <windhawk_utils.h>
@@ -1831,6 +1876,7 @@ struct Settings {
 
     int colorSpeed = 100;
     bool musicReactive = true;
+    int musicStyle = 2;   // MusicStyle enum
     int musicStrength = 100;
     bool fileTypeLabel = true;
     bool capsLockBadge = true;
@@ -2161,6 +2207,8 @@ bool IsShellCursorContextAtPoint(POINT point) {
     return false;
 }
 
+enum MusicStyle { kMusicStylePulse = 0, kMusicStyleVisualizer, kMusicStyleBoth };
+
 enum SeasonTheme {
     kSeasonOff = 0,
     kSeasonAuto,
@@ -2359,6 +2407,15 @@ Settings ReadSettings() {
     settings.pauseInFullscreen = Wh_GetIntSetting(L"behavior.PauseInFullscreen") != 0;
     settings.colorSpeed = std::clamp(Wh_GetIntSetting(L"colors.ColorSpeed"), 0, 300);
     settings.musicReactive = Wh_GetIntSetting(L"music.MusicReactive") != 0;
+    {
+        const auto styleSetting =
+            WindhawkUtils::StringSetting::make(L"music.MusicStyle");
+        PCWSTR style = styleSetting.get();
+        settings.musicStyle = style && lstrcmpiW(style, L"pulse") == 0
+            ? kMusicStylePulse
+            : (style && lstrcmpiW(style, L"visualizer") == 0
+                   ? kMusicStyleVisualizer : kMusicStyleBoth);
+    }
     settings.musicStrength = std::clamp(
         Wh_GetIntSetting(L"music.MusicStrength"), 20, 250);
     settings.fileTypeLabel = Wh_GetIntSetting(L"tools.FileTypeLabel") != 0;
@@ -2824,6 +2881,10 @@ struct NeonCanvas {
     }
 };
 
+constexpr int kVizBands = 12;
+float g_vizBands[kVizBands] = {};  // 0..1 per frequency band (visualizer)
+float g_vizAmount = 0.0f;          // 0 = lines do not vibrate
+
 struct GalaxyPainter {
     NeonCanvas& cv;
     float s;     // pixels per unit
@@ -2841,7 +2902,29 @@ struct GalaxyPainter {
         const size_t n = unit.size();
         if (n < 2) return;
         std::vector<Vec2> px(n);
-        for (size_t i = 0; i < n; ++i) px[i] = X(unit[i]);
+        for (size_t i = 0; i < n; ++i) {
+            Vec2 q = unit[i];
+            if (g_vizAmount > 0.001f) {
+                // Audio visualizer: shake every point sideways, each stretch
+                // of the outline follows a different frequency band.
+                const Vec2 before = unit[closed ? (i + n - 1) % n : (i > 0 ? i - 1 : i)];
+                const Vec2 after = unit[closed ? (i + 1) % n : (i + 1 < n ? i + 1 : i)];
+                const float tx = after.x - before.x, ty = after.y - before.y;
+                const float tl = std::sqrt(tx * tx + ty * ty);
+                if (tl > 1e-4f) {
+                    const float u = static_cast<float>(i) / static_cast<float>(n);
+                    const float pos = u * (kVizBands - 1);
+                    const int b0 = std::min(kVizBands - 2, static_cast<int>(pos));
+                    const float level = g_vizBands[b0] +
+                        (g_vizBands[b0 + 1] - g_vizBands[b0]) * (pos - b0);
+                    const float wobble = std::sin(tm * 46.0f + u * 55.0f + i * 1.9f);
+                    const float amplitude = g_vizAmount * level * 2.4f * wobble;
+                    q.x += -ty / tl * amplitude;
+                    q.y += tx / tl * amplitude;
+                }
+            }
+            px[i] = X(q);
+        }
         const size_t segs = closed ? n : n - 1;
         std::vector<float> cum(segs + 1, 0.0f);
         for (size_t i = 0; i < segs; ++i) {
@@ -3966,9 +4049,20 @@ bool AcquireMeter() {
     return true;
 }
 
+void UpdateVisualizer(bool wanted, float amount, float elapsed);
+
 void UpdateMusic(const Settings& settings, float elapsed) {
     float target = 0.0f;
-    if (settings.musicReactive && g_enabled && !g_fullscreenPaused) {
+    const bool active = settings.musicReactive && g_enabled && !g_fullscreenPaused;
+    const bool galaxy = settings.cursorDesign == kCursorDesignGalaxy;
+    // The vibrating outline only exists for the Galaxy design; the Classic
+    // design falls back to the pulse.
+    const bool wantViz = active && galaxy && settings.useAnimatedCursors &&
+                         settings.musicStyle != kMusicStylePulse;
+    const bool wantPulse = active &&
+        (settings.musicStyle != kMusicStyleVisualizer || !galaxy);
+    UpdateVisualizer(wantViz, settings.musicStrength / 100.0f, elapsed);
+    if (wantPulse) {
         const DWORD now = GetTickCount();
         // The default output device can change: look it up again now and then.
         if (g_meter && now - g_meterAcquiredTick > 15000) ReleaseMeter();
@@ -3995,6 +4089,194 @@ void UpdateMusic(const Settings& settings, float elapsed) {
                        std::min(1.0f, rate * elapsed);
     g_pulse = std::clamp(
         g_musicEnvelope * settings.musicStrength / 100.0f, 0.0f, 1.0f);
+}
+
+// ---- Audio visualizer: loopback capture + Goertzel spectrum ----
+// Only used to compute 12 loudness bands in memory; nothing is stored or sent.
+struct AuraAudioClient : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE Initialize(
+        int shareMode, DWORD streamFlags, LONGLONG bufferDuration,
+        LONGLONG periodicity, const WAVEFORMATEX* format, LPCGUID session) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetBufferSize(UINT32* frames) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetStreamLatency(LONGLONG* latency) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetCurrentPadding(UINT32* padding) = 0;
+    virtual HRESULT STDMETHODCALLTYPE IsFormatSupported(
+        int shareMode, const WAVEFORMATEX* format, WAVEFORMATEX** closest) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMixFormat(WAVEFORMATEX** format) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetDevicePeriod(LONGLONG* defaultPeriod,
+                                                      LONGLONG* minimumPeriod) = 0;
+    virtual HRESULT STDMETHODCALLTYPE Start() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Stop() = 0;
+    virtual HRESULT STDMETHODCALLTYPE Reset() = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetEventHandle(HANDLE event) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetService(REFIID riid, void** service) = 0;
+};
+struct AuraCaptureClient : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE GetBuffer(BYTE** data, UINT32* frames,
+                                                DWORD* flags, UINT64* devicePosition,
+                                                UINT64* qpcPosition) = 0;
+    virtual HRESULT STDMETHODCALLTYPE ReleaseBuffer(UINT32 frames) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetNextPacketSize(UINT32* frames) = 0;
+};
+const GUID kIidIAudioClient =
+    {0x1CB9AD4C, 0xDBFA, 0x4C32, {0xB1, 0x78, 0xC2, 0xF5, 0x68, 0xA7, 0x03, 0xB2}};
+const GUID kIidIAudioCaptureClient =
+    {0xC8ADBD64, 0xE71E, 0x48A0, {0xA4, 0xDE, 0x18, 0x5C, 0x39, 0x5C, 0xD3, 0x17}};
+
+constexpr int kVizN = 1024;
+constexpr int kVizRing = 2048;
+AuraAudioClient* g_capClient = nullptr;
+AuraCaptureClient* g_capture = nullptr;
+DWORD g_capTryTick = 0;
+DWORD g_capAcquiredTick = 0;
+int g_capChannels = 2;
+int g_capRate = 48000;
+bool g_capFloat = true;
+int g_capBits = 32;
+float g_ring[kVizRing];
+unsigned g_ringPos = 0;
+float g_vizRaw[kVizBands];
+float g_vizReference = 0.02f;
+
+void ReleaseCapture() {
+    if (g_capClient) g_capClient->Stop();
+    if (g_capture) { g_capture->Release(); g_capture = nullptr; }
+    if (g_capClient) { g_capClient->Release(); g_capClient = nullptr; }
+}
+
+bool AcquireCapture() {
+    ReleaseCapture();
+    IMMDeviceEnumerator* enumerator = nullptr;
+    if (FAILED(CoCreateInstance(kClsidMMDeviceEnumerator, nullptr, CLSCTX_ALL,
+                                kIidIMMDeviceEnumerator,
+                                reinterpret_cast<void**>(&enumerator))) ||
+        !enumerator) {
+        return false;
+    }
+    IMMDevice* device = nullptr;
+    HRESULT hr = enumerator->GetDefaultAudioEndpoint(eRender, eMultimedia, &device);
+    enumerator->Release();
+    if (FAILED(hr) || !device) return false;
+    hr = device->Activate(kIidIAudioClient, CLSCTX_ALL, nullptr,
+                          reinterpret_cast<void**>(&g_capClient));
+    device->Release();
+    if (FAILED(hr) || !g_capClient) { g_capClient = nullptr; return false; }
+    WAVEFORMATEX* format = nullptr;
+    if (FAILED(g_capClient->GetMixFormat(&format)) || !format) {
+        ReleaseCapture();
+        return false;
+    }
+    g_capChannels = std::max<int>(1, format->nChannels);
+    g_capRate = static_cast<int>(format->nSamplesPerSec);
+    g_capBits = format->wBitsPerSample;
+    bool isFloat = format->wFormatTag == 3;
+    if (format->wFormatTag == 0xFFFE && format->cbSize >= 22) {
+        const DWORD subFormat =
+            *reinterpret_cast<const DWORD*>(reinterpret_cast<const BYTE*>(format) + 24);
+        isFloat = subFormat == 3;
+    }
+    g_capFloat = isFloat;
+    const bool supported = (isFloat && g_capBits == 32) || (!isFloat && g_capBits == 16);
+    constexpr DWORD kLoopback = 0x00020000;
+    hr = supported ? g_capClient->Initialize(0, kLoopback, 1000000, 0, format, nullptr)
+                   : E_FAIL;
+    CoTaskMemFree(format);
+    if (FAILED(hr) ||
+        FAILED(g_capClient->GetService(kIidIAudioCaptureClient,
+                                       reinterpret_cast<void**>(&g_capture))) ||
+        !g_capture || FAILED(g_capClient->Start())) {
+        ReleaseCapture();
+        return false;
+    }
+    g_capAcquiredTick = GetTickCount();
+    return true;
+}
+
+// Reads pending loopback packets into the ring buffer.
+bool PumpCapture() {
+    if (!g_capture) return false;
+    UINT32 packet = 0;
+    bool got = false;
+    int guard = 0;
+    while (guard++ < 16 && SUCCEEDED(g_capture->GetNextPacketSize(&packet)) && packet > 0) {
+        BYTE* data = nullptr;
+        UINT32 frames = 0;
+        DWORD flags = 0;
+        if (FAILED(g_capture->GetBuffer(&data, &frames, &flags, nullptr, nullptr))) break;
+        for (UINT32 f = 0; f < frames; ++f) {
+            float mono = 0.0f;
+            if (!(flags & 0x2) && data) {
+                for (int c = 0; c < g_capChannels; ++c) {
+                    const size_t index = static_cast<size_t>(f) * g_capChannels + c;
+                    mono += g_capFloat
+                        ? reinterpret_cast<const float*>(data)[index]
+                        : reinterpret_cast<const short*>(data)[index] / 32768.0f;
+                }
+                mono /= g_capChannels;
+            }
+            g_ring[g_ringPos++ % kVizRing] = mono;
+        }
+        g_capture->ReleaseBuffer(frames);
+        got = true;
+    }
+    return got;
+}
+
+void ComputeBands() {
+    static const float centers[kVizBands] = {
+        45, 70, 105, 160, 240, 360, 540, 800, 1250, 2000, 3200, 5200};
+    static float window[kVizN];
+    static bool windowReady = false;
+    if (!windowReady) {
+        for (int i = 0; i < kVizN; ++i) {
+            window[i] = 0.5f - 0.5f * std::cos(6.2831853f * i / (kVizN - 1));
+        }
+        windowReady = true;
+    }
+    float samples[kVizN];
+    for (int i = 0; i < kVizN; ++i) {
+        samples[i] = g_ring[(g_ringPos + kVizRing - kVizN + i) % kVizRing] * window[i];
+    }
+    float peak = 0.0f;
+    for (int b = 0; b < kVizBands; ++b) {
+        const float coeff = 2.0f * std::cos(6.2831853f * centers[b] / g_capRate);
+        float s1 = 0.0f, s2 = 0.0f;
+        for (int i = 0; i < kVizN; ++i) {
+            const float s0 = samples[i] + coeff * s1 - s2;
+            s2 = s1;
+            s1 = s0;
+        }
+        const float power = std::max(0.0f, s1 * s1 + s2 * s2 - coeff * s1 * s2);
+        // gentle high-frequency tilt so treble moves as much as bass
+        g_vizRaw[b] = std::sqrt(power) / (kVizN * 0.25f) * (1.0f + b * 0.22f);
+        peak = std::max(peak, g_vizRaw[b]);
+    }
+    g_vizReference = std::max(0.02f, g_vizReference * 0.995f);
+    g_vizReference = std::max(g_vizReference, peak);
+}
+
+void UpdateVisualizer(bool wanted, float amount, float elapsed) {
+    bool fresh = false;
+    if (wanted) {
+        const DWORD now = GetTickCount();
+        if (g_capClient && now - g_capAcquiredTick > 15000) ReleaseCapture();
+        if (!g_capClient && now - g_capTryTick > 2000) {
+            g_capTryTick = now;
+            AcquireCapture();
+        }
+        fresh = PumpCapture();
+        if (fresh) ComputeBands();
+    } else if (g_capClient) {
+        ReleaseCapture();
+    }
+    for (int b = 0; b < kVizBands; ++b) {
+        const float target = (wanted && fresh)
+            ? std::clamp(std::sqrt(g_vizRaw[b] / g_vizReference), 0.0f, 1.0f)
+            : 0.0f;
+        const float rate = target > g_vizBands[b] ? 40.0f : 9.0f;
+        g_vizBands[b] += (target - g_vizBands[b]) * std::min(1.0f, rate * elapsed);
+    }
+    g_vizAmount = wanted ? std::min(1.6f, amount) : 0.0f;
 }
 
 // ---- Shake to find ----
@@ -5441,6 +5723,7 @@ DWORD WINAPI OverlayThread(void*) {
     }
     StopUiaThread();
     ReleaseMeter();
+    ReleaseCapture();
     if (g_tray.hIcon) DestroyIcon(g_tray.hIcon);
     g_tray.hIcon = nullptr;
     UnregisterClassW(kWindowClass, wc.hInstance);
