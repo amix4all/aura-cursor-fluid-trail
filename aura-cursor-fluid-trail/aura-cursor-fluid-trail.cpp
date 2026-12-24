@@ -1178,6 +1178,164 @@
   $name:de-DE: Intelligente Cursor-Helfer
   $name:it-IT: Aiuti intelligenti del cursore
   $name:es-ES: Ayudas inteligentes del cursor
+- info:
+  - KeysBadge: true
+    $name: Held keys badge
+    $name:pt-PT: Aviso de teclas premidas
+    $name:pt-BR: Aviso de teclas pressionadas
+    $name:fr-FR: Touches maintenues
+    $name:de-DE: Gedrückte Tasten
+    $name:it-IT: Tasti premuti
+    $name:es-ES: Teclas pulsadas
+    $description: Shows Ctrl, Shift, Alt or Win next to the cursor while you hold them for a moment.
+    $description:pt-PT: Mostra Ctrl, Shift, Alt ou Win junto ao cursor enquanto as manténs premidas por instantes.
+    $description:pt-BR: Mostra Ctrl, Shift, Alt ou Win junto ao cursor enquanto você as mantém pressionadas por instantes.
+    $description:fr-FR: Affiche Ctrl, Maj, Alt ou Win près du curseur tant que vous les maintenez un instant.
+    $description:de-DE: Zeigt Strg, Umschalt, Alt oder Win neben dem Cursor, solange sie kurz gehalten werden.
+    $description:it-IT: Mostra Ctrl, Maiusc, Alt o Win accanto al cursore finché li tieni premuti per un attimo.
+    $description:es-ES: Muestra Ctrl, Mayús, Alt o Win junto al cursor mientras las mantienes pulsadas un instante.
+  - LayoutBadge: true
+    $name: Keyboard layout badge
+    $name:pt-PT: Aviso do idioma do teclado
+    $name:pt-BR: Aviso do idioma do teclado
+    $name:fr-FR: Langue du clavier
+    $name:de-DE: Tastaturlayout-Anzeige
+    $name:it-IT: Lingua della tastiera
+    $name:es-ES: Idioma del teclado
+    $description: Shows the keyboard language (PT, EN...) next to the cursor for a moment when it changes.
+    $description:pt-PT: Mostra o idioma do teclado (PT, EN...) junto ao cursor por instantes quando muda.
+    $description:pt-BR: Mostra o idioma do teclado (PT, EN...) junto ao cursor por instantes quando muda.
+    $description:fr-FR: Affiche la langue du clavier (PT, EN...) près du curseur un instant quand elle change.
+    $description:de-DE: Zeigt die Tastatursprache (PT, EN...) kurz neben dem Cursor, wenn sie wechselt.
+    $description:it-IT: Mostra la lingua della tastiera (PT, EN...) accanto al cursore per un attimo quando cambia.
+    $description:es-ES: Muestra el idioma del teclado (PT, EN...) junto al cursor un instante cuando cambia.
+  - DragBadge: true
+    $name: Drag operation badge
+    $name:pt-PT: Aviso de copiar/mover ao arrastar
+    $name:pt-BR: Aviso de copiar/mover ao arrastar
+    $name:fr-FR: Opération de glisser
+    $name:de-DE: Ziehen-Aktion
+    $name:it-IT: Operazione di trascinamento
+    $name:es-ES: Operación de arrastre
+    $description: While dragging files, shows Copy (Ctrl), Move (Shift) or Link (Alt).
+    $description:pt-PT: Ao arrastar ficheiros, mostra Copiar (Ctrl), Mover (Shift) ou Atalho (Alt).
+    $description:pt-BR: Ao arrastar arquivos, mostra Copiar (Ctrl), Mover (Shift) ou Atalho (Alt).
+    $description:fr-FR: Pendant le glissement de fichiers, affiche Copier (Ctrl), Déplacer (Maj) ou Lien (Alt).
+    $description:de-DE: "Beim Ziehen von Dateien: Kopieren (Strg), Verschieben (Umschalt) oder Verknüpfen (Alt)."
+    $description:it-IT: Durante il trascinamento dei file mostra Copia (Ctrl), Sposta (Maiusc) o Collega (Alt).
+    $description:es-ES: Al arrastrar archivos muestra Copiar (Ctrl), Mover (Mayús) o Vincular (Alt).
+  - HungBadge: true
+    $name: Not responding warning
+    $name:pt-PT: Aviso de programa sem resposta
+    $name:pt-BR: Aviso de programa sem resposta
+    $name:fr-FR: Alerte de programme bloqué
+    $name:de-DE: Warnung bei hängendem Programm
+    $name:it-IT: Avviso programma bloccato
+    $name:es-ES: Aviso de programa sin respuesta
+    $description: Warns when the window under the cursor is frozen, before you click it.
+    $description:pt-PT: Avisa quando a janela debaixo do cursor está bloqueada, antes de clicares nela.
+    $description:pt-BR: Avisa quando a janela sob o cursor está travada, antes de você clicar nela.
+    $description:fr-FR: Avertit quand la fenêtre sous le curseur est figée, avant de cliquer dessus.
+    $description:de-DE: Warnt, wenn das Fenster unter dem Cursor eingefroren ist, bevor Sie klicken.
+    $description:it-IT: Avvisa quando la finestra sotto il cursore è bloccata, prima di fare clic.
+    $description:es-ES: Avisa cuando la ventana bajo el cursor está congelada, antes de hacer clic.
+  - ResizeBadge: true
+    $name: Window size while resizing
+    $name:pt-PT: Tamanho da janela ao redimensionar
+    $name:pt-BR: Tamanho da janela ao redimensionar
+    $name:fr-FR: Taille de la fenêtre au redimensionnement
+    $name:de-DE: Fenstergröße beim Ändern
+    $name:it-IT: Dimensione finestra durante il ridimensionamento
+    $name:es-ES: Tamaño de la ventana al redimensionar
+    $description: Shows the width and height in pixels while you resize a window.
+    $description:pt-PT: Mostra a largura e a altura em pixéis enquanto redimensionas uma janela.
+    $description:pt-BR: Mostra a largura e a altura em pixels enquanto você redimensiona uma janela.
+    $description:fr-FR: Affiche la largeur et la hauteur en pixels pendant le redimensionnement.
+    $description:de-DE: Zeigt Breite und Höhe in Pixeln, während Sie ein Fenster in der Größe ändern.
+    $description:it-IT: Mostra larghezza e altezza in pixel mentre ridimensioni una finestra.
+    $description:es-ES: Muestra el ancho y el alto en píxeles mientras redimensionas una ventana.
+  - ClickBadge: true
+    $name: Click counter
+    $name:pt-PT: Contador de cliques
+    $name:pt-BR: Contador de cliques
+    $name:fr-FR: Compteur de clics
+    $name:de-DE: Klickzähler
+    $name:it-IT: Contatore di clic
+    $name:es-ES: Contador de clics
+    $description: Shows x2 or x3 on double and triple clicks.
+    $description:pt-PT: Mostra x2 ou x3 nos cliques duplos e triplos.
+    $description:pt-BR: Mostra x2 ou x3 nos cliques duplos e triplos.
+    $description:fr-FR: Affiche x2 ou x3 pour les doubles et triples clics.
+    $description:de-DE: Zeigt x2 oder x3 bei Doppel- und Dreifachklicks.
+    $description:it-IT: Mostra x2 o x3 per doppi e tripli clic.
+    $description:es-ES: Muestra x2 o x3 en dobles y triples clics.
+  - MonitorBadge: true
+    $name: Monitor badge
+    $name:pt-PT: Aviso do ecrã
+    $name:pt-BR: Aviso do monitor
+    $name:fr-FR: Indicateur d'écran
+    $name:de-DE: Monitoranzeige
+    $name:it-IT: Indicatore del monitor
+    $name:es-ES: Indicador de monitor
+    $description: Shows the monitor number and resolution when the cursor moves to another monitor.
+    $description:pt-PT: Mostra o número e a resolução do ecrã quando o cursor passa para outro ecrã.
+    $description:pt-BR: Mostra o número e a resolução do monitor quando o cursor passa para outro monitor.
+    $description:fr-FR: Affiche le numéro et la résolution de l'écran quand le curseur passe à un autre écran.
+    $description:de-DE: Zeigt Nummer und Auflösung des Monitors, wenn der Cursor auf einen anderen Monitor wechselt.
+    $description:it-IT: Mostra numero e risoluzione del monitor quando il cursore passa a un altro monitor.
+    $description:es-ES: Muestra el número y la resolución del monitor cuando el cursor pasa a otro monitor.
+  - AppInfoBadge: true
+    $name: App and control info (Ctrl+Shift)
+    $name:pt-PT: Informação da app e do controlo (Ctrl+Shift)
+    $name:pt-BR: Informação do app e do controle (Ctrl+Shift)
+    $name:fr-FR: Infos app et contrôle (Ctrl+Maj)
+    $name:de-DE: App- und Steuerelement-Info (Strg+Umschalt)
+    $name:it-IT: Info app e controllo (Ctrl+Maiusc)
+    $name:es-ES: Info de app y control (Ctrl+Mayús)
+    $description: Hold Ctrl+Shift to see the program and the kind of control (button, link, text box...) under the cursor.
+    $description:pt-PT: Mantém Ctrl+Shift para ver o programa e o tipo de controlo (botão, ligação, caixa de texto...) debaixo do cursor.
+    $description:pt-BR: Mantenha Ctrl+Shift para ver o programa e o tipo de controle (botão, link, caixa de texto...) sob o cursor.
+    $description:fr-FR: Maintenez Ctrl+Maj pour voir le programme et le type de contrôle (bouton, lien, zone de texte...) sous le curseur.
+    $description:de-DE: Halten Sie Strg+Umschalt, um Programm und Steuerelementtyp (Schaltfläche, Link, Textfeld...) unter dem Cursor zu sehen.
+    $description:it-IT: Tieni premuto Ctrl+Maiusc per vedere il programma e il tipo di controllo (pulsante, link, casella di testo...) sotto il cursore.
+    $description:es-ES: Mantén Ctrl+Mayús para ver el programa y el tipo de control (botón, enlace, cuadro de texto...) bajo el cursor.
+  - ColorPicker: true
+    $name: Color picker (Ctrl+Alt)
+    $name:pt-PT: Conta-gotas de cor (Ctrl+Alt)
+    $name:pt-BR: Conta-gotas de cor (Ctrl+Alt)
+    $name:fr-FR: Pipette de couleur (Ctrl+Alt)
+    $name:de-DE: Farbpipette (Strg+Alt)
+    $name:it-IT: Contagocce colore (Ctrl+Alt)
+    $name:es-ES: Cuentagotas de color (Ctrl+Alt)
+    $description: "Hold Ctrl+Alt to see the color under the cursor as #RRGGBB; press C while holding to copy it to the clipboard."
+    $description:pt-PT: "Mantém Ctrl+Alt para ver a cor debaixo do cursor como #RRGGBB; prime C enquanto seguras para a copiar para a área de transferência."
+    $description:pt-BR: "Mantenha Ctrl+Alt para ver a cor sob o cursor como #RRGGBB; pressione C enquanto segura para copiá-la para a área de transferência."
+    $description:fr-FR: "Maintenez Ctrl+Alt pour voir la couleur sous le curseur en #RRGGBB ; appuyez sur C pour la copier dans le presse-papiers."
+    $description:de-DE: "Halten Sie Strg+Alt, um die Farbe unter dem Cursor als #RRGGBB zu sehen; mit C wird sie in die Zwischenablage kopiert."
+    $description:it-IT: "Tieni premuto Ctrl+Alt per vedere il colore sotto il cursore come #RRGGBB; premi C per copiarlo negli appunti."
+    $description:es-ES: "Mantén Ctrl+Alt para ver el color bajo el cursor como #RRGGBB; pulsa C para copiarlo al portapapeles."
+  - QuickInfo: true
+    $name: Quick info (Ctrl+Shift+Alt)
+    $name:pt-PT: Informação rápida (Ctrl+Shift+Alt)
+    $name:pt-BR: Informação rápida (Ctrl+Shift+Alt)
+    $name:fr-FR: Infos rapides (Ctrl+Maj+Alt)
+    $name:de-DE: Schnellinfo (Strg+Umschalt+Alt)
+    $name:it-IT: Info rapide (Ctrl+Maiusc+Alt)
+    $name:es-ES: Información rápida (Ctrl+Mayús+Alt)
+    $description: Hold Ctrl+Shift+Alt to see the time, date and battery level next to the cursor.
+    $description:pt-PT: Mantém Ctrl+Shift+Alt para ver a hora, a data e a bateria junto ao cursor.
+    $description:pt-BR: Mantenha Ctrl+Shift+Alt para ver a hora, a data e a bateria junto ao cursor.
+    $description:fr-FR: Maintenez Ctrl+Maj+Alt pour voir l'heure, la date et la batterie près du curseur.
+    $description:de-DE: Halten Sie Strg+Umschalt+Alt, um Uhrzeit, Datum und Akkustand neben dem Cursor zu sehen.
+    $description:it-IT: Tieni premuto Ctrl+Maiusc+Alt per vedere ora, data e batteria accanto al cursore.
+    $description:es-ES: Mantén Ctrl+Mayús+Alt para ver la hora, la fecha y la batería junto al cursor.
+  $name: Info badges
+  $name:pt-PT: Avisos de informação
+  $name:pt-BR: Avisos de informação
+  $name:fr-FR: Badges d'information
+  $name:de-DE: Info-Anzeigen
+  $name:it-IT: Badge informativi
+  $name:es-ES: Insignias de información
 - seasons:
   - SeasonTheme: off
     $name: Seasonal / festive theme
@@ -1436,6 +1594,7 @@ Smart extras (each one has its own on/off setting, grouped in the mod settings):
 - File type label: a small neon pill with the extension (for example PNG) or type appears next to the cursor over files in File Explorer, the desktop and file dialogs.
 - Caps Lock badge: a CAPS pill shows next to the cursor while Caps Lock is on.
 - Shake to find: shake the mouse quickly and the pointer briefly grows with pulse rings.
+- Info badges (each can be switched off): held keys, keyboard language, copy/move/link while dragging files, "not responding" warning, window size while resizing, double/triple click counter, monitor change, and hold-a-hotkey tools: Ctrl+Shift = app and control under the cursor, Ctrl+Alt = color picker (press C to copy #RRGGBB), Ctrl+Shift+Alt = time, date and battery.
 - Seasonal and festive themes: spring, summer, autumn, winter, New Year, Valentine's Day, Carnival, Easter, Halloween and Christmas change the colors, the trail (leaves, snow, hearts, fireworks...) and the click animation. "Automatic" picks the theme from the date; there is also a tray menu toggle.
 - The tray icon is a generated neon cursor in your palette colors.
 
@@ -1495,6 +1654,7 @@ Extras inteligentes (cada um com a sua opção de ligar/desligar, agrupados nas 
 - Etiqueta do tipo de ficheiro: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre ficheiros no Explorador de Ficheiros, no ambiente de trabalho e em janelas de ficheiros.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Abanar para encontrar: abana o rato rapidamente e o ponteiro cresce por instantes com anéis de pulso.
+- Avisos de informação (cada um pode ser desligado): teclas premidas, idioma do teclado, copiar/mover/atalho ao arrastar ficheiros, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de ecrã, e ferramentas por atalho: Ctrl+Shift = app e controlo debaixo do cursor, Ctrl+Alt = conta-gotas de cor (prime C para copiar #RRGGBB), Ctrl+Shift+Alt = hora, data e bateria.
 - Temas sazonais e festivos: primavera, verão, outono, inverno, Ano Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rasto (folhas, neve, corações, fogo de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
 - O ícone da bandeja é um cursor neon gerado nas cores da tua paleta.
 
@@ -1541,6 +1701,7 @@ Extras inteligentes (cada um com sua própria opção de ligar/desligar, agrupad
 - Etiqueta do tipo de arquivo: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre arquivos no Explorador de Arquivos, na área de trabalho e em janelas de arquivos.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Balançar para encontrar: balance o mouse rapidamente e o ponteiro cresce por instantes com anéis de pulso.
+- Avisos de informação (cada um pode ser desligado): teclas pressionadas, idioma do teclado, copiar/mover/atalho ao arrastar arquivos, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de monitor, e ferramentas por atalho: Ctrl+Shift = app e controle sob o cursor, Ctrl+Alt = conta-gotas de cor (pressione C para copiar #RRGGBB), Ctrl+Shift+Alt = hora, data e bateria.
 - Temas sazonais e festivos: primavera, verão, outono, inverno, Ano-Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rastro (folhas, neve, corações, fogos de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
 - O ícone da bandeja é um cursor neon gerado nas cores da sua paleta.
 
@@ -1591,6 +1752,7 @@ Extras intelligents (chacun avec son propre réglage, regroupés dans les param�
 - Étiquette du type de fichier : une petite pastille néon avec l'extension (par exemple PNG) ou le type apparaît près du curseur sur les fichiers dans l'Explorateur, le Bureau et les boîtes de dialogue.
 - Indicateur Verr. Maj : une pastille CAPS s'affiche près du curseur tant que Verr. Maj est actif.
 - Secouer pour retrouver : secouez la souris et le pointeur grossit brièvement avec des anneaux d'impulsion.
+- Badges d'information (désactivables un par un) : touches maintenues, langue du clavier, copier/déplacer/lien pendant le glissement, alerte « ne répond pas », taille de la fenêtre au redimensionnement, compteur de double/triple clic, changement d'écran, et outils par raccourci : Ctrl+Maj = application et contrôle sous le curseur, Ctrl+Alt = pipette de couleur (C pour copier #RRGGBB), Ctrl+Maj+Alt = heure, date et batterie.
 - Thèmes saisonniers et festifs : printemps, été, automne, hiver, Nouvel An, Saint-Valentin, Carnaval, Pâques, Halloween et Noël changent couleurs, traînée (feuilles, neige, cœurs, feux d'artifice...) et animation de clic. « Automatique » choisit selon la date ; un bouton existe aussi dans le menu de la zone de notification.
 - L'icône de la zone de notification est un curseur néon généré aux couleurs de votre palette.
 
@@ -1639,6 +1801,7 @@ Intelligente Extras (jedes mit eigenem Schalter, in den Mod-Einstellungen gruppi
 - Dateityp-Beschriftung: Eine kleine Neon-Pille mit der Erweiterung (z. B. PNG) oder dem Typ erscheint neben dem Cursor über Dateien im Explorer, auf dem Desktop und in Dateidialogen.
 - Feststelltaste-Anzeige: Eine CAPS-Pille erscheint neben dem Cursor, solange die Feststelltaste aktiv ist.
 - Schütteln zum Finden: Schnelles Schütteln der Maus lässt den Zeiger kurz mit Impulsringen wachsen.
+- Info-Anzeigen (einzeln abschaltbar): gedrückte Tasten, Tastatursprache, Kopieren/Verschieben/Verknüpfen beim Ziehen, Warnung bei hängendem Programm, Fenstergröße beim Ändern, Doppel-/Dreifachklick-Zähler, Monitorwechsel sowie Tastenkombinationen: Strg+Umschalt = App und Steuerelement unter dem Cursor, Strg+Alt = Farbpipette (C kopiert #RRGGBB), Strg+Umschalt+Alt = Uhrzeit, Datum und Akku.
 - Jahreszeiten- und Festtagsthemen: Frühling, Sommer, Herbst, Winter, Neujahr, Valentinstag, Karneval, Ostern, Halloween und Weihnachten ändern Farben, Spur (Blätter, Schnee, Herzen, Feuerwerk...) und Klickanimation. „Automatisch" wählt nach Datum; es gibt auch einen Schalter im Tray-Menü.
 - Das Tray-Symbol ist ein generierter Neon-Cursor in Ihren Palettenfarben.
 
@@ -1687,6 +1850,7 @@ Extra intelligenti (ognuno con la propria opzione, raggruppati nelle impostazion
 - Etichetta del tipo di file: una piccola pillola neon con l'estensione (ad es. PNG) o il tipo compare accanto al cursore sui file in Esplora file, sul desktop e nelle finestre di dialogo.
 - Badge Bloc Maiusc: una pillola CAPS compare accanto al cursore finché Bloc Maiusc è attivo.
 - Scuoti per trovare: scuotendo rapidamente il mouse il puntatore si ingrandisce un attimo con anelli di impulso.
+- Badge informativi (disattivabili singolarmente): tasti premuti, lingua della tastiera, copia/sposta/collega durante il trascinamento, avviso di programma bloccato, dimensione della finestra durante il ridimensionamento, contatore di doppio/triplo clic, cambio di monitor e strumenti da scorciatoia: Ctrl+Maiusc = app e controllo sotto il cursore, Ctrl+Alt = contagocce colore (C copia #RRGGBB), Ctrl+Maiusc+Alt = ora, data e batteria.
 - Temi stagionali e festivi: primavera, estate, autunno, inverno, Capodanno, San Valentino, Carnevale, Pasqua, Halloween e Natale cambiano colori, scia (foglie, neve, cuori, fuochi d'artificio...) e animazione del clic. "Automatico" sceglie in base alla data; c'è anche un interruttore nel menu della barra.
 - L'icona nella barra è un cursore neon generato con i colori della tavolozza.
 
@@ -1735,6 +1899,7 @@ Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del
 - Etiqueta del tipo de archivo: una pequeña píldora neón con la extensión (por ejemplo PNG) o el tipo aparece junto al cursor sobre archivos en el Explorador, el escritorio y los cuadros de diálogo.
 - Insignia de Bloq Mayús: una píldora CAPS aparece junto al cursor mientras Bloq Mayús está activado.
 - Agitar para encontrar: agita el ratón rápidamente y el puntero crece un instante con anillos de pulso.
+- Insignias de información (se pueden desactivar una a una): teclas pulsadas, idioma del teclado, copiar/mover/vincular al arrastrar, aviso de programa sin respuesta, tamaño de la ventana al redimensionar, contador de doble/triple clic, cambio de monitor y herramientas por atajo: Ctrl+Mayús = app y control bajo el cursor, Ctrl+Alt = cuentagotas de color (C copia #RRGGBB), Ctrl+Mayús+Alt = hora, fecha y batería.
 - Temas estacionales y festivos: primavera, verano, otoño, invierno, Año Nuevo, San Valentín, Carnaval, Pascua, Halloween y Navidad cambian colores, rastro (hojas, nieve, corazones, fuegos artificiales...) y animación de clic. "Automático" elige según la fecha; también hay un botón en el menú de la bandeja.
 - El icono de la bandeja es un cursor neón generado con los colores de tu paleta.
 */
@@ -1881,6 +2046,16 @@ struct Settings {
     bool fileTypeLabel = true;
     bool capsLockBadge = true;
     bool shakeToFind = true;
+    bool keysBadge = true;
+    bool layoutBadge = true;
+    bool dragBadge = true;
+    bool hungBadge = true;
+    bool resizeBadge = true;
+    bool clickBadge = true;
+    bool monitorBadge = true;
+    bool appInfoBadge = true;
+    bool colorPicker = true;
+    bool quickInfo = true;
     int seasonTheme = 0;   // see SeasonTheme enum
     bool seasonColors = true;
     bool seasonTrail = true;
@@ -2421,6 +2596,16 @@ Settings ReadSettings() {
     settings.fileTypeLabel = Wh_GetIntSetting(L"tools.FileTypeLabel") != 0;
     settings.capsLockBadge = Wh_GetIntSetting(L"tools.CapsLockBadge") != 0;
     settings.shakeToFind = Wh_GetIntSetting(L"tools.ShakeToFind") != 0;
+    settings.keysBadge = Wh_GetIntSetting(L"info.KeysBadge") != 0;
+    settings.layoutBadge = Wh_GetIntSetting(L"info.LayoutBadge") != 0;
+    settings.dragBadge = Wh_GetIntSetting(L"info.DragBadge") != 0;
+    settings.hungBadge = Wh_GetIntSetting(L"info.HungBadge") != 0;
+    settings.resizeBadge = Wh_GetIntSetting(L"info.ResizeBadge") != 0;
+    settings.clickBadge = Wh_GetIntSetting(L"info.ClickBadge") != 0;
+    settings.monitorBadge = Wh_GetIntSetting(L"info.MonitorBadge") != 0;
+    settings.appInfoBadge = Wh_GetIntSetting(L"info.AppInfoBadge") != 0;
+    settings.colorPicker = Wh_GetIntSetting(L"info.ColorPicker") != 0;
+    settings.quickInfo = Wh_GetIntSetting(L"info.QuickInfo") != 0;
     {
         const auto themeSetting =
             WindhawkUtils::StringSetting::make(L"seasons.SeasonTheme");
@@ -4318,12 +4503,16 @@ struct Pill {
     int h = 0;
     std::vector<BYTE> coverage;
     float alpha = 0.0f;
+    bool swatch = false;
+    Color swatchColor{0, 0, 0};
 };
 Pill g_filePill;
 Pill g_capsPill;
 
-void BuildPill(Pill& pill, const std::wstring& text) {
+void BuildPill(Pill& pill, const std::wstring& text, bool swatch = false) {
     pill.text = text;
+    pill.swatch = swatch;
+    const int textX = swatch ? 26 : 10;
     pill.w = pill.h = 0;
     pill.coverage.clear();
     if (text.empty()) return;
@@ -4336,7 +4525,7 @@ void BuildPill(Pill& pill, const std::wstring& text) {
     HGDIOBJ oldFont = SelectObject(dc, font);
     SIZE size{};
     GetTextExtentPoint32W(dc, text.c_str(), static_cast<int>(text.size()), &size);
-    const int w = size.cx + 20;
+    const int w = size.cx + textX + 10;
     const int h = size.cy + 8;
     BITMAPINFO info{};
     info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
@@ -4351,7 +4540,7 @@ void BuildPill(Pill& pill, const std::wstring& text) {
         HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
         SetBkMode(dc, TRANSPARENT);
         SetTextColor(dc, RGB(255, 255, 255));
-        TextOutW(dc, 10, 4, text.c_str(), static_cast<int>(text.size()));
+        TextOutW(dc, textX, 4, text.c_str(), static_cast<int>(text.size()));
         GdiFlush();
         const auto* source = static_cast<const std::uint32_t*>(bits);
         pill.coverage.resize(static_cast<size_t>(w) * h);
@@ -4405,6 +4594,12 @@ void DrawPill(std::uint32_t* pixels, int width, int height, int x, int y,
                 a = oa;
             };
             over(border * 0.95f * shape, edge.r, edge.g, edge.b);
+            if (pill.swatch) {
+                const float sx = lx + 0.5f - 14.0f, sy = ly + 0.5f - pill.h * 0.5f;
+                const float swatchA = std::clamp(5.5f - std::sqrt(sx * sx + sy * sy), 0.0f, 1.0f);
+                over(swatchA * shape, pill.swatchColor.r, pill.swatchColor.g,
+                     pill.swatchColor.b);
+            }
             over(text * shape, 255, 255, 255);
             const float finalAlpha = a * fade;
             const std::uint32_t sa = static_cast<std::uint32_t>(finalAlpha * 255.0f);
@@ -4428,15 +4623,18 @@ void DrawPill(std::uint32_t* pixels, int width, int height, int x, int y,
 // ---- File type label: UI Automation worker ----
 SRWLOCK g_labelLock = SRWLOCK_INIT;
 WCHAR g_labelText[32] = L"";
+WCHAR g_ctrlText[32] = L"";
 DWORD g_labelStamp = 0;
 POINT g_labelPoint{};
 volatile LONG g_uiaStop = 0;
 volatile LONG g_uiaWanted = 0;
+volatile LONG g_uiaWantControl = 0;
 HANDLE g_uiaThread = nullptr;
 
-void PublishLabel(PCWSTR text, POINT point) {
+void PublishLabel(PCWSTR text, POINT point, PCWSTR control = L"") {
     AcquireSRWLockExclusive(&g_labelLock);
     lstrcpynW(g_labelText, text ? text : L"", ARRAYSIZE(g_labelText));
+    lstrcpynW(g_ctrlText, control ? control : L"", ARRAYSIZE(g_ctrlText));
     g_labelStamp = GetTickCount();
     g_labelPoint = point;
     ReleaseSRWLockExclusive(&g_labelLock);
@@ -4513,6 +4711,37 @@ std::wstring DescribeItem(IUIAutomationElement* element, bool shellWindow) {
     return result;
 }
 
+std::wstring DescribeControl(IUIAutomationElement* element) {
+    CONTROLTYPEID type = 0;
+    if (FAILED(element->get_CurrentControlType(&type))) return L"";
+    PCWSTR name = nullptr;
+    switch (type) {
+    case UIA_ButtonControlTypeId: name = L"Button"; break;
+    case UIA_HyperlinkControlTypeId: name = L"Link"; break;
+    case UIA_EditControlTypeId: name = L"Text box"; break;
+    case UIA_CheckBoxControlTypeId: name = L"Check box"; break;
+    case UIA_RadioButtonControlTypeId: name = L"Radio button"; break;
+    case UIA_ComboBoxControlTypeId: name = L"Drop-down"; break;
+    case UIA_MenuItemControlTypeId: name = L"Menu item"; break;
+    case UIA_TabItemControlTypeId: name = L"Tab"; break;
+    case UIA_SliderControlTypeId: name = L"Slider"; break;
+    case UIA_ListItemControlTypeId: name = L"List item"; break;
+    case UIA_TreeItemControlTypeId: name = L"Tree item"; break;
+    case UIA_ScrollBarControlTypeId: name = L"Scroll bar"; break;
+    case UIA_TextControlTypeId: name = L"Text"; break;
+    case UIA_ImageControlTypeId: name = L"Image"; break;
+    case UIA_ToolBarControlTypeId: name = L"Toolbar"; break;
+    case UIA_TitleBarControlTypeId: name = L"Title bar"; break;
+    default: return L"";
+    }
+    std::wstring result = name;
+    BOOL enabled = TRUE;
+    if (SUCCEEDED(element->get_CurrentIsEnabled(&enabled)) && !enabled) {
+        result += L" (disabled)";
+    }
+    return result;
+}
+
 DWORD WINAPI UiaThread(void*) {
     const HRESULT initResult = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
     IUIAutomation* automation = nullptr;
@@ -4550,13 +4779,14 @@ DWORD WINAPI UiaThread(void*) {
             Sleep(2000);
             continue;
         }
-        std::wstring text;
+        std::wstring text, control;
         IUIAutomationElement* element = nullptr;
         if (SUCCEEDED(automation->ElementFromPoint(point, &element)) && element) {
             text = DescribeItem(element, windowKind == 1);
+            if (g_uiaWantControl) control = DescribeControl(element);
             element->Release();
         }
-        PublishLabel(text.c_str(), point);
+        PublishLabel(text.c_str(), point, control.c_str());
     }
     if (automation) automation->Release();
     if (SUCCEEDED(initResult)) CoUninitialize();
@@ -4577,15 +4807,368 @@ void StopUiaThread() {
     g_uiaThread = nullptr;
 }
 
+// ---- Info badges (keys, layout, drag operation, hung app, resize size,
+// click counter, monitor, app/control info, color picker, quick info) ----
+struct InfoStrings {
+    PCWSTR copy, move, link, notResponding, monitor, copied;
+};
+
+const InfoStrings& GetInfoStrings() {
+    static constexpr InfoStrings english{L"Copy", L"Move", L"Link", L"Not responding", L"Monitor", L"Copied"};
+    static constexpr InfoStrings portuguese{L"Copiar", L"Mover", L"Atalho", L"Não responde", L"Monitor", L"Copiado"};
+    static constexpr InfoStrings brazilian{L"Copiar", L"Mover", L"Atalho", L"Não está respondendo", L"Monitor", L"Copiado"};
+    static constexpr InfoStrings french{L"Copier", L"Déplacer", L"Lien", L"Ne répond pas", L"Écran", L"Copié"};
+    static constexpr InfoStrings german{L"Kopieren", L"Verschieben", L"Verknüpfen", L"Reagiert nicht", L"Monitor", L"Kopiert"};
+    static constexpr InfoStrings italian{L"Copia", L"Sposta", L"Collega", L"Non risponde", L"Monitor", L"Copiato"};
+    static constexpr InfoStrings spanish{L"Copiar", L"Mover", L"Vincular", L"No responde", L"Monitor", L"Copiado"};
+    const LANGID language = GetUserDefaultUILanguage();
+    switch (PRIMARYLANGID(language)) {
+    case LANG_PORTUGUESE:
+        return SUBLANGID(language) == SUBLANG_PORTUGUESE_BRAZILIAN ? brazilian : portuguese;
+    case LANG_FRENCH: return french;
+    case LANG_GERMAN: return german;
+    case LANG_ITALIAN: return italian;
+    case LANG_SPANISH: return spanish;
+    default: return english;
+    }
+}
+
+enum InfoBadgeId {
+    kInfoKeys, kInfoLayout, kInfoDrag, kInfoHung, kInfoResize, kInfoClicks,
+    kInfoMonitor, kInfoApp, kInfoColor, kInfoQuick, kInfoCount
+};
+struct InfoBadge {
+    Pill pill;
+    float fade = 0.0f;
+};
+InfoBadge g_info[kInfoCount];
+
+bool KeyDown(int key) { return (GetAsyncKeyState(key) & 0x8000) != 0; }
+
+BOOL CALLBACK CollectMonitorProc(HMONITOR monitor, HDC, LPRECT, LPARAM param) {
+    reinterpret_cast<std::vector<HMONITOR>*>(param)->push_back(monitor);
+    return TRUE;
+}
+
+std::wstring ProcessNameOfWindow(HWND window) {
+    DWORD pid = 0;
+    GetWindowThreadProcessId(window, &pid);
+    std::wstring name;
+    if (HANDLE process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)) {
+        WCHAR path[MAX_PATH]{};
+        DWORD size = ARRAYSIZE(path);
+        if (QueryFullProcessImageNameW(process, 0, path, &size)) {
+            name = path;
+            const size_t slash = name.find_last_of(L"\\/");
+            if (slash != std::wstring::npos) name = name.substr(slash + 1);
+            const size_t dot = name.find_last_of(L'.');
+            if (dot != std::wstring::npos) name.resize(dot);
+        }
+        CloseHandle(process);
+    }
+    return name;
+}
+
+bool CopyTextToClipboard(HWND owner, const std::wstring& text) {
+    if (!OpenClipboard(owner)) return false;
+    EmptyClipboard();
+    const size_t bytes = (text.size() + 1) * sizeof(wchar_t);
+    HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, bytes);
+    bool ok = false;
+    if (memory) {
+        if (void* data = GlobalLock(memory)) {
+            memcpy(data, text.c_str(), bytes);
+            GlobalUnlock(memory);
+            ok = SetClipboardData(CF_UNICODETEXT, memory) != nullptr;
+        }
+        if (!ok) GlobalFree(memory);
+    }
+    CloseClipboard();
+    return ok;
+}
+
+// Reads the pixel color without the overlay windows (layered windows are not
+// part of a plain BitBlt).
+bool SamplePixel(POINT point, Color* out) {
+    HDC screen = GetDC(nullptr);
+    HDC memory = CreateCompatibleDC(screen);
+    HBITMAP bitmap = CreateCompatibleBitmap(screen, 1, 1);
+    bool ok = false;
+    if (screen && memory && bitmap) {
+        HGDIOBJ old = SelectObject(memory, bitmap);
+        if (BitBlt(memory, 0, 0, 1, 1, screen, point.x, point.y, SRCCOPY)) {
+            const COLORREF value = GetPixel(memory, 0, 0);
+            if (value != CLR_INVALID) {
+                *out = Color{GetRValue(value), GetGValue(value), GetBValue(value)};
+                ok = true;
+            }
+        }
+        SelectObject(memory, old);
+    }
+    if (bitmap) DeleteObject(bitmap);
+    if (memory) DeleteDC(memory);
+    if (screen) ReleaseDC(nullptr, screen);
+    return ok;
+}
+
+void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
+    const InfoStrings& strings = GetInfoStrings();
+    const DWORD now = GetTickCount();
+    std::wstring want[kInfoCount];
+    const bool active = g_enabled && !g_fullscreenPaused && !g_nativeModeActive;
+
+    const bool ctrl = KeyDown(VK_CONTROL), shift = KeyDown(VK_SHIFT),
+               alt = KeyDown(VK_MENU), win = KeyDown(VK_LWIN) || KeyDown(VK_RWIN);
+    const bool quickMode = ctrl && shift && alt;
+    const bool colorMode = ctrl && alt && !shift;
+    const bool appMode = ctrl && shift && !alt;
+
+    if (active) {
+        // Held keys (only after a short hold, so Ctrl+C does not flash).
+        static DWORD modifierSince = 0;
+        const bool anyModifier = ctrl || shift || alt || win;
+        if (!anyModifier) modifierSince = 0;
+        else if (!modifierSince) modifierSince = now;
+        if (settings.keysBadge && anyModifier && now - modifierSince > 350 &&
+            !quickMode && !colorMode && !appMode) {
+            std::wstring keys;
+            auto add = [&](bool on, PCWSTR name) {
+                if (!on) return;
+                if (!keys.empty()) keys += L"+";
+                keys += name;
+            };
+            add(ctrl, L"Ctrl"); add(shift, L"Shift"); add(alt, L"Alt"); add(win, L"Win");
+            want[kInfoKeys] = keys;
+        }
+
+        // Keyboard layout change.
+        static HKL lastLayout = nullptr;
+        static DWORD layoutUntil = 0;
+        static WCHAR layoutText[8] = L"";
+        {
+            HWND foreground = GetForegroundWindow();
+            HKL layout = GetKeyboardLayout(
+                foreground ? GetWindowThreadProcessId(foreground, nullptr) : 0);
+            if (layout && layout != lastLayout) {
+                if (lastLayout && settings.layoutBadge) {
+                    WCHAR code[16]{};
+                    if (GetLocaleInfoW(MAKELCID(LOWORD(layout), SORT_DEFAULT),
+                                       LOCALE_SISO639LANGNAME, code, ARRAYSIZE(code))) {
+                        for (WCHAR* c = code; *c; ++c) *c = static_cast<WCHAR>(towupper(*c));
+                        lstrcpynW(layoutText, code, ARRAYSIZE(layoutText));
+                        layoutUntil = now + 1500;
+                    }
+                }
+                lastLayout = layout;
+            }
+            if (settings.layoutBadge && now < layoutUntil) want[kInfoLayout] = layoutText;
+        }
+
+        // Drag operation while dragging a file.
+        static bool leftPrev = false, downOnItem = false, dragging = false;
+        static POINT downPoint{};
+        const bool left = KeyDown(VK_LBUTTON);
+        if (left && !leftPrev) {
+            downPoint = point;
+            dragging = false;
+            AcquireSRWLockShared(&g_labelLock);
+            downOnItem = g_labelText[0] && now - g_labelStamp < 700 &&
+                         std::abs(g_labelPoint.x - point.x) < 80 &&
+                         std::abs(g_labelPoint.y - point.y) < 80;
+            ReleaseSRWLockShared(&g_labelLock);
+        }
+        if (left && downOnItem && (std::abs(point.x - downPoint.x) > 14 ||
+                                   std::abs(point.y - downPoint.y) > 14)) {
+            dragging = true;
+        }
+        if (!left) { dragging = false; downOnItem = false; }
+        if (settings.dragBadge && dragging) {
+            if (ctrl && shift) want[kInfoDrag] = std::wstring(L"↪ ") + strings.link;
+            else if (ctrl) want[kInfoDrag] = std::wstring(L"+ ") + strings.copy;
+            else if (shift) want[kInfoDrag] = std::wstring(L"→ ") + strings.move;
+            else if (alt) want[kInfoDrag] = std::wstring(L"↪ ") + strings.link;
+        }
+
+        // Click counter.
+        static DWORD lastClickTick = 0;
+        static POINT lastClickPoint{};
+        static int clickCount = 0;
+        static DWORD clickUntil = 0;
+        static bool clickPrev = false;
+        if (left && !clickPrev) {
+            if (lastClickTick && now - lastClickTick <= GetDoubleClickTime() &&
+                std::abs(point.x - lastClickPoint.x) < 6 &&
+                std::abs(point.y - lastClickPoint.y) < 6) {
+                ++clickCount;
+            } else {
+                clickCount = 1;
+            }
+            lastClickTick = now;
+            lastClickPoint = point;
+            if (clickCount >= 2) clickUntil = now + 800;
+        }
+        clickPrev = left;
+        leftPrev = left;
+        if (settings.clickBadge && now < clickUntil && clickCount >= 2) {
+            want[kInfoClicks] = L"x" + std::to_wstring(std::min(clickCount, 9));
+        }
+
+        // Window under the cursor: frozen app / app info.
+        static DWORD windowCheck = 0;
+        static HWND cachedRoot = nullptr;
+        static bool cachedHung = false;
+        static std::wstring cachedApp;
+        if (now - windowCheck > 300) {
+            windowCheck = now;
+            HWND window = WindowFromPoint(point);
+            HWND root = window ? GetAncestor(window, GA_ROOT) : nullptr;
+            WCHAR cls[64]{};
+            if (root) GetClassNameW(root, cls, ARRAYSIZE(cls));
+            const bool shell = lstrcmpW(cls, L"Progman") == 0 ||
+                               lstrcmpW(cls, L"WorkerW") == 0 ||
+                               lstrcmpW(cls, L"Shell_TrayWnd") == 0 ||
+                               lstrcmpW(cls, L"Shell_SecondaryTrayWnd") == 0;
+            cachedHung = root && !shell && IsHungAppWindow(root);
+            if (root != cachedRoot || appMode) {
+                if (root && appMode) {
+                    WCHAR title[64]{};
+                    GetWindowTextW(root, title, ARRAYSIZE(title));
+                    std::wstring text = ProcessNameOfWindow(root);
+                    if (text.empty()) text = cls;
+                    if (title[0]) {
+                        text += L" · ";
+                        text += title;
+                    }
+                    if (text.size() > 30) text.resize(30);
+                    cachedApp = text;
+                } else if (!appMode) {
+                    cachedApp.clear();
+                }
+                cachedRoot = root;
+            }
+        }
+        if (settings.hungBadge && cachedHung) want[kInfoHung] = strings.notResponding;
+        if (settings.appInfoBadge && appMode && !cachedApp.empty()) {
+            std::wstring text = cachedApp;
+            AcquireSRWLockShared(&g_labelLock);
+            if (g_ctrlText[0] && now - g_labelStamp < 900) {
+                text += L" · ";
+                text += g_ctrlText;
+            }
+            ReleaseSRWLockShared(&g_labelLock);
+            want[kInfoApp] = text;
+        }
+
+        // Window size while resizing.
+        if (settings.resizeBadge) {
+            HWND foreground = GetForegroundWindow();
+            GUITHREADINFO gui{sizeof(gui)};
+            if (foreground &&
+                GetGUIThreadInfo(GetWindowThreadProcessId(foreground, nullptr), &gui) &&
+                (gui.flags & GUI_INMOVESIZE)) {
+                RECT rect{};
+                if (GetWindowRect(foreground, &rect)) {
+                    want[kInfoResize] = std::to_wstring(rect.right - rect.left) +
+                                        L" × " + std::to_wstring(rect.bottom - rect.top);
+                }
+            }
+        }
+
+        // Monitor change.
+        static HMONITOR lastMonitor = nullptr;
+        static DWORD monitorUntil = 0;
+        static std::wstring monitorText;
+        HMONITOR monitor = MonitorFromPoint(point, MONITOR_DEFAULTTONEAREST);
+        if (monitor && monitor != lastMonitor) {
+            if (lastMonitor && settings.monitorBadge) {
+                std::vector<HMONITOR> monitors;
+                EnumDisplayMonitors(nullptr, nullptr, CollectMonitorProc,
+                                    reinterpret_cast<LPARAM>(&monitors));
+                int index = 0;
+                for (size_t i = 0; i < monitors.size(); ++i) {
+                    if (monitors[i] == monitor) index = static_cast<int>(i) + 1;
+                }
+                MONITORINFO info{sizeof(info)};
+                if (index && GetMonitorInfoW(monitor, &info)) {
+                    monitorText = std::wstring(strings.monitor) + L" " +
+                        std::to_wstring(index) + L" · " +
+                        std::to_wstring(info.rcMonitor.right - info.rcMonitor.left) + L"×" +
+                        std::to_wstring(info.rcMonitor.bottom - info.rcMonitor.top);
+                    monitorUntil = now + 1800;
+                }
+            }
+            lastMonitor = monitor;
+        }
+        if (settings.monitorBadge && now < monitorUntil) want[kInfoMonitor] = monitorText;
+
+        // Color picker (Ctrl+Alt), C copies the value.
+        static bool cPrev = false;
+        static DWORD copiedUntil = 0;
+        static std::wstring copiedText;
+        const bool cDown = KeyDown('C');
+        Color picked{};
+        if (settings.colorPicker && colorMode && SamplePixel(point, &picked)) {
+            WCHAR hex[16];
+            wsprintfW(hex, L"#%02X%02X%02X", picked.r, picked.g, picked.b);
+            if (cDown && !cPrev && CopyTextToClipboard(g_overlay, hex)) {
+                copiedUntil = now + 1200;
+                copiedText = std::wstring(strings.copied) + L" " + hex;
+            }
+            want[kInfoColor] = now < copiedUntil ? copiedText : std::wstring(hex);
+            g_info[kInfoColor].pill.swatchColor = picked;
+        }
+        cPrev = cDown;
+
+        // Quick info: time, date and battery.
+        if (settings.quickInfo && quickMode) {
+            SYSTEMTIME time{};
+            GetLocalTime(&time);
+            WCHAR line[64];
+            wsprintfW(line, L"%02u:%02u · %02u/%02u", time.wHour, time.wMinute,
+                      time.wDay, time.wMonth);
+            std::wstring text = line;
+            SYSTEM_POWER_STATUS power{};
+            if (GetSystemPowerStatus(&power) && power.BatteryLifePercent <= 100) {
+                text += L" · " + std::to_wstring(power.BatteryLifePercent) + L"%";
+                if (power.ACLineStatus == 1) text += L" ⚡";
+            }
+            want[kInfoQuick] = text;
+        }
+    }
+
+    const float step = std::min(1.0f, elapsed * 14.0f);
+    for (int i = 0; i < kInfoCount; ++i) {
+        InfoBadge& badge = g_info[i];
+        if (!want[i].empty()) {
+            if (badge.pill.text != want[i]) BuildPill(badge.pill, want[i], i == kInfoColor);
+            badge.fade += (1.0f - badge.fade) * step;
+        } else {
+            badge.fade += (0.0f - badge.fade) * step;
+            if (badge.fade < 0.01f) badge.fade = 0.0f;
+        }
+    }
+}
+
+bool AnyInfoBadgeVisible() {
+    for (const InfoBadge& badge : g_info) {
+        if (badge.fade > 0.02f) return true;
+    }
+    return false;
+}
+
 float g_capsFade = 0.0f;
 float g_fileFade = 0.0f;
 
 // Called every tick from the overlay thread.
 void UpdateOverlayExtras(const Settings& settings, POINT point, float elapsed) {
-    g_uiaWanted = settings.fileTypeLabel && g_enabled && !g_fullscreenPaused &&
-                  !g_nativeModeActive;
+    const bool uiaAllowed = g_enabled && !g_fullscreenPaused && !g_nativeModeActive;
+    g_uiaWantControl = uiaAllowed && settings.appInfoBadge && KeyDown(VK_CONTROL) &&
+                       KeyDown(VK_SHIFT) && !KeyDown(VK_MENU);
+    g_uiaWanted = uiaAllowed &&
+                  (settings.fileTypeLabel || settings.dragBadge || g_uiaWantControl);
+    UpdateInfoBadges(settings, point, elapsed);
     float fileTarget = 0.0f;
-    if (g_uiaWanted) {
+    if (settings.fileTypeLabel && g_uiaWanted) {
         WCHAR text[32]{};
         DWORD stamp = 0;
         POINT where{};
@@ -4615,7 +5198,7 @@ void UpdateOverlayExtras(const Settings& settings, POINT point, float elapsed) {
 
 bool HasExtraVisuals() {
     return g_fileFade > 0.02f || g_capsFade > 0.02f || g_shakeBoost > 0.02f ||
-           g_pulse > 0.05f;
+           g_pulse > 0.05f || AnyInfoBadgeVisible();
 }
 
 // Pulse / shake modifiers applied to the per-frame copy of the settings.
@@ -4670,6 +5253,29 @@ void DrawExtras(std::uint32_t* pixels, int width, int height, int left, int top,
             y = static_cast<int>(cy) - 28 - g_filePill.h;
         }
         DrawPill(pixels, width, height, x, y, g_filePill, g_fileFade, settings);
+    }
+    {
+        float total = 0.0f;
+        for (const InfoBadge& badge : g_info) {
+            if (badge.fade > 0.02f) total += (badge.pill.h + 4) * badge.fade;
+        }
+        if (total > 0.0f) {
+            float y = cy + 28.0f;
+            if (g_fileFade > 0.02f) y += (g_filePill.h + 4) * g_fileFade;
+            if (point.y + (y - cy) + total > virtualBottom) {
+                y = cy - 34.0f - total - (g_capsFade > 0.02f ? g_capsPill.h + 4 : 0);
+            }
+            for (const InfoBadge& badge : g_info) {
+                if (badge.fade <= 0.02f) continue;
+                int x = static_cast<int>(cx) + 26;
+                if (point.x + 26 + badge.pill.w > virtualRight) {
+                    x = static_cast<int>(cx) - 26 - badge.pill.w;
+                }
+                DrawPill(pixels, width, height, x, static_cast<int>(y), badge.pill,
+                         badge.fade, settings);
+                y += (badge.pill.h + 4) * badge.fade;
+            }
+        }
     }
     if (g_capsFade > 0.02f) {
         int x = static_cast<int>(cx) + 26;
@@ -4816,7 +5422,7 @@ void DrawTrail() {
     const int virtualRight = virtualLeft + GetSystemMetrics(SM_CXVIRTUALSCREEN);
     const int virtualBottom = virtualTop + GetSystemMetrics(SM_CYVIRTUALSCREEN);
     const float clickScale = settings.clickSize / 100.0f;
-    const int padding = std::max(HasExtraVisuals() ? 240 : 0, g_clickAnimations.empty()
+    const int padding = std::max(HasExtraVisuals() ? 300 : 0, g_clickAnimations.empty()
         ? 180
         : std::max(180, static_cast<int>(
               std::ceil(160.0f * clickScale + 40.0f))));
