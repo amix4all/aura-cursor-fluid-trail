@@ -1091,9 +1091,9 @@
     $name:de-DE: Dateityp-Beschriftung
     $name:it-IT: Etichetta del tipo di file
     $name:es-ES: Etiqueta del tipo de archivo
-    $description: Shows the file type (extension, e.g. PNG) next to the cursor when it is over a file in File Explorer, the desktop or file dialogs.
-    $description:pt-PT: Mostra o tipo de ficheiro (extensão, p. ex. PNG) junto ao cursor quando está sobre um ficheiro no Explorador de Ficheiros, no ambiente de trabalho ou em janelas de ficheiros.
-    $description:pt-BR: Mostra o tipo de arquivo (extensão, p. ex. PNG) junto ao cursor quando está sobre um arquivo no Explorador de Arquivos, na área de trabalho ou em janelas de arquivos.
+    $description: Shows the file type (extension, e.g. PNG) next to the cursor when it is over a file in File Explorer, the desktop, file dialogs and other file managers (such as Files). Browsers are skipped.
+    $description:pt-PT: Mostra o tipo de ficheiro (extensão, p. ex. PNG) junto ao cursor quando está sobre um ficheiro no Explorador de Ficheiros, no ambiente de trabalho, em janelas de ficheiros e noutros gestores de ficheiros (como o Files). Os navegadores são ignorados.
+    $description:pt-BR: Mostra o tipo de arquivo (extensão, p. ex. PNG) junto ao cursor quando está sobre um arquivo no Explorador de Arquivos, na área de trabalho, em janelas de arquivos e em outros gerenciadores de arquivos (como o Files). Os navegadores são ignorados.
     $description:fr-FR: Affiche le type de fichier (extension, p. ex. PNG) près du curseur au-dessus d'un fichier dans l'Explorateur, le Bureau ou les boîtes de dialogue de fichiers.
     $description:de-DE: Zeigt den Dateityp (Erweiterung, z. B. PNG) neben dem Cursor an, wenn er über einer Datei im Explorer, auf dem Desktop oder in Dateidialogen steht.
     $description:it-IT: Mostra il tipo di file (estensione, ad es. PNG) accanto al cursore quando si trova su un file in Esplora file, sul desktop o nelle finestre di dialogo dei file.
@@ -4160,21 +4160,35 @@ void PublishLabel(PCWSTR text, POINT point) {
     ReleaseSRWLockExclusive(&g_labelLock);
 }
 
-bool IsFileBrowsingWindow(POINT point) {
+// 0 = do not probe, 1 = Windows shell (Explorer, desktop, file dialogs),
+// 2 = any other application (third-party file managers, WinUI apps...).
+int ClassifyWindowAtPoint(POINT point) {
     HWND window = WindowFromPoint(point);
-    if (!window) return false;
+    if (!window) return 0;
     HWND root = GetAncestor(window, GA_ROOT);
     WCHAR name[64]{};
-    if (!root || !GetClassNameW(root, name, ARRAYSIZE(name))) return false;
-    return lstrcmpW(name, L"CabinetWClass") == 0 ||
-           lstrcmpW(name, L"ExploreWClass") == 0 ||
-           lstrcmpW(name, L"Progman") == 0 ||
-           lstrcmpW(name, L"WorkerW") == 0 ||
-           lstrcmpW(name, L"#32770") == 0;
+    if (!root || !GetClassNameW(root, name, ARRAYSIZE(name))) return 0;
+    if (lstrcmpW(name, L"CabinetWClass") == 0 ||
+        lstrcmpW(name, L"ExploreWClass") == 0 ||
+        lstrcmpW(name, L"Progman") == 0 ||
+        lstrcmpW(name, L"WorkerW") == 0 ||
+        lstrcmpW(name, L"#32770") == 0) {
+        return 1;
+    }
+    // Querying UI Automation switches Chromium/Electron/Firefox into their
+    // slow accessibility mode, so never probe browsers and similar apps.
+    if (wcsncmp(name, L"Chrome_", 7) == 0 ||
+        lstrcmpW(name, L"MozillaWindowClass") == 0 ||
+        lstrcmpW(name, L"Shell_TrayWnd") == 0 ||
+        lstrcmpW(name, L"Shell_SecondaryTrayWnd") == 0 ||
+        lstrcmpW(name, L"NotifyIconOverflowWindow") == 0) {
+        return 0;
+    }
+    return 2;
 }
 
 // Returns the text for the item under the mouse, or an empty string.
-std::wstring DescribeItem(IUIAutomationElement* element) {
+std::wstring DescribeItem(IUIAutomationElement* element, bool shellWindow) {
     CONTROLTYPEID controlType = 0;
     if (FAILED(element->get_CurrentControlType(&controlType))) return L"";
     if (controlType != UIA_ListItemControlTypeId &&
@@ -4190,9 +4204,12 @@ std::wstring DescribeItem(IUIAutomationElement* element) {
         if (dot != std::wstring::npos && dot > 0 && fileName.size() - dot - 1 >= 1 &&
             fileName.size() - dot - 1 <= 8) {
             bool valid = true;
+            bool hasLetter = false;
             for (size_t i = dot + 1; i < fileName.size(); ++i) {
                 if (!iswalnum(fileName[i])) valid = false;
+                if (iswalpha(fileName[i])) hasLetter = true;
             }
+            if (!shellWindow && !hasLetter) valid = false;
             if (valid) {
                 result = fileName.substr(dot + 1);
                 for (wchar_t& ch : result) ch = static_cast<wchar_t>(towupper(ch));
@@ -4200,7 +4217,7 @@ std::wstring DescribeItem(IUIAutomationElement* element) {
         }
         SysFreeString(name);
     }
-    if (result.empty()) {
+    if (result.empty() && shellWindow) {
         VARIANT value;
         VariantInit(&value);
         if (SUCCEEDED(element->GetCurrentPropertyValue(UIA_ItemTypePropertyId,
@@ -4238,7 +4255,8 @@ DWORD WINAPI UiaThread(void*) {
             continue;
         }
         lastProbe = point;
-        if (!IsFileBrowsingWindow(point)) {
+        const int windowKind = ClassifyWindowAtPoint(point);
+        if (windowKind == 0) {
             PublishLabel(L"", point);
             continue;
         }
@@ -4253,7 +4271,7 @@ DWORD WINAPI UiaThread(void*) {
         std::wstring text;
         IUIAutomationElement* element = nullptr;
         if (SUCCEEDED(automation->ElementFromPoint(point, &element)) && element) {
-            text = DescribeItem(element);
+            text = DescribeItem(element, windowKind == 1);
             element->Release();
         }
         PublishLabel(text.c_str(), point);
