@@ -21,7 +21,7 @@
 // @homepage        https://www.instagram.com/bitsyflicks/
 // @include          windhawk.exe
 // @include          explorer.exe
-// @compilerOptions  -lgdi32 -lshell32 -lole32 -loleaut32 -ldwmapi
+// @compilerOptions  -lgdi32 -lshell32 -lole32 -loleaut32 -ldwmapi -liphlpapi
 // ==/WindhawkMod==
 
 // ==WindhawkModSettings==
@@ -1337,7 +1337,7 @@
     $name:de-DE: Rückmeldung zu Tastenkürzeln (Kopieren, Ausschneiden, Einfügen...)
     $name:it-IT: Conferma delle scorciatoie (copia, taglia, incolla...)
     $name:es-ES: Confirmación de atajos (copiar, cortar, pegar...)
-    $description: Shows Copied, Cut, Pasted, Undo, Redo or Saved next to the cursor after Ctrl+C, X, V, Z, Y or S. Copy and Cut only appear when the clipboard really changed; the others show the key that was pressed.
+    $description: Shows Copied, Cut, Pasted, Undo, Redo or Saved next to the cursor after Ctrl+C, X, V, Z, Y or S. Copy and Cut only appear when the clipboard really changed; the others show the key that was pressed. Also shows the action for Select all, Find, Print, New, Open, Close, Bold, Italic, Underline, Refresh, screenshots, Alt+F4 and Win+D.
     $description:pt-PT: Mostra Copiado, Cortado, Colado, Anular, Refazer ou Guardado junto ao cursor após Ctrl+C, X, V, Z, Y ou S. Copiado e Cortado só aparecem se a área de transferência mudou mesmo; os outros mostram a tecla que foi premida.
     $description:pt-BR: Mostra Copiado, Recortado, Colado, Desfazer, Refazer ou Salvo junto ao cursor após Ctrl+C, X, V, Z, Y ou S. Copiado e Recortado só aparecem se a área de transferência mudou de fato; os outros mostram a tecla pressionada.
     $description:fr-FR: Affiche Copié, Coupé, Collé, Annuler, Rétablir ou Enregistré près du curseur après Ctrl+C, X, V, Z, Y ou S. Copié et Coupé n'apparaissent que si le presse-papiers a vraiment changé ; les autres reflètent la touche pressée.
@@ -1374,6 +1374,99 @@
     $description:de-DE: Zeigt neben dem Cursor eine Meldung, wenn ein USB-Stick oder ein anderes Laufwerk verbunden oder entfernt wird.
     $description:it-IT: Mostra un messaggio accanto al cursore quando una chiavetta USB o un'altra unità viene collegata o rimossa.
     $description:es-ES: Muestra un mensaje junto al cursor cuando se conecta o se extrae una unidad USB u otra unidad.
+  - PowerBadge: true
+    $name: Charger and low battery
+    $name:pt-PT: Carregador e bateria fraca
+    $name:pt-BR: Carregador e bateria fraca
+    $name:fr-FR: Chargeur et batterie faible
+    $name:de-DE: Ladegerät und Akku schwach
+    $name:it-IT: Caricabatterie e batteria scarica
+    $name:es-ES: Cargador y batería baja
+    $description: Shows a message when the charger is connected or removed and when the battery drops to 20% and 10%.
+    $description:pt-PT: Mostra uma mensagem quando o carregador é ligado ou desligado e quando a bateria desce para 20% e 10%.
+    $description:pt-BR: Mostra uma mensagem quando o carregador é conectado ou desconectado e quando a bateria cai para 20% e 10%.
+    $description:fr-FR: Affiche un message quand le chargeur est branché ou débranché et quand la batterie descend à 20 % et 10 %.
+    $description:de-DE: Zeigt eine Meldung, wenn das Ladegerät verbunden oder getrennt wird und wenn der Akku auf 20 % und 10 % fällt.
+    $description:it-IT: Mostra un messaggio quando il caricabatterie viene collegato o scollegato e quando la batteria scende al 20% e al 10%.
+    $description:es-ES: Muestra un mensaje cuando se conecta o desconecta el cargador y cuando la batería baja al 20 % y al 10 %.
+  - NetworkBadge: true
+    $name: Network connected / disconnected
+    $name:pt-PT: Rede ligada / desligada
+    $name:pt-BR: Rede conectada / desconectada
+    $name:fr-FR: Réseau connecté / déconnecté
+    $name:de-DE: Netzwerk verbunden / getrennt
+    $name:it-IT: Rete connessa / disconnessa
+    $name:es-ES: Red conectada / desconectada
+    $description: Shows a message when the network connection is lost or restored.
+    $description:pt-PT: Mostra uma mensagem quando a ligação à rede se perde ou é reposta.
+    $description:pt-BR: Mostra uma mensagem quando a conexão de rede é perdida ou restabelecida.
+    $description:fr-FR: Affiche un message quand la connexion réseau est perdue ou rétablie.
+    $description:de-DE: Zeigt eine Meldung, wenn die Netzwerkverbindung verloren geht oder wiederhergestellt wird.
+    $description:it-IT: Mostra un messaggio quando la connessione di rete si perde o viene ripristinata.
+    $description:es-ES: Muestra un mensaje cuando se pierde o se restablece la conexión de red.
+  - NotificationBadge: true
+    $name: New notification
+    $name:pt-PT: Nova notificação
+    $name:pt-BR: Nova notificação
+    $name:fr-FR: Nouvelle notification
+    $name:de-DE: Neue Benachrichtigung
+    $name:it-IT: Nuova notifica
+    $name:es-ES: Nueva notificación
+    $description: Shows a short message next to the cursor when a Windows notification pops up. Detection depends on the Windows build and may not work everywhere.
+    $description:pt-PT: Mostra uma mensagem curta junto ao cursor quando surge uma notificação do Windows. A deteção depende da versão do Windows e pode não funcionar em todo o lado.
+    $description:pt-BR: Mostra uma mensagem curta junto ao cursor quando surge uma notificação do Windows. A detecção depende da versão do Windows e pode não funcionar em todo lugar.
+    $description:fr-FR: Affiche un court message près du curseur quand une notification Windows apparaît. La détection dépend de la version de Windows et peut ne pas fonctionner partout.
+    $description:de-DE: Zeigt eine kurze Meldung neben dem Cursor, wenn eine Windows-Benachrichtigung erscheint. Die Erkennung hängt von der Windows-Version ab und funktioniert eventuell nicht überall.
+    $description:it-IT: Mostra un breve messaggio accanto al cursore quando compare una notifica di Windows. Il rilevamento dipende dalla versione di Windows e potrebbe non funzionare ovunque.
+    $description:es-ES: Muestra un mensaje breve junto al cursor cuando aparece una notificación de Windows. La detección depende de la versión de Windows y puede no funcionar en todas partes.
+  - PrivacyBadge: true
+    $name: Microphone / camera in use
+    $name:pt-PT: Microfone / câmara em uso
+    $name:pt-BR: Microfone / câmera em uso
+    $name:fr-FR: Microphone / caméra utilisés
+    $name:de-DE: Mikrofon / Kamera aktiv
+    $name:it-IT: Microfono / fotocamera in uso
+    $name:es-ES: Micrófono / cámara en uso
+    $description: Shows a notice next to the cursor while an app is using the microphone or the camera.
+    $description:pt-PT: Mostra um aviso junto ao cursor enquanto uma app usa o microfone ou a câmara.
+    $description:pt-BR: Mostra um aviso junto ao cursor enquanto um app usa o microfone ou a câmera.
+    $description:fr-FR: Affiche un avis près du curseur tant qu'une application utilise le microphone ou la caméra.
+    $description:de-DE: Zeigt einen Hinweis neben dem Cursor, solange eine App das Mikrofon oder die Kamera nutzt.
+    $description:it-IT: Mostra un avviso accanto al cursore finché un'app usa il microfono o la fotocamera.
+    $description:es-ES: Muestra un aviso junto al cursor mientras una app usa el micrófono o la cámara.
+  - VolumeBadge: true
+    $name: Volume and mute changes
+    $name:pt-PT: Alterações de volume e silêncio
+    $name:pt-BR: Alterações de volume e mudo
+    $name:fr-FR: Changements de volume et muet
+    $name:de-DE: Lautstärke- und Stummschaltungsänderungen
+    $name:it-IT: Modifiche di volume e muto
+    $name:es-ES: Cambios de volumen y silencio
+    $description: Shows the new volume level or Muted next to the cursor when you change it.
+    $description:pt-PT: Mostra o novo nível de volume ou Sem som junto ao cursor quando o alteras.
+    $description:pt-BR: Mostra o novo nível de volume ou Sem som junto ao cursor quando você o altera.
+    $description:fr-FR: Affiche le nouveau volume ou Muet près du curseur quand vous le changez.
+    $description:de-DE: Zeigt die neue Lautstärke oder Stumm neben dem Cursor, wenn Sie sie ändern.
+    $description:it-IT: Mostra il nuovo volume o Audio disattivato accanto al cursore quando lo cambi.
+    $description:es-ES: Muestra el nuevo volumen o Silenciado junto al cursor cuando lo cambias.
+  - FocusMinutes: 25
+    $name: Focus timer length (minutes)
+    $name:pt-PT: Duração do temporizador de foco (minutos)
+    $name:pt-BR: Duração do temporizador de foco (minutos)
+    $name:fr-FR: Durée du minuteur de concentration (minutes)
+    $name:de-DE: Dauer des Fokus-Timers (Minuten)
+    $name:it-IT: Durata del timer di concentrazione (minuti)
+    $name:es-ES: Duración del temporizador de concentración (minutos)
+    $description: Start the timer from the tray icon menu. Hold Ctrl+Shift+Alt to see the time left; a message appears when it ends.
+    $description:pt-PT: Inicia o temporizador no menu do ícone da bandeja. Mantém Ctrl+Shift+Alt para ver o tempo restante; aparece uma mensagem no fim.
+    $description:pt-BR: Inicie o temporizador no menu do ícone da bandeja. Mantenha Ctrl+Shift+Alt para ver o tempo restante; aparece uma mensagem no fim.
+    $description:fr-FR: Lancez le minuteur depuis le menu de l'icône de la zone de notification. Maintenez Ctrl+Maj+Alt pour voir le temps restant ; un message apparaît à la fin.
+    $description:de-DE: Starten Sie den Timer im Menü des Tray-Symbols. Mit Strg+Umschalt+Alt sehen Sie die Restzeit; am Ende erscheint eine Meldung.
+    $description:it-IT: Avvia il timer dal menu dell'icona nella barra. Tieni premuto Ctrl+Maiusc+Alt per vedere il tempo rimasto; alla fine compare un messaggio.
+    $description:es-ES: Inicia el temporizador desde el menú del icono de la bandeja. Mantén Ctrl+Mayús+Alt para ver el tiempo restante; al final aparece un mensaje.
+    #! $min: 5
+    #! $max: 120
+    #! $format: slider
   $name: Info badges
   $name:pt-PT: Avisos de informação
   $name:pt-BR: Avisos de informação
@@ -1620,10 +1713,6 @@ that project's cursor files: https://github.com/sebastianheder01/Galaxy-Cursor
 Use the tray icon to pause or resume the effects, or open its context menu and
 choose Exit to close the mod.
 
-The mod runs as a Windhawk tool mod: its own process (windhawk.exe) draws and
-animates the pointer, and a small window inside the shell's Explorer process
-sits in a higher window band so the pointer can also appear above the Start
-menu. If that band is unavailable it falls back to a normal topmost overlay.
 If the tray icon does not appear, restart Explorer or sign out and back in.
 
 How it differs from similar mods: Mouse Trail and Simple Cursor Trail draw
@@ -1679,12 +1768,7 @@ de cursor desse projeto: https://github.com/sebastianheder01/Galaxy-Cursor
 Usa o ícone da área de notificação para pausar ou retomar os efeitos. Abre o
 menu de contexto do ícone e escolhe Sair para fechar o mod.
 
-O mod funciona como "tool mod" do Windhawk: um processo próprio (windhawk.exe)
-desenha e anima o ponteiro, e uma pequena janela no Explorer da shell fica
-numa banda de janelas superior para o ponteiro aparecer também por cima do menu
-Iniciar. Se essa banda não estiver disponível, recorre a uma sobreposição
-normal sempre no topo. Se o ícone não aparecer, reinicia o Explorer ou termina
-e inicia sessão.
+Se o ícone não aparecer, reinicia o Explorer ou termina e inicia sessão.
 
 Diferença para mods semelhantes: o Mouse Trail e o Simple Cursor Trail desenham
 rastos atrás do cursor do sistema, e o Mouse Cursor Themes troca a imagem do
@@ -1728,10 +1812,7 @@ Orbital adiciona partículas ao redor de ambos os designs, e Pulse desenha anéi
 de energia expansivos.
 
 Use o ícone da bandeja para pausar ou retomar os efeitos, ou abra o menu de
-contexto e escolha Sair para fechar o mod. O mod funciona como "tool mod" do Windhawk: um processo próprio (windhawk.exe)
-desenha e anima o ponteiro, e uma pequena janela no Explorer da área de
-trabalho usa uma faixa de janela superior para mostrar o ponteiro acima do menu
-Iniciar.
+contexto e escolha Sair para fechar o mod. Se o ícone não aparecer, reinicie o Explorer ou encerre e inicie a sessão.
 
 Diferença para mods semelhantes: o Mouse Trail e o Simple Cursor Trail desenham
 rastros atrás do cursor do sistema, e o Mouse Cursor Themes troca a imagem do
@@ -1780,11 +1861,7 @@ https://github.com/sebastianheder01/Galaxy-Cursor
 Utilisez l'icône de la zone de notification pour mettre les effets en pause ou
 les reprendre. Ouvrez son menu contextuel et choisissez Quitter pour fermer le mod.
 
-Le mod fonctionne comme « tool mod » Windhawk : un processus dédié
-(windhawk.exe) dessine le pointeur, et une petite fenêtre dans Explorer, dans
-une bande supérieure, permet de l'afficher aussi au-dessus du menu Démarrer.
-Si l'icône n'apparaît pas, redémarrez Explorer ou fermez puis rouvrez votre
-session.
+Si l'icône n'apparaît pas, redémarrez Explorer ou fermez puis rouvrez votre session.
 
 Différence avec des mods similaires : Aura Cursor réunit dans un seul mod un
 pointeur néon animé, adapté à chaque rôle, avec des traînées, des effets de
@@ -1830,10 +1907,7 @@ https://github.com/sebastianheder01/Galaxy-Cursor
 Über das Infobereichssymbol kannst du die Effekte pausieren oder fortsetzen.
 Öffne das Kontextmenü des Symbols und wähle Beenden, um das Mod zu schließen.
 
-Das Mod läuft als Windhawk-Tool-Mod: Ein eigener Prozess (windhawk.exe) zeichnet
-den Zeiger, und ein kleines Fenster in Explorer in einem höheren Fensterband
-zeigt ihn auch über dem Startmenü. Wenn das Symbol nicht erscheint, starte
-Explorer neu oder melde dich ab und wieder an.
+Wenn das Symbol nicht erscheint, starte Explorer neu oder melde dich ab und wieder an.
 
 Unterschied zu ähnlichen Mods: Aura Cursor vereint einen animierten, an die
 jeweilige Rolle angepassten Neonzeiger mit Spuren, Klickeffekten und fertigen
@@ -1879,10 +1953,7 @@ https://github.com/sebastianheder01/Galaxy-Cursor
 Usa l'icona nell'area di notifica per mettere in pausa o riprendere gli effetti.
 Apri il menu contestuale dell'icona e scegli Esci per chiudere la mod.
 
-La mod funziona come tool mod di Windhawk: un processo dedicato (windhawk.exe)
-disegna il puntatore e una piccola finestra in Explorer, in una banda superiore,
-lo mostra anche sopra il menu Start. Se l'icona non appare, riavvia Explorer
-oppure esci e accedi di nuovo.
+Se l'icona non appare, riavvia Explorer oppure esci e accedi di nuovo.
 
 Differenza rispetto a mod simili: Aura Cursor riunisce in un solo mod un
 puntatore neon animato, adatto a ogni ruolo, con scie, effetti di clic e
@@ -1928,10 +1999,7 @@ https://github.com/sebastianheder01/Galaxy-Cursor
 Usa el icono del área de notificación para pausar o reanudar los efectos. Abre
 su menú contextual y elige Salir para cerrar el mod.
 
-El mod funciona como tool mod de Windhawk: un proceso propio (windhawk.exe)
-dibuja el puntero y una pequeña ventana en Explorer, en una banda superior, lo
-muestra también sobre el menú Inicio. Si el icono no aparece, reinicia Explorer
-o cierra y vuelve a iniciar sesión.
+Si el icono no aparece, reinicia Explorer o cierra y vuelve a iniciar sesión.
 
 Diferencia con mods similares: Aura Cursor reúne en un solo mod un puntero de
 neón animado, adaptado a cada rol, con rastros, efectos de clic y paletas
@@ -1956,6 +2024,8 @@ Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del
 #include <shellapi.h>
 #include <dwmapi.h>
 #include <dbt.h>
+#include <winsock2.h>
+#include <iphlpapi.h>
 #include <mmsystem.h>
 #include <mmreg.h>
 #include <mmdeviceapi.h>
@@ -1983,6 +2053,7 @@ constexpr UINT kTrayIconId = 1;
 constexpr UINT kMenuToggle = 2001;
 constexpr UINT kMenuMusic = 2003;
 constexpr UINT kMenuSeason = 2004;
+constexpr UINT kMenuFocus = 2005;
 constexpr UINT kMenuExit = 2002;
 constexpr int kTimerIntervalMs = 16;
 constexpr float kTrailSpacing = 6.0f;
@@ -2105,6 +2176,12 @@ struct Settings {
     bool clipboardBadge = true;
     bool fileOpBadge = true;
     bool driveBadge = true;
+    bool powerBadge = true;
+    bool networkBadge = true;
+    bool notificationBadge = true;
+    bool privacyBadge = true;
+    bool volumeBadge = true;
+    int focusMinutes = 25;
     int seasonTheme = 0;   // see SeasonTheme enum
     bool seasonColors = true;
     bool seasonTrail = true;
@@ -2658,6 +2735,12 @@ Settings ReadSettings() {
     settings.clipboardBadge = Wh_GetIntSetting(L"info.ClipboardBadge") != 0;
     settings.fileOpBadge = Wh_GetIntSetting(L"info.FileOpBadge") != 0;
     settings.driveBadge = Wh_GetIntSetting(L"info.DriveBadge") != 0;
+    settings.powerBadge = Wh_GetIntSetting(L"info.PowerBadge") != 0;
+    settings.networkBadge = Wh_GetIntSetting(L"info.NetworkBadge") != 0;
+    settings.notificationBadge = Wh_GetIntSetting(L"info.NotificationBadge") != 0;
+    settings.privacyBadge = Wh_GetIntSetting(L"info.PrivacyBadge") != 0;
+    settings.volumeBadge = Wh_GetIntSetting(L"info.VolumeBadge") != 0;
+    settings.focusMinutes = std::clamp(Wh_GetIntSetting(L"info.FocusMinutes"), 5, 120);
     {
         const auto themeSetting =
             WindhawkUtils::StringSetting::make(L"seasons.SeasonTheme");
@@ -4862,18 +4945,17 @@ void StopUiaThread() {
 // ---- Info badges (keys, layout, drag operation, hung app, resize size,
 // click counter, monitor, app/control info, color picker, quick info) ----
 struct InfoStrings {
-    PCWSTR copy, move, link, notResponding, monitor, copied, cut, pasted, undo,
-        redo, saved, working, done, driveIn, driveOut, dropped, moved, linked;
+    PCWSTR copy, move, link, notResponding, monitor, copied, cut, pasted, undo, redo, saved, working, done, driveIn, driveOut, dropped, moved, linked, selectAll, find, print, newItem, open, close, bold, italic, underline, refresh, screenshot, closeWindow, showDesktop, notification, chargerOn, chargerOff, lowBattery, netUp, netDown, mic, camera, muted, unmuted, volume, focus, focusStart, focusStop, focusDone;
 };
 
 const InfoStrings& GetInfoStrings() {
-    static constexpr InfoStrings english{L"Copy", L"Move", L"Link", L"Not responding", L"Monitor", L"Copied", L"Cut", L"Pasted", L"Undo", L"Redo", L"Saved", L"Working", L"Done", L"Drive connected", L"Drive removed", L"Dropped", L"Moved", L"Linked"};
-    static constexpr InfoStrings portuguese{L"Copiar", L"Mover", L"Atalho", L"Não responde", L"Monitor", L"Copiado", L"Cortado", L"Colado", L"Anular", L"Refazer", L"Guardado", L"A processar", L"Concluído", L"Unidade ligada", L"Unidade removida", L"Largado", L"Movido", L"Atalho criado"};
-    static constexpr InfoStrings brazilian{L"Copiar", L"Mover", L"Atalho", L"Não está respondendo", L"Monitor", L"Copiado", L"Recortado", L"Colado", L"Desfazer", L"Refazer", L"Salvo", L"Processando", L"Concluído", L"Unidade conectada", L"Unidade removida", L"Solto", L"Movido", L"Atalho criado"};
-    static constexpr InfoStrings french{L"Copier", L"Déplacer", L"Lien", L"Ne répond pas", L"Écran", L"Copié", L"Coupé", L"Collé", L"Annuler", L"Rétablir", L"Enregistré", L"En cours", L"Terminé", L"Lecteur connecté", L"Lecteur retiré", L"Déposé", L"Déplacé", L"Lien créé"};
-    static constexpr InfoStrings german{L"Kopieren", L"Verschieben", L"Verknüpfen", L"Reagiert nicht", L"Monitor", L"Kopiert", L"Ausgeschnitten", L"Eingefügt", L"Rückgängig", L"Wiederholen", L"Gespeichert", L"In Arbeit", L"Fertig", L"Laufwerk verbunden", L"Laufwerk entfernt", L"Abgelegt", L"Verschoben", L"Verknüpft"};
-    static constexpr InfoStrings italian{L"Copia", L"Sposta", L"Collega", L"Non risponde", L"Monitor", L"Copiato", L"Tagliato", L"Incollato", L"Annulla", L"Ripeti", L"Salvato", L"In corso", L"Fatto", L"Unità collegata", L"Unità rimossa", L"Rilasciato", L"Spostato", L"Collegato"};
-    static constexpr InfoStrings spanish{L"Copiar", L"Mover", L"Vincular", L"No responde", L"Monitor", L"Copiado", L"Cortado", L"Pegado", L"Deshacer", L"Rehacer", L"Guardado", L"En curso", L"Hecho", L"Unidad conectada", L"Unidad extraída", L"Soltado", L"Movido", L"Vinculado"};
+    static constexpr InfoStrings english{L"Copy", L"Move", L"Link", L"Not responding", L"Monitor", L"Copied", L"Cut", L"Pasted", L"Undo", L"Redo", L"Saved", L"Working", L"Done", L"Drive connected", L"Drive removed", L"Dropped", L"Moved", L"Linked", L"Select all", L"Find", L"Print", L"New", L"Open", L"Close", L"Bold", L"Italic", L"Underline", L"Refresh", L"Screenshot", L"Close window", L"Show desktop", L"New notification", L"Charger connected", L"Charger disconnected", L"Low battery", L"Network connected", L"Network disconnected", L"Microphone in use", L"Camera in use", L"Muted", L"Sound on", L"Volume", L"Focus", L"Focus started", L"Focus stopped", L"Focus done - take a break"};
+    static constexpr InfoStrings portuguese{L"Copiar", L"Mover", L"Atalho", L"Não responde", L"Monitor", L"Copiado", L"Cortado", L"Colado", L"Anular", L"Refazer", L"Guardado", L"A processar", L"Concluído", L"Unidade ligada", L"Unidade removida", L"Largado", L"Movido", L"Atalho criado", L"Selecionar tudo", L"Localizar", L"Imprimir", L"Novo", L"Abrir", L"Fechar", L"Negrito", L"Itálico", L"Sublinhado", L"Atualizar", L"Captura de ecrã", L"Fechar janela", L"Mostrar ambiente de trabalho", L"Nova notificação", L"Carregador ligado", L"Carregador desligado", L"Bateria fraca", L"Rede ligada", L"Rede desligada", L"Microfone em uso", L"Câmara em uso", L"Sem som", L"Som ligado", L"Volume", L"Foco", L"Foco iniciado", L"Foco parado", L"Foco concluído - faz uma pausa"};
+    static constexpr InfoStrings brazilian{L"Copiar", L"Mover", L"Atalho", L"Não está respondendo", L"Monitor", L"Copiado", L"Recortado", L"Colado", L"Desfazer", L"Refazer", L"Salvo", L"Processando", L"Concluído", L"Unidade conectada", L"Unidade removida", L"Solto", L"Movido", L"Atalho criado", L"Selecionar tudo", L"Localizar", L"Imprimir", L"Novo", L"Abrir", L"Fechar", L"Negrito", L"Itálico", L"Sublinhado", L"Atualizar", L"Captura de tela", L"Fechar janela", L"Mostrar área de trabalho", L"Nova notificação", L"Carregador conectado", L"Carregador desconectado", L"Bateria fraca", L"Rede conectada", L"Rede desconectada", L"Microfone em uso", L"Câmera em uso", L"Sem som", L"Som ligado", L"Volume", L"Foco", L"Foco iniciado", L"Foco parado", L"Foco concluído - faça uma pausa"};
+    static constexpr InfoStrings french{L"Copier", L"Déplacer", L"Lien", L"Ne répond pas", L"Écran", L"Copié", L"Coupé", L"Collé", L"Annuler", L"Rétablir", L"Enregistré", L"En cours", L"Terminé", L"Lecteur connecté", L"Lecteur retiré", L"Déposé", L"Déplacé", L"Lien créé", L"Tout sélectionner", L"Rechercher", L"Imprimer", L"Nouveau", L"Ouvrir", L"Fermer", L"Gras", L"Italique", L"Souligné", L"Actualiser", L"Capture d'écran", L"Fermer la fenêtre", L"Afficher le Bureau", L"Nouvelle notification", L"Chargeur branché", L"Chargeur débranché", L"Batterie faible", L"Réseau connecté", L"Réseau déconnecté", L"Microphone utilisé", L"Caméra utilisée", L"Muet", L"Son activé", L"Volume", L"Concentration", L"Concentration démarrée", L"Concentration arrêtée", L"Concentration terminée - faites une pause"};
+    static constexpr InfoStrings german{L"Kopieren", L"Verschieben", L"Verknüpfen", L"Reagiert nicht", L"Monitor", L"Kopiert", L"Ausgeschnitten", L"Eingefügt", L"Rückgängig", L"Wiederholen", L"Gespeichert", L"In Arbeit", L"Fertig", L"Laufwerk verbunden", L"Laufwerk entfernt", L"Abgelegt", L"Verschoben", L"Verknüpft", L"Alles auswählen", L"Suchen", L"Drucken", L"Neu", L"Öffnen", L"Schließen", L"Fett", L"Kursiv", L"Unterstrichen", L"Aktualisieren", L"Screenshot", L"Fenster schließen", L"Desktop anzeigen", L"Neue Benachrichtigung", L"Ladegerät verbunden", L"Ladegerät getrennt", L"Akku schwach", L"Netzwerk verbunden", L"Netzwerk getrennt", L"Mikrofon aktiv", L"Kamera aktiv", L"Stumm", L"Ton an", L"Lautstärke", L"Fokus", L"Fokus gestartet", L"Fokus gestoppt", L"Fokus beendet - mach eine Pause"};
+    static constexpr InfoStrings italian{L"Copia", L"Sposta", L"Collega", L"Non risponde", L"Monitor", L"Copiato", L"Tagliato", L"Incollato", L"Annulla", L"Ripeti", L"Salvato", L"In corso", L"Fatto", L"Unità collegata", L"Unità rimossa", L"Rilasciato", L"Spostato", L"Collegato", L"Seleziona tutto", L"Trova", L"Stampa", L"Nuovo", L"Apri", L"Chiudi", L"Grassetto", L"Corsivo", L"Sottolineato", L"Aggiorna", L"Schermata", L"Chiudi finestra", L"Mostra desktop", L"Nuova notifica", L"Caricabatterie collegato", L"Caricabatterie scollegato", L"Batteria scarica", L"Rete connessa", L"Rete disconnessa", L"Microfono in uso", L"Fotocamera in uso", L"Audio disattivato", L"Audio attivo", L"Volume", L"Concentrazione", L"Concentrazione avviata", L"Concentrazione interrotta", L"Concentrazione finita - fai una pausa"};
+    static constexpr InfoStrings spanish{L"Copiar", L"Mover", L"Vincular", L"No responde", L"Monitor", L"Copiado", L"Cortado", L"Pegado", L"Deshacer", L"Rehacer", L"Guardado", L"En curso", L"Hecho", L"Unidad conectada", L"Unidad extraída", L"Soltado", L"Movido", L"Vinculado", L"Seleccionar todo", L"Buscar", L"Imprimir", L"Nuevo", L"Abrir", L"Cerrar", L"Negrita", L"Cursiva", L"Subrayado", L"Actualizar", L"Captura de pantalla", L"Cerrar ventana", L"Mostrar escritorio", L"Nueva notificación", L"Cargador conectado", L"Cargador desconectado", L"Batería baja", L"Red conectada", L"Red desconectada", L"Micrófono en uso", L"Cámara en uso", L"Silenciado", L"Sonido activado", L"Volumen", L"Concentración", L"Concentración iniciada", L"Concentración detenida", L"Concentración terminada - haz una pausa"};
     const LANGID language = GetUserDefaultUILanguage();
     switch (PRIMARYLANGID(language)) {
     case LANG_PORTUGUESE:
@@ -4892,7 +4974,8 @@ volatile int g_driveEventKind = 0;  // 1 = connected, 2 = removed
 enum InfoBadgeId {
     kInfoKeys, kInfoLayout, kInfoDrag, kInfoHung, kInfoResize, kInfoClicks,
     kInfoMonitor, kInfoApp, kInfoColor, kInfoQuick, kInfoEvent, kInfoOp,
-    kInfoDrive, kInfoCount
+    kInfoDrive, kInfoPower, kInfoNet, kInfoNotify, kInfoPrivacy, kInfoVolume,
+    kInfoFocus, kInfoCount
 };
 struct InfoBadge {
     Pill pill;
@@ -4968,6 +5051,143 @@ bool SamplePixel(POINT point, Color* out) {
     return ok;
 }
 
+struct AuraEndpointVolume : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE RegisterControlChangeNotify(void*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE UnregisterControlChangeNotify(void*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetChannelCount(UINT*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetMasterVolumeLevel(float, LPCGUID) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetMasterVolumeLevelScalar(float, LPCGUID) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMasterVolumeLevel(float*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMasterVolumeLevelScalar(float* level) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetChannelVolumeLevel(UINT, float, LPCGUID) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetChannelVolumeLevelScalar(UINT, float, LPCGUID) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetChannelVolumeLevel(UINT, float*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetChannelVolumeLevelScalar(UINT, float*) = 0;
+    virtual HRESULT STDMETHODCALLTYPE SetMute(BOOL, LPCGUID) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMute(BOOL* mute) = 0;
+};
+const GUID kIidIAudioEndpointVolume =
+    {0x5CDF2C82, 0x841E, 0x4546, {0x97, 0x22, 0x0C, 0xF7, 0x40, 0x78, 0x22, 0x9A}};
+AuraEndpointVolume* g_volume = nullptr;
+DWORD g_volumeAcquired = 0;
+DWORD g_volumeTry = 0;
+
+void ReleaseVolume() {
+    if (g_volume) {
+        g_volume->Release();
+        g_volume = nullptr;
+    }
+}
+
+bool AcquireVolume() {
+    ReleaseVolume();
+    IMMDeviceEnumerator* enumerator = nullptr;
+    if (FAILED(CoCreateInstance(kClsidMMDeviceEnumerator, nullptr, CLSCTX_ALL,
+                                kIidIMMDeviceEnumerator,
+                                reinterpret_cast<void**>(&enumerator))) ||
+        !enumerator) {
+        return false;
+    }
+    IMMDevice* device = nullptr;
+    HRESULT hr = enumerator->GetDefaultAudioEndpoint(eRender, eMultimedia, &device);
+    enumerator->Release();
+    if (FAILED(hr) || !device) return false;
+    hr = device->Activate(kIidIAudioEndpointVolume, CLSCTX_ALL, nullptr,
+                          reinterpret_cast<void**>(&g_volume));
+    device->Release();
+    if (FAILED(hr)) {
+        g_volume = nullptr;
+        return false;
+    }
+    g_volumeAcquired = GetTickCount();
+    return true;
+}
+
+// A visible notification toast (small shell flyout window).
+BOOL CALLBACK ToastEnumProc(HWND window, LPARAM param) {
+    if (!IsWindowVisible(window)) return TRUE;
+    WCHAR cls[64]{};
+    GetClassNameW(window, cls, ARRAYSIZE(cls));
+    if (lstrcmpW(cls, L"Windows.UI.Core.CoreWindow") != 0) return TRUE;
+    DWORD cloaked = 0;
+    DwmGetWindowAttribute(window, DWMWA_CLOAKED, &cloaked, sizeof(cloaked));
+    if (cloaked) return TRUE;
+    RECT rect{};
+    if (!GetWindowRect(window, &rect)) return TRUE;
+    const int w = rect.right - rect.left, h = rect.bottom - rect.top;
+    if (w < 200 || w > 700 || h < 40 || h > 260) return TRUE;
+    if (lstrcmpiW(ProcessNameOfWindow(window).c_str(), L"ShellExperienceHost") != 0) return TRUE;
+    *reinterpret_cast<bool*>(param) = true;
+    return FALSE;
+}
+
+bool ConsentKeyInUse(HKEY key) {
+    ULONGLONG start = 0, stop = 1;
+    DWORD type = 0, size = sizeof(start);
+    if (RegQueryValueExW(key, L"LastUsedTimeStart", nullptr, &type,
+                         reinterpret_cast<BYTE*>(&start), &size) != ERROR_SUCCESS ||
+        type != REG_QWORD) {
+        return false;
+    }
+    size = sizeof(stop);
+    if (RegQueryValueExW(key, L"LastUsedTimeStop", nullptr, &type,
+                         reinterpret_cast<BYTE*>(&stop), &size) != ERROR_SUCCESS) {
+        return false;
+    }
+    return start > 0 && stop == 0;
+}
+
+bool ScanConsent(HKEY parent, int depth) {
+    for (DWORD index = 0;; ++index) {
+        WCHAR name[260];
+        DWORD length = ARRAYSIZE(name);
+        if (RegEnumKeyExW(parent, index, name, &length, nullptr, nullptr, nullptr,
+                          nullptr) != ERROR_SUCCESS) {
+            break;
+        }
+        HKEY sub = nullptr;
+        if (RegOpenKeyExW(parent, name, 0, KEY_READ, &sub) != ERROR_SUCCESS) continue;
+        bool used = ConsentKeyInUse(sub);
+        if (!used && depth < 1 && lstrcmpiW(name, L"NonPackaged") == 0) {
+            used = ScanConsent(sub, depth + 1);
+        }
+        RegCloseKey(sub);
+        if (used) return true;
+    }
+    return false;
+}
+
+// Is any app using the microphone / webcam right now?
+bool CapabilityInUse(PCWSTR capability) {
+    std::wstring path =
+        L"Software\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\";
+    path += capability;
+    HKEY root = nullptr;
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, path.c_str(), 0, KEY_READ, &root) != ERROR_SUCCESS) {
+        return false;
+    }
+    const bool used = ScanConsent(root, 0);
+    RegCloseKey(root);
+    return used;
+}
+
+DWORD g_focusEnd = 0;       // tick when the focus timer ends (0 = off)
+int g_focusMessage = 0;     // 1 started, 2 stopped, 3 done
+DWORD g_focusMessageUntil = 0;
+
+void ToggleFocusTimer(int minutes) {
+    const DWORD now = GetTickCount();
+    if (g_focusEnd) {
+        g_focusEnd = 0;
+        g_focusMessage = 2;
+    } else {
+        g_focusEnd = now + static_cast<DWORD>(minutes) * 60000u;
+        if (!g_focusEnd) g_focusEnd = 1;
+        g_focusMessage = 1;
+    }
+    g_focusMessageUntil = now + 2500;
+}
+
 void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
     const InfoStrings& strings = GetInfoStrings();
     const DWORD now = GetTickCount();
@@ -4995,8 +5215,14 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
         const bool anyModifier = ctrl || shift || alt || win;
         if (!anyModifier) modifierSince = 0;
         else if (!modifierSince) modifierSince = now;
-        if (settings.keysBadge && anyModifier && now - modifierSince > 350 &&
-            !quickMode && !colorMode && !appMode) {
+        bool letterDown = false;
+        if (anyModifier) {
+            for (int key = 'A'; key <= 'Z'; ++key) {
+                if (KeyDown(key)) { letterDown = true; break; }
+            }
+        }
+        if (settings.keysBadge && anyModifier && !letterDown &&
+            now - modifierSince > 350 && !quickMode && !colorMode && !appMode) {
             std::wstring keys;
             auto add = [&](bool on, PCWSTR name) {
                 if (!on) return;
@@ -5076,7 +5302,7 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
         clickPrev = left;
         leftPrev = left;
         if (settings.clickBadge && now < clickUntil && clickCount >= 2) {
-            want[kInfoClicks] = L"x" + std::to_wstring(std::min(clickCount, 99));
+            want[kInfoClicks] = L"x" + std::to_wstring(clickCount);
         }
 
         // Window under the cursor: frozen app / app info.
@@ -5210,6 +5436,37 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
             if (shortcutDown[5] && !keyPrev[5] && !shift) flash(strings.saved);
         }
         for (int i = 0; i < 6; ++i) keyPrev[i] = shortcutDown[i];
+        {
+            struct Combo { int key; PCWSTR InfoStrings::*text; };
+            static const Combo combos[] = {
+                {'A', &InfoStrings::selectAll}, {'F', &InfoStrings::find},
+                {'P', &InfoStrings::print}, {'N', &InfoStrings::newItem},
+                {'O', &InfoStrings::open}, {'W', &InfoStrings::close},
+                {'B', &InfoStrings::bold}, {'I', &InfoStrings::italic},
+                {'U', &InfoStrings::underline}, {'R', &InfoStrings::refresh},
+            };
+            static bool comboPrev[ARRAYSIZE(combos)] = {};
+            static bool f4Prev = false, deskPrev = false, snapPrev = false, shotPrev = false;
+            auto flashEvent = [&](PCWSTR text) { eventText = text; eventUntil = now + 1100; };
+            for (size_t i = 0; i < ARRAYSIZE(combos); ++i) {
+                const bool down = KeyDown(combos[i].key);
+                if (settings.clipboardBadge && ctrl && !altLeft && !shift && down &&
+                    !comboPrev[i]) {
+                    flashEvent(strings.*(combos[i].text));
+                }
+                comboPrev[i] = down;
+            }
+            const bool f4 = KeyDown(VK_F4), desk = KeyDown('D'),
+                       snap = KeyDown(VK_SNAPSHOT), shot = KeyDown('S');
+            if (settings.clipboardBadge) {
+                if (altLeft && f4 && !f4Prev) flashEvent(strings.closeWindow);
+                if (win && !ctrl && desk && !deskPrev) flashEvent(strings.showDesktop);
+                if ((snap && !snapPrev) || (win && shift && shot && !shotPrev)) {
+                    flashEvent(strings.screenshot);
+                }
+            }
+            f4Prev = f4; deskPrev = desk; snapPrev = snap; shotPrev = shot;
+        }
         if (pendingKind) {
             if (GetClipboardSequenceNumber() != pendingClipboard) {
                 eventText = pendingKind == 1 ? strings.copied : strings.cut;
@@ -5276,6 +5533,137 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
         // Drive connected / removed (reported by the overlay window).
         if (settings.driveBadge && g_driveEventTick && now - g_driveEventTick < 2500) {
             want[kInfoDrive] = g_driveEventKind == 1 ? strings.driveIn : strings.driveOut;
+        }
+
+        // Charger / low battery.
+        static DWORD powerCheck = 0;
+        static int lastAc = -1;
+        static bool lowWarned20 = false, lowWarned10 = false;
+        static std::wstring powerText;
+        static DWORD powerUntil = 0;
+        if (settings.powerBadge && now - powerCheck > 2000) {
+            powerCheck = now;
+            SYSTEM_POWER_STATUS power{};
+            if (GetSystemPowerStatus(&power) && power.ACLineStatus != 255) {
+                const int ac = power.ACLineStatus;
+                const int percent = power.BatteryLifePercent <= 100 ? power.BatteryLifePercent : -1;
+                const std::wstring suffix =
+                    percent >= 0 ? L" " + std::to_wstring(percent) + L"%" : L"";
+                if (lastAc != -1 && ac != lastAc) {
+                    powerText = std::wstring(ac == 1 ? strings.chargerOn : strings.chargerOff) + suffix;
+                    powerUntil = now + 2800;
+                }
+                lastAc = ac;
+                if (ac == 1 || percent > 25) { lowWarned20 = false; lowWarned10 = false; }
+                if (ac == 0 && percent >= 0) {
+                    if (percent <= 10 && !lowWarned10) {
+                        lowWarned10 = lowWarned20 = true;
+                        powerText = std::wstring(strings.lowBattery) + suffix;
+                        powerUntil = now + 4000;
+                    } else if (percent <= 20 && !lowWarned20) {
+                        lowWarned20 = true;
+                        powerText = std::wstring(strings.lowBattery) + suffix;
+                        powerUntil = now + 4000;
+                    }
+                }
+            }
+        }
+        if (settings.powerBadge && now < powerUntil) want[kInfoPower] = powerText;
+
+        // Network connected / disconnected.
+        static DWORD netCheck = 0;
+        static int netState = -1;
+        static DWORD netUntil = 0;
+        static std::wstring netText;
+        if (settings.networkBadge && now - netCheck > 3000) {
+            netCheck = now;
+            DWORD interfaceIndex = 0;
+            const int up = GetBestInterface(0x08080808, &interfaceIndex) == NO_ERROR ? 1 : 0;
+            if (netState != -1 && up != netState) {
+                netText = up ? strings.netUp : strings.netDown;
+                netUntil = now + 2800;
+            }
+            netState = up;
+        }
+        if (settings.networkBadge && now < netUntil) want[kInfoNet] = netText;
+
+        // Notification toast appearing.
+        static DWORD toastCheck = 0;
+        static bool toastPrev = false;
+        static DWORD toastUntil = 0;
+        if (settings.notificationBadge && now - toastCheck > 500) {
+            toastCheck = now;
+            bool found = false;
+            EnumWindows(ToastEnumProc, reinterpret_cast<LPARAM>(&found));
+            if (found && !toastPrev) toastUntil = now + 2000;
+            toastPrev = found;
+        }
+        if (settings.notificationBadge && now < toastUntil) {
+            want[kInfoNotify] = strings.notification;
+        }
+
+        // Microphone / camera in use (persistent while active).
+        static DWORD privacyCheck = 0;
+        static bool micOn = false, camOn = false;
+        if (settings.privacyBadge && now - privacyCheck > 2000) {
+            privacyCheck = now;
+            micOn = CapabilityInUse(L"microphone");
+            camOn = CapabilityInUse(L"webcam");
+        }
+        if (settings.privacyBadge && (micOn || camOn)) {
+            std::wstring text;
+            if (micOn) text = strings.mic;
+            if (camOn) text += (text.empty() ? L"" : L" · ") + std::wstring(strings.camera);
+            want[kInfoPrivacy] = text;
+        }
+
+        // Volume / mute changes.
+        static float lastVolume = -1.0f;
+        static int lastMute = -1;
+        static DWORD volumeUntil = 0;
+        static std::wstring volumeText;
+        if (settings.volumeBadge) {
+            if (g_volume && now - g_volumeAcquired > 15000) ReleaseVolume();
+            if (!g_volume && now - g_volumeTry > 2000) {
+                g_volumeTry = now;
+                AcquireVolume();
+            }
+            float level = 0.0f;
+            BOOL mute = FALSE;
+            if (g_volume && SUCCEEDED(g_volume->GetMasterVolumeLevelScalar(&level)) &&
+                SUCCEEDED(g_volume->GetMute(&mute))) {
+                const int percent = static_cast<int>(level * 100.0f + 0.5f);
+                if (lastVolume >= 0.0f && lastMute != -1) {
+                    if (static_cast<int>(mute) != lastMute) {
+                        volumeText = mute ? strings.muted : strings.unmuted;
+                        volumeUntil = now + 1500;
+                    } else if (percent != static_cast<int>(lastVolume * 100.0f + 0.5f)) {
+                        volumeText = std::wstring(strings.volume) + L" " + std::to_wstring(percent) + L"%";
+                        volumeUntil = now + 1500;
+                    }
+                }
+                lastVolume = level;
+                lastMute = mute ? 1 : 0;
+            }
+            if (now < volumeUntil) want[kInfoVolume] = volumeText;
+        } else if (g_volume) {
+            ReleaseVolume();
+        }
+
+        // Focus timer (started from the tray menu).
+        if (g_focusEnd && static_cast<int>(now - g_focusEnd) >= 0) {
+            g_focusEnd = 0;
+            g_focusMessage = 3;
+            g_focusMessageUntil = now + 6000;
+        }
+        if (now < g_focusMessageUntil && g_focusMessage) {
+            want[kInfoFocus] = g_focusMessage == 1 ? strings.focusStart
+                             : (g_focusMessage == 2 ? strings.focusStop : strings.focusDone);
+        } else if (g_focusEnd && quickMode) {
+            const DWORD remaining = (g_focusEnd - now) / 1000;
+            WCHAR clock[32];
+            wsprintfW(clock, L" %02u:%02u", remaining / 60, remaining % 60);
+            want[kInfoFocus] = std::wstring(strings.focus) + clock;
         }
 
         // Quick info: time, date and battery.
@@ -6017,6 +6405,13 @@ void ShowTrayMenu(HWND hwnd) {
                 kMenuMusic, strings.music);
     AppendMenuW(menu, MF_STRING | (current.seasonTheme != kSeasonOff ? MF_CHECKED : 0),
                 kMenuSeason, strings.season);
+    {
+        const InfoStrings& info = GetInfoStrings();
+        const std::wstring focusLabel = std::wstring(info.focus) + L" (" +
+            std::to_wstring(current.focusMinutes) + L" min)";
+        AppendMenuW(menu, MF_STRING | (g_focusEnd ? MF_CHECKED : 0), kMenuFocus,
+                    focusLabel.c_str());
+    }
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kMenuExit, strings.exit);
     POINT point{};
@@ -6413,6 +6808,9 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
             ReleaseSRWLockExclusive(&g_settingsLock);
             break;
         }
+        case kMenuFocus:
+            ToggleFocusTimer(SnapshotSettings().focusMinutes);
+            break;
         case kMenuSeason: {
             const bool next = SnapshotSettings().seasonTheme == kSeasonOff;
             AcquireSRWLockExclusive(&g_settingsLock);
@@ -6498,6 +6896,7 @@ DWORD WINAPI OverlayThread(void*) {
     StopUiaThread();
     ReleaseMeter();
     ReleaseCapture();
+    ReleaseVolume();
     if (g_tray.hIcon) DestroyIcon(g_tray.hIcon);
     g_tray.hIcon = nullptr;
     UnregisterClassW(kWindowClass, wc.hInstance);

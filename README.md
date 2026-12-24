@@ -30,6 +30,7 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 - Caps Lock badge and "shake to find" (shake the mouse to enlarge the pointer).
 - Seasonal and festive themes (spring, summer, autumn, winter, New Year, Valentine's, Carnival, Easter, Halloween, Christmas) with matching colors, trail and click animation; Automatic mode follows the date.
 - Generated neon tray icon in your palette colors.
+- Info badges: held keys, keyboard language, copy/move/link while dragging, not-responding warning, window size, click counter, monitor change, app and control info (Ctrl+Shift), color picker copied on release (Ctrl+Alt), time/date/battery (Ctrl+Shift+Alt), shortcut feedback (Copied, Pasted, Select all, Print...), file operation progress, drive connected/removed, charger and low battery, network, notifications, microphone/camera in use, volume changes and a focus timer in the tray menu.
 - Settings are now grouped into sections (Colors, Trail, Click effects, Animated pointer, Music reaction, Smart helpers, Seasons, Behavior). Settings keys changed to `group.Name`, so settings from older versions reset to defaults.
 - Missing fr/de/it/es translations completed; dwmapi and string settings use the Windhawk-recommended APIs.
 
