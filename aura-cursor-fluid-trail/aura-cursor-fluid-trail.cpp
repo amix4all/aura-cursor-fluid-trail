@@ -14,799 +14,1324 @@
 // @description:de-DE Fügt anpassbare Cursor-Spuren, Klickeffekte und einen eigenen animierten Neonzeiger hinzu.
 // @description:it-IT Aggiunge scie personalizzabili, effetti di clic e un puntatore neon animato originale.
 // @description:es-ES Añade rastros personalizables, efectos de clic y un puntero de neón animado original.
-// @version         2.15
+// @version         2.16
 // @license         MIT
 // @author          amix4all
 // @github          https://github.com/amix4all
 // @homepage        https://www.instagram.com/bitsyflicks/
 // @include          windhawk.exe
 // @include          explorer.exe
-// @compilerOptions  -lgdi32 -lshell32
+// @compilerOptions  -lgdi32 -lshell32 -lole32 -loleaut32 -ldwmapi
 // ==/WindhawkMod==
 
 // ==WindhawkModSettings==
 /*
-- ColorPreset: custom
-  $name: Color Preset
-  $name:pt-PT: Paleta de cores
-  $name:pt-BR: Paleta de cores
-  $name:fr-FR: Palette de couleurs
-  $name:de-DE: Farbvorlage
-  $name:it-IT: Tavolozza colori
-  $name:es-ES: Paleta de colores
-  $description: Pick a ready-made neon palette, or choose Custom to use your own three colors below. Presets override the three color pickers without erasing the colors you saved.
-  $description:pt-PT: Escolhe uma paleta neon pronta, ou Personalizada para usares as tuas três cores abaixo. As paletas substituem os três seletores sem apagar as cores que guardaste.
-  $description:pt-BR: Escolha uma paleta neon pronta, ou Personalizada para usar suas três cores abaixo. As paletas substituem os três seletores sem apagar as cores que você salvou.
-  $description:fr-FR: Choisissez une palette néon prête à l'emploi, ou Personnalisée pour utiliser vos trois couleurs ci-dessous. Les palettes remplacent les trois sélecteurs sans effacer vos couleurs enregistrées.
-  $description:de-DE: Wähle eine fertige Neon-Palette oder Benutzerdefiniert, um die drei Farben unten zu verwenden. Vorlagen ersetzen die drei Farbwähler, ohne deine gespeicherten Farben zu löschen.
-  $description:it-IT: Scegli una tavolozza neon pronta, oppure Personalizzata per usare i tre colori qui sotto. Le tavolozze sostituiscono i tre selettori senza cancellare i colori salvati.
-  $description:es-ES: Elige una paleta neón lista para usar, o Personalizada para usar tus tres colores de abajo. Las paletas sustituyen los tres selectores sin borrar los colores guardados.
-  $options:
-  - custom: Custom (colors below)
-  - darkwave: Darkwave Neon
-  - synthwave: Synthwave Sunset
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Neon Fire
-  - ice: Ghost Ice
-  $options:pt-PT:
-  - custom: Personalizada (cores abaixo)
-  - darkwave: Neon Darkwave
-  - synthwave: Synthwave pôr do sol
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Fogo neon
-  - ice: Gelo fantasma
-  $options:pt-BR:
-  - custom: Personalizada (cores abaixo)
-  - darkwave: Neon Darkwave
-  - synthwave: Synthwave pôr do sol
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Fogo neon
-  - ice: Gelo fantasma
-  $options:fr-FR:
-  - custom: Personnalisée (couleurs ci-dessous)
-  - darkwave: Néon Darkwave
-  - synthwave: Synthwave coucher de soleil
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurore
-  - fire: Feu néon
-  - ice: Glace fantôme
-  $options:de-DE:
-  - custom: Benutzerdefiniert (Farben unten)
-  - darkwave: Darkwave-Neon
-  - synthwave: Synthwave-Sonnenuntergang
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Neon-Feuer
-  - ice: Geister-Eis
-  $options:it-IT:
-  - custom: Personalizzata (colori sotto)
-  - darkwave: Neon Darkwave
-  - synthwave: Synthwave tramonto
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Fuoco neon
-  - ice: Ghiaccio spettrale
-  $options:es-ES:
-  - custom: Personalizada (colores abajo)
-  - darkwave: Neón Darkwave
-  - synthwave: Synthwave atardecer
-  - cyberpunk: Cyberpunk
-  - vaporwave: Vaporwave
-  - aurora: Aurora
-  - fire: Fuego neón
-  - ice: Hielo fantasma
-- PrimaryColor: "#FF2BD6"
-  $name: Primary Color
-  $name:pt-PT: Cor principal
-  $name:pt-BR: Cor principal
-  $name:fr-FR: Couleur principale
-  $name:de-DE: Primärfarbe
-  $name:it-IT: Colore primario
-  $name:es-ES: Color principal
-  $description: Sets the brightest color in the trail.
-  $description:pt-PT: Define a cor mais luminosa do rasto.
-  $description:pt-BR: Define a cor mais luminosa do rastro.
-  $description:fr-FR: Définit la couleur la plus lumineuse de la traînée.
-  $description:de-DE: Legt die hellste Farbe der Cursor-Spur fest.
-  $description:it-IT: Imposta il colore più luminoso della scia.
-  $description:es-ES: Define el color más brillante del rastro.
-  #! $format: colorRgb
-- SecondaryColor: "#7B2FFF"
-  $name: Secondary Color
-  $name:pt-PT: Cor secundária
-  $name:pt-BR: Cor secundária
-  $name:fr-FR: Couleur secondaire
-  $name:de-DE: Sekundärfarbe
-  $name:it-IT: Colore secondario
-  $name:es-ES: Color secundario
-  $description: Sets the secondary color used in curves and outer glow.
-  $description:pt-PT: Define a cor secundária usada nas curvas e no brilho exterior.
-  $description:pt-BR: Define a cor secundária usada nas curvas e no brilho exterior.
-  $description:fr-FR: Définit la couleur secondaire utilisée dans les courbes et la lueur extérieure.
-  $description:de-DE: Legt die Sekundärfarbe für Kurven und äußeren Leuchteffekt fest.
-  $description:it-IT: Imposta il colore secondario usato nelle curve e nel bagliore esterno.
-  $description:es-ES: Define el color secundario usado en las curvas y el resplandor exterior.
-  #! $format: colorRgb
-- TertiaryColor: "#00E5FF"
-  $name: Tertiary Color
-  $name:pt-PT: Cor terciária
-  $name:pt-BR: Cor terciária
-  $name:fr-FR: Couleur tertiaire
-  $name:de-DE: Tertiärfarbe
-  $name:it-IT: Colore terziario
-  $name:es-ES: Color terciario
-  $description: Sets the third color blended into the trail and its swirls.
-  $description:pt-PT: Define a terceira cor misturada no rasto e nos redemoinhos.
-  $description:pt-BR: Define a terceira cor misturada no rastro e nos redemoinhos.
-  $description:fr-FR: Définit la troisième couleur mêlée à la traînée et à ses volutes.
-  $description:de-DE: Legt die dritte Farbe fest, die in die Spur und ihre Wirbel eingemischt wird.
-  $description:it-IT: Imposta il terzo colore miscelato nella scia e nei suoi vortici.
-  $description:es-ES: Define el tercer color que se mezcla en el rastro y sus remolinos.
-  #! $format: colorRgb
-- TrailStyle: neon
-  $name: Trail Style
-  $name:pt-PT: Estilo do rasto
-  $name:pt-BR: Estilo do rastro
-  $name:fr-FR: Style de traînée
-  $name:de-DE: Spurstil
-  $name:it-IT: Stile della scia
-  $name:es-ES: Estilo del rastro
-  $description: Chooses the shape drawn behind the cursor.
-  $description:pt-PT: Escolhe a forma desenhada atrás do cursor.
-  $description:pt-BR: Escolha a forma desenhada atrás do cursor.
-  $description:fr-FR: Choisit la forme dessinée derrière le curseur.
-  $description:de-DE: Wählt die Form aus, die hinter dem Cursor gezeichnet wird.
-  $description:it-IT: Sceglie la forma disegnata dietro al cursore.
-  $description:es-ES: Elige la forma que se dibuja detrás del cursor.
-  $options:
-  - neon: Neon Fluid
-  - snow: Snowflakes
-  - fireworks: Ember Sparks
-  - butterflies: Butterfly Flutter
-  - stars: Twinkling Stars
-  - bubbles: Bubbles
-  - leaves: Drifting Leaves
-  - hearts: Floating Hearts
-  $options:pt-PT:
-  - neon: Neon fluido
-  - snow: Flocos de neve
-  - fireworks: Rasto de brasas
-  - butterflies: Borboletas esvoaçantes
-  - stars: Estrelas cintilantes
-  - bubbles: Bolhas
-  - leaves: Folhas à deriva
-  - hearts: Corações flutuantes
-  $options:pt-BR:
-  - neon: Neon fluido
-  - snow: Flocos de neve
-  - fireworks: Rastro de brasas
-  - butterflies: Borboletas esvoaçantes
-  - stars: Estrelas cintilantes
-  - bubbles: Bolhas
-  - leaves: Folhas à deriva
-  - hearts: Corações flutuantes
-  $options:fr-FR:
-  - neon: Néon fluide
-  - snow: Flocons de neige
-  - fireworks: Étincelles
-  - butterflies: Papillons virevoltants
-  - stars: Étoiles scintillantes
-  - bubbles: Bulles
-  - leaves: Feuilles flottantes
-  - hearts: Cœurs flottants
-  $options:de-DE:
-  - neon: Fließendes Neon
-  - snow: Schneeflocken
-  - fireworks: Glutfunken
-  - butterflies: Flatternde Schmetterlinge
-  - stars: Funkelnde Sterne
-  - bubbles: Blasen
-  - leaves: Treibende Blätter
-  - hearts: Schwebende Herzen
-  $options:it-IT:
-  - neon: Neon fluido
-  - snow: Fiocchi di neve
-  - fireworks: Scintille
-  - butterflies: Farfalle svolazzanti
-  - stars: Stelle scintillanti
-  - bubbles: Bolle
-  - leaves: Foglie fluttuanti
-  - hearts: Cuori fluttuanti
-  $options:es-ES:
-  - neon: Neón fluido
-  - snow: Copos de nieve
-  - fireworks: Chispas
-  - butterflies: Mariposas revoloteando
-  - stars: Estrellas centelleantes
-  - bubbles: Burbujas
-  - leaves: Hojas a la deriva
-  - hearts: Corazones flotantes
-- TrailDensity: 100
-  $name: Trail Density
-  $name:pt-PT: Densidade do rasto
-  $name:pt-BR: Densidade do rastro
-  $name:fr-FR: Densité de la traînée
-  $name:de-DE: Spurdichte
-  $name:it-IT: Densità della scia
-  $name:es-ES: Densidad del rastro
-  $description: Controls the spacing between trail elements; higher values make the trail denser.
-  $description:pt-PT: Controla o espaçamento entre os elementos; valores mais altos tornam o rasto mais denso.
-  $description:pt-BR: Controla o espaçamento entre os elementos; valores mais altos tornam o rastro mais denso.
-  $description:fr-FR: Règle l'espacement entre les éléments ; une valeur plus élevée rend la traînée plus dense.
-  $description:de-DE: Bestimmt den Abstand zwischen den Spurelementen; höhere Werte machen die Spur dichter.
-  $description:it-IT: Regola la distanza tra gli elementi; valori più alti rendono la scia più densa.
-  $description:es-ES: Controla el espacio entre los elementos; los valores más altos hacen que el rastro sea más denso.
-  #! $min: 50
-  #! $max: 200
-  #! $format: slider
-- Size: 100
-  $name: Trail Size
-  $name:pt-PT: Tamanho do rasto
-  $name:pt-BR: Tamanho do rastro
-  $name:fr-FR: Taille de la traînée
-  $name:de-DE: Spurgröße
-  $name:it-IT: Dimensione della scia
-  $name:es-ES: Tamaño del rastro
-  $description: Sets the overall trail size as a percentage.
-  $description:pt-PT: Define o tamanho geral do rasto em percentagem.
-  $description:pt-BR: Define o tamanho geral do rastro em porcentagem.
-  $description:fr-FR: Définit la taille globale de la traînée en pourcentage.
-  $description:de-DE: Legt die Gesamtgröße der Spur in Prozent fest.
-  $description:it-IT: Definisce la dimensione complessiva della scia in percentuale.
-  $description:es-ES: Define el tamaño general del rastro en porcentaje.
-  #! $min: 40
-  #! $max: 220
-  #! $format: slider
-- Duration: 1250
-  $name: Trail Lifetime
-  $name:pt-PT: Duração do rasto
-  $name:pt-BR: Duração do rastro
-  $name:fr-FR: Durée de vie de la traînée
-  $name:de-DE: Lebensdauer der Spur
-  $name:it-IT: Durata della scia
-  $name:es-ES: Duración del rastro
-  $description: How long the trail takes to fade, in milliseconds.
-  $description:pt-PT: Tempo que o rasto demora a desaparecer, em milissegundos.
-  $description:pt-BR: Tempo que o rastro leva para desaparecer, em milissegundos.
-  $description:fr-FR: Durée d'estompement de la traînée, en millisecondes.
-  $description:de-DE: Gibt an, wie lange die Spur in Millisekunden zum Ausblenden benötigt.
-  $description:it-IT: Indica in millisecondi quanto impiega la scia a dissolversi.
-  $description:es-ES: Indica cuánto tarda en desvanecerse el rastro, en milisegundos.
-  #! $min: 300
-  #! $max: 3000
-  #! $format: slider
-- Blur: 70
-  $name: Glow Softness
-  $name:pt-PT: Suavidade do brilho
-  $name:pt-BR: Suavidade do brilho
-  $name:fr-FR: Douceur de la lueur
-  $name:de-DE: Weichheit des Leuchteffekts
-  $name:it-IT: Morbidezza del bagliore
-  $name:es-ES: Suavidad del resplandor
-  $description: Controls the softness of the trail edges and glow.
-  $description:pt-PT: Controla a suavidade das margens e do brilho do rasto.
-  $description:pt-BR: Controla a suavidade das margens e do brilho do rastro.
-  $description:fr-FR: Règle la douceur des bords de la traînée et de la lueur.
-  $description:de-DE: Steuert die Weichheit der Spurränder und des Leuchteffekts.
-  $description:it-IT: Controlla la morbidezza dei bordi della scia e del bagliore.
-  $description:es-ES: Controla la suavidad de los bordes del rastro y del resplandor.
-  #! $min: 0
-  #! $max: 100
-  #! $format: slider
-- Intensity: 100
-  $name: Trail Brightness
-  $name:pt-PT: Brilho do rasto
-  $name:pt-BR: Brilho do rastro
-  $name:fr-FR: Luminosité de la traînée
-  $name:de-DE: Helligkeit der Spur
-  $name:it-IT: Luminosità della scia
-  $name:es-ES: Brillo del rastro
-  $description: Controls the overall trail brightness.
-  $description:pt-PT: Controla o brilho geral do rasto.
-  $description:pt-BR: Controla o brilho geral do rastro.
-  $description:fr-FR: Règle la luminosité globale de la traînée.
-  $description:de-DE: Steuert die Gesamthelligkeit der Spur.
-  $description:it-IT: Controlla la luminosità complessiva della scia.
-  $description:es-ES: Controla el brillo general del rastro.
-  #! $min: 10
-  #! $max: 200
-  #! $format: slider
-- Swirl: 100
-  $name: Swirl
-  $name:pt-PT: Redemoinho
-  $name:pt-BR: Redemoinho
-  $name:fr-FR: Tourbillon
-  $name:de-DE: Wirbel
-  $name:it-IT: Vortice
-  $name:es-ES: Remolino
-  $description: Controls how far the curves drift from the cursor path.
-  $description:pt-PT: Controla o afastamento das curvas em relação ao percurso do cursor.
-  $description:pt-BR: Controla o afastamento das curvas em relação ao percurso do cursor.
-  $description:fr-FR: Règle l'écart des courbes par rapport au parcours du curseur.
-  $description:de-DE: Bestimmt, wie weit die Kurven vom Cursorpfad abweichen.
-  $description:it-IT: Regola quanto le curve si allontanano dal percorso del cursore.
-  $description:es-ES: Controla cuánto se desvían las curvas del recorrido del cursor.
-  #! $min: 0
-  #! $max: 200
-  #! $format: slider
-- StopFlow: 100
-  $name: Drift After Stopping
-  $name:pt-PT: Deriva após parar
-  $name:pt-BR: Deriva após parar
-  $name:fr-FR: Dérive à l'arrêt
-  $name:de-DE: Nachdriften nach dem Anhalten
-  $name:it-IT: Deriva dopo l'arresto
-  $name:es-ES: Deriva al detenerse
-  $description: How strongly the trail continues moving after the cursor stops. Zero disables it.
-  $description:pt-PT: Intensidade com que o rasto continua a mover-se depois de o cursor parar. Zero desativa.
-  $description:pt-BR: Intensidade com que o rastro continua a mover-se depois de o cursor parar. Zero desativa.
-  $description:fr-FR: Règle la poursuite du mouvement après l'arrêt du curseur. Zéro désactive cette option.
-  $description:de-DE: Steuert, wie stark sich die Spur nach dem Anhalten des Cursors weiterbewegt. Null deaktiviert die Funktion.
-  $description:it-IT: Regola quanto la scia continua a muoversi dopo l'arresto del cursore. Zero disattiva la funzione.
-  $description:es-ES: Controla cuánto sigue moviéndose el rastro cuando se detiene el cursor. Cero lo desactiva.
-  #! $min: 0
-  #! $max: 200
-  #! $format: slider
-- ClickEffect: impulse
-  $name: Default Click Animation
-  $name:pt-PT: Animação de clique predefinida
-  $name:pt-BR: Animação de clique padrão
-  $name:fr-FR: Animation du clic
-  $name:de-DE: Klickanimation
-  $name:it-IT: Animazione del clic
-  $name:es-ES: Animación del clic
-  $description: Default animation used by buttons set to inherit.
-  $description:pt-PT: Animação predefinida usada pelos botões configurados para herdar.
-  $description:pt-BR: Animação padrão usada pelos botões configurados para herdar.
-  $description:fr-FR: Choisit l'animation affichée au niveau du curseur lors d'un clic.
-  $description:de-DE: Wählt die Animation aus, die beim Klicken am Cursor angezeigt wird.
-  $description:it-IT: Seleziona l'animazione mostrata sul cursore quando si fa clic.
-  $description:es-ES: Selecciona la animación que aparece en el cursor al hacer clic.
-  $options:
-  - off: Off
-  - impulse: Pulse Burst
-  - orbit: Orbiting Orbs
-  - particles: Particle Burst
-  - explosion: Radial Burst
-  - fireworks: Rocket Fireworks
-  - energy: Energy Arcs
-  - shockwave: Double Shockwave
-  - supernova: Starburst
-  - rings: Triple Rings
-  $options:pt-PT:
-  - off: Desativada
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-  $options:pt-BR:
-  - off: Desativado
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-  $options:fr-FR:
-  - off: Désactivée
-  - impulse: Impulsion
-  - orbit: Orbes en orbite
-  - particles: Explosion de particules
-  - explosion: Éclat radial
-  - fireworks: Feux d'artifice
-  - energy: Arcs d'énergie
-  - shockwave: Double onde de choc
-  - supernova: Supernova
-  - rings: Trois anneaux
-  $options:de-DE:
-  - off: Aus
-  - impulse: Impulswelle
-  - orbit: Kreisende Energiekugeln
-  - particles: Partikelausbruch
-  - explosion: Radialer Ausbruch
-  - fireworks: Raketenfeuerwerk
-  - energy: Energiebögen
-  - shockwave: Doppelte Schockwelle
-  - supernova: Sternenexplosion
-  - rings: Dreifachringe
-  $options:it-IT:
-  - off: Disattivata
-  - impulse: Impulso
-  - orbit: Sfere in orbita
-  - particles: Esplosione di particelle
-  - explosion: Esplosione radiale
-  - fireworks: Fuochi d'artificio a razzo
-  - energy: Archi di energia
-  - shockwave: Doppia onda d'urto
-  - supernova: Supernova
-  - rings: Tre anelli
-  $options:es-ES:
-  - off: Desactivado
-  - impulse: Pulso expansivo
-  - orbit: Orbes en órbita
-  - particles: Explosión de partículas
-  - explosion: Estallido radial
-  - fireworks: Fuegos artificiales con cohetes
-  - energy: Arcos de energía
-  - shockwave: Doble onda de choque
-  - supernova: Supernova
-  - rings: Triple anillo
-- LeftClickEffect: inherit
-  $name: Left Button Animation
-  $name:pt-PT: Animação do botão esquerdo
-  $name:pt-BR: Animação do botão esquerdo
-  $description: Choose the left-click animation, or inherit the default setting.
-  $description:pt-PT: Escolhe a animação do clique esquerdo ou usa a animação predefinida.
-  $description:pt-BR: Escolha a animação do clique esquerdo ou use a animação padrão.
-  $options:
-  - inherit: Use default
-  - off: Off
-  - impulse: Pulse Burst
-  - orbit: Orbiting Orbs
-  - particles: Particle Burst
-  - explosion: Radial Burst
-  - fireworks: Rocket Fireworks
-  - energy: Energy Arcs
-  - shockwave: Double Shockwave
-  - supernova: Starburst
-  - rings: Triple Rings
-  $options:pt-PT:
-  - inherit: Usar predefinição
-  - off: Desativada
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-  $options:pt-BR:
-  - inherit: Usar padrão
-  - off: Desativado
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-- MiddleClickEffect: inherit
-  $name: Middle Button Animation
-  $name:pt-PT: Animação do botão do meio
-  $name:pt-BR: Animação do botão do meio
-  $description: Choose the middle-click animation, or inherit the default setting.
-  $description:pt-PT: Escolhe a animação do clique do meio ou usa a animação predefinida.
-  $description:pt-BR: Escolha a animação do clique do meio ou use a animação padrão.
-  $options:
-  - inherit: Use default
-  - off: Off
-  - impulse: Pulse Burst
-  - orbit: Orbiting Orbs
-  - particles: Particle Burst
-  - explosion: Radial Burst
-  - fireworks: Rocket Fireworks
-  - energy: Energy Arcs
-  - shockwave: Double Shockwave
-  - supernova: Starburst
-  - rings: Triple Rings
-  $options:pt-PT:
-  - inherit: Usar predefinição
-  - off: Desativada
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-  $options:pt-BR:
-  - inherit: Usar padrão
-  - off: Desativado
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-- RightClickEffect: inherit
-  $name: Right Button Animation
-  $name:pt-PT: Animação do botão direito
-  $name:pt-BR: Animação do botão direito
-  $description: Choose the right-click animation, or inherit the default setting.
-  $description:pt-PT: Escolhe a animação do clique direito ou usa a animação predefinida.
-  $description:pt-BR: Escolha a animação do clique direito ou use a animação padrão.
-  $options:
-  - inherit: Use default
-  - off: Off
-  - impulse: Pulse Burst
-  - orbit: Orbiting Orbs
-  - particles: Particle Burst
-  - explosion: Radial Burst
-  - fireworks: Rocket Fireworks
-  - energy: Energy Arcs
-  - shockwave: Double Shockwave
-  - supernova: Starburst
-  - rings: Triple Rings
-  $options:pt-PT:
-  - inherit: Usar predefinição
-  - off: Desativada
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-  $options:pt-BR:
-  - inherit: Usar padrão
-  - off: Desativado
-  - impulse: Pulso expansivo
-  - orbit: Orbes em órbita
-  - particles: Explosão de partículas
-  - explosion: Expansão radial
-  - fireworks: Foguetes e fogo de artifício
-  - energy: Arcos de energia
-  - shockwave: Dupla onda de choque
-  - supernova: Explosão estelar
-  - rings: Três anéis
-- ClickDuration: 850
-  $name: Click Animation Lifetime
-  $name:pt-PT: Duração da animação do clique
-  $name:pt-BR: Duração da animação do clique
-  $name:fr-FR: Durée de l'animation du clic
-  $name:de-DE: Lebensdauer der Klickanimation
-  $name:it-IT: Durata dell'animazione del clic
-  $name:es-ES: Duración de la animación del clic
-  $description: How long the click animation takes to fade, in milliseconds.
-  $description:pt-PT: Tempo que a animação de clique demora a desaparecer, em milissegundos.
-  $description:pt-BR: Tempo que a animação de clique leva para desaparecer, em milissegundos.
-  $description:fr-FR: Durée d'estompement de l'animation du clic, en millisecondes.
-  $description:de-DE: Gibt an, wie lange die Klickanimation in Millisekunden zum Ausblenden benötigt.
-  $description:it-IT: Indica in millisecondi quanto impiega l'animazione del clic a dissolversi.
-  $description:es-ES: Indica cuánto tarda en desvanecerse la animación del clic, en milisegundos.
-  #! $min: 250
-  #! $max: 1800
-  #! $format: slider
-- ClickSize: 100
-  $name: Click Animation Size
-  $name:pt-PT: Tamanho da animação do clique
-  $name:pt-BR: Tamanho da animação do clique
-  $name:fr-FR: Taille de l'animation du clic
-  $name:de-DE: Größe der Klickanimation
-  $name:it-IT: Dimensione dell'animazione del clic
-  $name:es-ES: Tamaño de la animación del clic
-  $description: Sets the scale of the click animation.
-  $description:pt-PT: Define a escala da animação de clique.
-  $description:pt-BR: Define a escala da animação de clique.
-  $description:fr-FR: Définit l'échelle de l'animation du clic.
-  $description:de-DE: Legt die Skalierung der Klickanimation fest.
-  $description:it-IT: Imposta la scala dell'animazione del clic.
-  $description:es-ES: Define la escala de la animación del clic.
-  #! $min: 50
-  #! $max: 220
-  #! $format: slider
-- ClickIntensity: 120
-  $name: Click Animation Brightness
-  $name:pt-PT: Brilho da animação do clique
-  $name:pt-BR: Brilho da animação do clique
-  $name:fr-FR: Luminosité de l'animation du clic
-  $name:de-DE: Helligkeit der Klickanimation
-  $name:it-IT: Luminosità dell'animazione del clic
-  $name:es-ES: Brillo de la animación del clic
-  $description: Controls the brightness of the click animation.
-  $description:pt-PT: Controla o brilho da animação de clique.
-  $description:pt-BR: Controla o brilho da animação de clique.
-  $description:fr-FR: Règle la luminosité de l'animation du clic.
-  $description:de-DE: Steuert die Helligkeit der Klickanimation.
-  $description:it-IT: Controlla la luminosità dell'animazione del clic.
-  $description:es-ES: Controla el brillo de la animación del clic.
-  #! $min: 10
-  #! $max: 200
-  #! $format: slider
-- ClickParticles: 18
-  $name: Particles per Click
-  $name:pt-PT: Partículas por clique
-  $name:pt-BR: Partículas por clique
-  $name:fr-FR: Particules par clic
-  $name:de-DE: Partikel pro Klick
-  $name:it-IT: Particelle per clic
-  $name:es-ES: Partículas por clic
-  $description: Controls particle counts in particle bursts, radial bursts, rockets and starbursts.
-  $description:pt-PT: Controla o número de partículas nas explosões, foguetes e explosões estelares.
-  $description:pt-BR: Controla o número de partículas nas explosões, foguetes e explosões estelares.
-  $description:fr-FR: Règle le nombre de particules des explosions, effets radiaux, fusées et supernovas.
-  $description:de-DE: Steuert die Partikelanzahl bei Partikelausbrüchen, radialen Effekten, Raketen und Sternenexplosionen.
-  $description:it-IT: Regola il numero di particelle nelle esplosioni, negli effetti radiali, nei razzi e nelle supernove.
-  $description:es-ES: Controla el número de partículas en estallidos, efectos radiales, cohetes y supernovas.
-  #! $min: 6
-  #! $max: 48
-  #! $format: slider
-- ClickBurst: true
-  $name: Original Click Burst
-  $name:pt-PT: Rasto original ao clicar
-  $name:pt-BR: Rastro original ao clicar
-  $name:fr-FR: Explosion de traînées d'origine
-  $name:de-DE: Ursprünglicher Klickausbruch
-  $name:it-IT: Scia originale al clic
-  $name:es-ES: Estallido original al hacer clic
-  $description: Also draws the original colorful streak burst when that button's animation is enabled.
-  $description:pt-PT: Desenha também o rasto colorido original quando a animação desse botão está ativa.
-  $description:pt-BR: Desenha também o rastro colorido original quando a animação desse botão está ativa.
-  $description:fr-FR: Affiche également l'explosion de traînées colorées d'origine à chaque clic.
-  $description:de-DE: Zeichnet bei jedem Klick zusätzlich den ursprünglichen farbigen Spurenausbruch.
-  $description:it-IT: Disegna anche l'esplosione originale di scie colorate a ogni clic.
-  $description:es-ES: También dibuja el estallido original de trazos de colores en cada clic.
-- UseAnimatedCursors: true
-  $name: Animated Neon Pointer
-  $name:pt-PT: Ponteiro neon animado
-  $name:pt-BR: Ponteiro neon animado
-  $name:fr-FR: Pointeur néon animé
-  $name:de-DE: Animierter Neonzeiger
-  $name:it-IT: Puntatore neon animato
-  $name:es-ES: Puntero de neón animado
-  $description: Draws original animated shapes for supported cursor roles using the selected palette, replacing their system cursors while active. The Windows cursor scheme is restored when disabled.
-  $description:pt-PT: Desenha formas animadas originais para os estados de cursor suportados com a paleta escolhida, substituindo os cursores de sistema enquanto está ativo. O esquema do Windows é restaurado ao desativar.
-  $description:pt-BR: Desenha formas animadas originais para os estados de cursor suportados com a paleta escolhida, substituindo os cursores de sistema enquanto está ativo. O esquema do Windows é restaurado ao desativar.
-  $description:fr-FR: Dessine des formes animées originales pour les rôles de curseur pris en charge avec la palette choisie, en remplaçant leurs curseurs système pendant l'activation. Le schéma Windows est restauré à la désactivation.
-  $description:de-DE: Zeichnet eigene animierte Formen für unterstützte Cursorrollen mit der gewählten Palette und ersetzt währenddessen die Systemcursor. Beim Deaktivieren wird das Windows-Schema wiederhergestellt.
-  $description:it-IT: Disegna forme animate originali per i ruoli supportati usando la palette scelta e sostituisce i relativi cursori di sistema mentre è attivo. Alla disattivazione viene ripristinato lo schema Windows.
-  $description:es-ES: Dibuja formas animadas originales para los roles compatibles con la paleta elegida y sustituye sus cursores del sistema mientras está activo. Al desactivarlo se restaura el esquema de Windows.
-- CursorStyle: galaxy
-  $name: Pointer Design
-  $name:pt-PT: Design do ponteiro
-  $name:pt-BR: Design do ponteiro
-  $description: Selects the base appearance of the animated pointer.
-  $description:pt-PT: Escolhe o aspeto base do ponteiro animado.
-  $description:pt-BR: Escolha o aspeto base do ponteiro animado.
-  $options:
-  - galaxy: Galaxy Neon
-  - classic: Classic Aura
-  $options:pt-PT:
-  - galaxy: Galaxy Neon
-  - classic: Aura clássico
-  $options:pt-BR:
-  - galaxy: Galaxy Neon
-  - classic: Aura clássico
-- CursorAddon: none
-  $name: Supplementary Animation
-  $name:pt-PT: Animação complementar
-  $name:pt-BR: Animação complementar
-  $description: Adds an optional gradient contour, orbiting particles, or expanding pulse rings to either pointer design.
-  $description:pt-PT: Adiciona um contorno com degradé, partículas em órbita ou anéis Pulse expansivos a qualquer design do ponteiro.
-  $description:pt-BR: Adiciona um contorno com degradé, partículas em órbita ou anéis Pulse expansivos a qualquer design do ponteiro.
-  $options:
-  - none: None
-  - galaxy: Outline + rotating gradient
-  - orbital: Orbital (orbiting particles)
-  - pulse: Pulse (expanding energy rings)
-  $options:pt-PT:
-  - none: Nenhuma
-  - galaxy: Contorno + degradé rotativo
-  - orbital: Orbital (partículas em órbita)
-  - pulse: Pulse (anéis de energia expansivos)
-  $options:pt-BR:
-  - none: Nenhuma
-  - galaxy: Contorno + degradé rotativo
-  - orbital: Orbital (partículas em órbita)
-  - pulse: Pulse (anéis de energia expansivos)
-- PointerFill: clear
-  $name: Pointer Fill
-  $name:pt-PT: Preenchimento do ponteiro
-  $name:pt-BR: Preenchimento do ponteiro
-  $name:fr-FR: Remplissage du pointeur
-  $name:de-DE: Zeigerfüllung
-  $name:it-IT: Riempimento del puntatore
-  $name:es-ES: Relleno del puntero
-  $description: Fill inside the pointer when "Outline + rotating gradient" is active. Transparent keeps the pointer see-through like all the other designs.
-  $description:pt-PT: Preenchimento interior do ponteiro quando "Contorno + degradé rotativo" está ativo. Transparente mantém o ponteiro translúcido como os outros designs.
-  $description:pt-BR: Preenchimento interno do ponteiro quando "Contorno + degradé rotativo" está ativo. Transparente mantém o ponteiro translúcido como os outros designs.
-  $description:fr-FR: Remplissage intérieur du pointeur quand "Contour + dégradé rotatif" est actif. Transparent garde le pointeur translucide comme les autres designs.
-  $description:de-DE: Füllung im Inneren des Zeigers, wenn "Kontur + rotierender Verlauf" aktiv ist. Transparent lässt den Zeiger wie alle anderen Designs durchsichtig.
-  $description:it-IT: Riempimento interno del puntatore quando "Contorno + sfumatura rotante" è attivo. Trasparente mantiene il puntatore semitrasparente come gli altri design.
-  $description:es-ES: Relleno interior del puntero cuando "Contorno + degradado rotativo" está activo. Transparente mantiene el puntero translúcido como los demás diseños.
-  $options:
-  - clear: Transparent
-  - tint: Soft color tint
-  - dark: Dark glass
-  $options:pt-PT:
-  - clear: Transparente
-  - tint: Tom de cor suave
-  - dark: Vidro escuro
-  $options:pt-BR:
-  - clear: Transparente
-  - tint: Tom de cor suave
-  - dark: Vidro escuro
-  $options:fr-FR:
-  - clear: Transparent
-  - tint: Teinte douce
-  - dark: Verre sombre
-  $options:de-DE:
-  - clear: Transparent
-  - tint: Sanfte Farbtönung
-  - dark: Dunkles Glas
-  $options:it-IT:
-  - clear: Trasparente
-  - tint: Tinta leggera
-  - dark: Vetro scuro
-  $options:es-ES:
-  - clear: Transparente
-  - tint: Tinte suave
-  - dark: Cristal oscuro
-- CursorSize: 100
-  $name: Animated Pointer Size
-  $name:pt-PT: Tamanho do ponteiro animado
-  $name:pt-BR: Tamanho do ponteiro animado
-  $description: Sets the scale of the animated cursor independently of the trail.
-  $description:pt-PT: Define a escala do cursor animado independentemente do rasto.
-  $description:pt-BR: Define a escala do cursor animado independentemente do rastro.
-  #! $min: 40
-  #! $max: 220
-  #! $format: slider
-- ColorSpeed: 100
-  $name: Gradient Rotation Speed
-  $name:pt-PT: Velocidade de rotação das cores
-  $name:pt-BR: Velocidade de rotação das cores
-  $description: How fast the colors rotate around the pointer (0 = frozen, 100 = default, 300 = fast).
-  $description:pt-PT: Velocidade a que as cores rodam à volta do ponteiro (0 = parado, 100 = normal, 300 = rápido).
-  $description:pt-BR: Velocidade a que as cores rodam à volta do ponteiro (0 = parado, 100 = normal, 300 = rápido).
-- NativeCursorOnPreviews: true
-  $name: Native Cursor on Taskbar Previews
-  $name:pt-PT: Cursor nativo nas pré-visualizações da barra de tarefas
-  $name:pt-BR: Cursor nativo nas pré-visualizações da barra de tarefas
-  $name:fr-FR: Curseur natif sur les aperçus de la barre des tâches
-  $name:de-DE: Standardcursor bei Taskleisten-Vorschauen
-  $name:it-IT: Cursore nativo sulle anteprime della barra delle applicazioni
-  $name:es-ES: Cursor nativo en las vistas previas de la barra de tareas
-  $description: Shows the regular Windows cursor while hovering taskbar and Alt+Tab previews, so the pointer never disappears there. The animated pointer returns as soon as you leave the preview.
-  $description:pt-PT: Mostra o cursor normal do Windows ao passar sobre as pré-visualizações da barra de tarefas e do Alt+Tab, para que o ponteiro nunca desapareça. O ponteiro animado volta ao sair da pré-visualização.
-  $description:pt-BR: Mostra o cursor normal do Windows ao passar sobre as pré-visualizações da barra de tarefas e do Alt+Tab, para que o ponteiro nunca desapareça. O ponteiro animado volta ao sair da pré-visualização.
-  $description:fr-FR: Affiche le curseur Windows normal au survol des aperçus de la barre des tâches et d'Alt+Tab, pour que le pointeur ne disparaisse jamais. Le pointeur animé revient dès que vous quittez l'aperçu.
-  $description:de-DE: Zeigt den normalen Windows-Cursor über Vorschauen der Taskleiste und von Alt+Tab, damit der Zeiger dort nie verschwindet. Der animierte Zeiger kehrt zurück, sobald die Vorschau verlassen wird.
-  $description:it-IT: Mostra il cursore normale di Windows sopra le anteprime della barra delle applicazioni e di Alt+Tab, così il puntatore non scompare mai. Il puntatore animato torna appena esci dall'anteprima.
-  $description:es-ES: Muestra el cursor normal de Windows sobre las vistas previas de la barra de tareas y de Alt+Tab, para que el puntero nunca desaparezca. El puntero animado vuelve al salir de la vista previa.
-- PauseInFullscreen: true
-  $name: Pause in Fullscreen Apps and Games
-  $name:pt-PT: Pausar em jogos e aplicações em ecrã inteiro
-  $name:pt-BR: Pausar em jogos e aplicativos em tela cheia
-  $name:fr-FR: Pause dans les jeux et applications plein écran
-  $name:de-DE: Bei Vollbild-Apps und Spielen pausieren
-  $name:it-IT: Pausa nelle app e nei giochi a schermo intero
-  $name:es-ES: Pausar en juegos y apps a pantalla completa
-  $description: Hides trails and effects and gives the normal Windows cursor back while a fullscreen game or presentation is running. Saves performance and avoids conflicts with games.
-  $description:pt-PT: Oculta rastos e efeitos e devolve o cursor normal do Windows enquanto um jogo ou apresentação em ecrã inteiro está a decorrer. Poupa desempenho e evita conflitos com jogos.
-  $description:pt-BR: Oculta rastros e efeitos e devolve o cursor normal do Windows enquanto um jogo ou apresentação em tela cheia está em execução. Economiza desempenho e evita conflitos com jogos.
-  $description:fr-FR: Masque les traînées et effets et rend le curseur Windows normal pendant un jeu ou une présentation en plein écran. Économise des ressources et évite les conflits avec les jeux.
-  $description:de-DE: Blendet Spuren und Effekte aus und gibt den normalen Windows-Cursor zurück, solange ein Vollbildspiel oder eine Präsentation läuft. Spart Leistung und vermeidet Konflikte mit Spielen.
-  $description:it-IT: Nasconde scie ed effetti e restituisce il cursore normale di Windows mentre è in esecuzione un gioco o una presentazione a schermo intero. Risparmia prestazioni ed evita conflitti con i giochi.
-  $description:es-ES: Oculta rastros y efectos y devuelve el cursor normal de Windows mientras se ejecuta un juego o una presentación a pantalla completa. Ahorra rendimiento y evita conflictos con los juegos.
+- colors:
+  - $name: Colors
+    $name:pt-PT: Cores
+    $name:pt-BR: Cores
+    $name:fr-FR: Couleurs
+    $name:de-DE: Farben
+    $name:it-IT: Colori
+    $name:es-ES: Colores
+  - ColorPreset: custom
+    $name: Color Preset
+    $name:pt-PT: Paleta de cores
+    $name:pt-BR: Paleta de cores
+    $name:fr-FR: Palette de couleurs
+    $name:de-DE: Farbvorlage
+    $name:it-IT: Tavolozza colori
+    $name:es-ES: Paleta de colores
+    $description: Pick a ready-made neon palette, or choose Custom to use your own three colors below. Presets override the three color pickers without erasing the colors you saved.
+    $description:pt-PT: Escolhe uma paleta neon pronta, ou Personalizada para usares as tuas três cores abaixo. As paletas substituem os três seletores sem apagar as cores que guardaste.
+    $description:pt-BR: Escolha uma paleta neon pronta, ou Personalizada para usar suas três cores abaixo. As paletas substituem os três seletores sem apagar as cores que você salvou.
+    $description:fr-FR: Choisissez une palette néon prête à l'emploi, ou Personnalisée pour utiliser vos trois couleurs ci-dessous. Les palettes remplacent les trois sélecteurs sans effacer vos couleurs enregistrées.
+    $description:de-DE: Wähle eine fertige Neon-Palette oder Benutzerdefiniert, um die drei Farben unten zu verwenden. Vorlagen ersetzen die drei Farbwähler, ohne deine gespeicherten Farben zu löschen.
+    $description:it-IT: Scegli una tavolozza neon pronta, oppure Personalizzata per usare i tre colori qui sotto. Le tavolozze sostituiscono i tre selettori senza cancellare i colori salvati.
+    $description:es-ES: Elige una paleta neón lista para usar, o Personalizada para usar tus tres colores de abajo. Las paletas sustituyen los tres selectores sin borrar los colores guardados.
+    $options:
+    - custom: Custom (colors below)
+    - darkwave: Darkwave Neon
+    - synthwave: Synthwave Sunset
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Neon Fire
+    - ice: Ghost Ice
+    $options:pt-PT:
+    - custom: Personalizada (cores abaixo)
+    - darkwave: Neon Darkwave
+    - synthwave: Synthwave pôr do sol
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Fogo neon
+    - ice: Gelo fantasma
+    $options:pt-BR:
+    - custom: Personalizada (cores abaixo)
+    - darkwave: Neon Darkwave
+    - synthwave: Synthwave pôr do sol
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Fogo neon
+    - ice: Gelo fantasma
+    $options:fr-FR:
+    - custom: Personnalisée (couleurs ci-dessous)
+    - darkwave: Néon Darkwave
+    - synthwave: Synthwave coucher de soleil
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurore
+    - fire: Feu néon
+    - ice: Glace fantôme
+    $options:de-DE:
+    - custom: Benutzerdefiniert (Farben unten)
+    - darkwave: Darkwave-Neon
+    - synthwave: Synthwave-Sonnenuntergang
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Neon-Feuer
+    - ice: Geister-Eis
+    $options:it-IT:
+    - custom: Personalizzata (colori sotto)
+    - darkwave: Neon Darkwave
+    - synthwave: Synthwave tramonto
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Fuoco neon
+    - ice: Ghiaccio spettrale
+    $options:es-ES:
+    - custom: Personalizada (colores abajo)
+    - darkwave: Neón Darkwave
+    - synthwave: Synthwave atardecer
+    - cyberpunk: Cyberpunk
+    - vaporwave: Vaporwave
+    - aurora: Aurora
+    - fire: Fuego neón
+    - ice: Hielo fantasma
+  - PrimaryColor: "#FF2BD6"
+    $name: Primary Color
+    $name:pt-PT: Cor principal
+    $name:pt-BR: Cor principal
+    $name:fr-FR: Couleur principale
+    $name:de-DE: Primärfarbe
+    $name:it-IT: Colore primario
+    $name:es-ES: Color principal
+    $description: Sets the brightest color in the trail.
+    $description:pt-PT: Define a cor mais luminosa do rasto.
+    $description:pt-BR: Define a cor mais luminosa do rastro.
+    $description:fr-FR: Définit la couleur la plus lumineuse de la traînée.
+    $description:de-DE: Legt die hellste Farbe der Cursor-Spur fest.
+    $description:it-IT: Imposta il colore più luminoso della scia.
+    $description:es-ES: Define el color más brillante del rastro.
+    #! $format: colorRgb
+  - SecondaryColor: "#7B2FFF"
+    $name: Secondary Color
+    $name:pt-PT: Cor secundária
+    $name:pt-BR: Cor secundária
+    $name:fr-FR: Couleur secondaire
+    $name:de-DE: Sekundärfarbe
+    $name:it-IT: Colore secondario
+    $name:es-ES: Color secundario
+    $description: Sets the secondary color used in curves and outer glow.
+    $description:pt-PT: Define a cor secundária usada nas curvas e no brilho exterior.
+    $description:pt-BR: Define a cor secundária usada nas curvas e no brilho exterior.
+    $description:fr-FR: Définit la couleur secondaire utilisée dans les courbes et la lueur extérieure.
+    $description:de-DE: Legt die Sekundärfarbe für Kurven und äußeren Leuchteffekt fest.
+    $description:it-IT: Imposta il colore secondario usato nelle curve e nel bagliore esterno.
+    $description:es-ES: Define el color secundario usado en las curvas y el resplandor exterior.
+    #! $format: colorRgb
+  - TertiaryColor: "#00E5FF"
+    $name: Tertiary Color
+    $name:pt-PT: Cor terciária
+    $name:pt-BR: Cor terciária
+    $name:fr-FR: Couleur tertiaire
+    $name:de-DE: Tertiärfarbe
+    $name:it-IT: Colore terziario
+    $name:es-ES: Color terciario
+    $description: Sets the third color blended into the trail and its swirls.
+    $description:pt-PT: Define a terceira cor misturada no rasto e nos redemoinhos.
+    $description:pt-BR: Define a terceira cor misturada no rastro e nos redemoinhos.
+    $description:fr-FR: Définit la troisième couleur mêlée à la traînée et à ses volutes.
+    $description:de-DE: Legt die dritte Farbe fest, die in die Spur und ihre Wirbel eingemischt wird.
+    $description:it-IT: Imposta il terzo colore miscelato nella scia e nei suoi vortici.
+    $description:es-ES: Define el tercer color que se mezcla en el rastro y sus remolinos.
+    #! $format: colorRgb
+  - ColorSpeed: 100
+    $name: Gradient Rotation Speed
+    $name:pt-PT: Velocidade de rotação das cores
+    $name:pt-BR: Velocidade de rotação das cores
+    $name:fr-FR: Vitesse de rotation des couleurs
+    $name:de-DE: Rotationsgeschwindigkeit der Farben
+    $name:it-IT: Velocità di rotazione dei colori
+    $name:es-ES: Velocidad de rotación de los colores
+    $description: How fast the colors rotate around the pointer (0 = frozen, 100 = default, 300 = fast).
+    $description:pt-PT: Velocidade a que as cores rodam à volta do ponteiro (0 = parado, 100 = normal, 300 = rápido).
+    $description:pt-BR: Velocidade a que as cores rodam à volta do ponteiro (0 = parado, 100 = normal, 300 = rápido).
+    $description:fr-FR: Vitesse de rotation des couleurs autour du pointeur (0 = figé, 100 = normal, 300 = rapide).
+    $description:de-DE: Wie schnell die Farben um den Zeiger rotieren (0 = still, 100 = normal, 300 = schnell).
+    $description:it-IT: Velocità con cui i colori ruotano attorno al puntatore (0 = fermo, 100 = normale, 300 = veloce).
+    $description:es-ES: Velocidad a la que giran los colores alrededor del puntero (0 = parado, 100 = normal, 300 = rápido).
+- trail:
+  - $name: Trail
+    $name:pt-PT: Rasto
+    $name:pt-BR: Rastro
+    $name:fr-FR: Traînée
+    $name:de-DE: Spur
+    $name:it-IT: Scia
+    $name:es-ES: Rastro
+  - TrailStyle: neon
+    $name: Trail Style
+    $name:pt-PT: Estilo do rasto
+    $name:pt-BR: Estilo do rastro
+    $name:fr-FR: Style de traînée
+    $name:de-DE: Spurstil
+    $name:it-IT: Stile della scia
+    $name:es-ES: Estilo del rastro
+    $description: Chooses the shape drawn behind the cursor.
+    $description:pt-PT: Escolhe a forma desenhada atrás do cursor.
+    $description:pt-BR: Escolha a forma desenhada atrás do cursor.
+    $description:fr-FR: Choisit la forme dessinée derrière le curseur.
+    $description:de-DE: Wählt die Form aus, die hinter dem Cursor gezeichnet wird.
+    $description:it-IT: Sceglie la forma disegnata dietro al cursore.
+    $description:es-ES: Elige la forma que se dibuja detrás del cursor.
+    $options:
+    - neon: Neon Fluid
+    - snow: Snowflakes
+    - fireworks: Ember Sparks
+    - butterflies: Butterfly Flutter
+    - stars: Twinkling Stars
+    - bubbles: Bubbles
+    - leaves: Drifting Leaves
+    - hearts: Floating Hearts
+    $options:pt-PT:
+    - neon: Neon fluido
+    - snow: Flocos de neve
+    - fireworks: Rasto de brasas
+    - butterflies: Borboletas esvoaçantes
+    - stars: Estrelas cintilantes
+    - bubbles: Bolhas
+    - leaves: Folhas à deriva
+    - hearts: Corações flutuantes
+    $options:pt-BR:
+    - neon: Neon fluido
+    - snow: Flocos de neve
+    - fireworks: Rastro de brasas
+    - butterflies: Borboletas esvoaçantes
+    - stars: Estrelas cintilantes
+    - bubbles: Bolhas
+    - leaves: Folhas à deriva
+    - hearts: Corações flutuantes
+    $options:fr-FR:
+    - neon: Néon fluide
+    - snow: Flocons de neige
+    - fireworks: Étincelles
+    - butterflies: Papillons virevoltants
+    - stars: Étoiles scintillantes
+    - bubbles: Bulles
+    - leaves: Feuilles flottantes
+    - hearts: Cœurs flottants
+    $options:de-DE:
+    - neon: Fließendes Neon
+    - snow: Schneeflocken
+    - fireworks: Glutfunken
+    - butterflies: Flatternde Schmetterlinge
+    - stars: Funkelnde Sterne
+    - bubbles: Blasen
+    - leaves: Treibende Blätter
+    - hearts: Schwebende Herzen
+    $options:it-IT:
+    - neon: Neon fluido
+    - snow: Fiocchi di neve
+    - fireworks: Scintille
+    - butterflies: Farfalle svolazzanti
+    - stars: Stelle scintillanti
+    - bubbles: Bolle
+    - leaves: Foglie fluttuanti
+    - hearts: Cuori fluttuanti
+    $options:es-ES:
+    - neon: Neón fluido
+    - snow: Copos de nieve
+    - fireworks: Chispas
+    - butterflies: Mariposas revoloteando
+    - stars: Estrellas centelleantes
+    - bubbles: Burbujas
+    - leaves: Hojas a la deriva
+    - hearts: Corazones flotantes
+  - TrailDensity: 100
+    $name: Trail Density
+    $name:pt-PT: Densidade do rasto
+    $name:pt-BR: Densidade do rastro
+    $name:fr-FR: Densité de la traînée
+    $name:de-DE: Spurdichte
+    $name:it-IT: Densità della scia
+    $name:es-ES: Densidad del rastro
+    $description: Controls the spacing between trail elements; higher values make the trail denser.
+    $description:pt-PT: Controla o espaçamento entre os elementos; valores mais altos tornam o rasto mais denso.
+    $description:pt-BR: Controla o espaçamento entre os elementos; valores mais altos tornam o rastro mais denso.
+    $description:fr-FR: Règle l'espacement entre les éléments ; une valeur plus élevée rend la traînée plus dense.
+    $description:de-DE: Bestimmt den Abstand zwischen den Spurelementen; höhere Werte machen die Spur dichter.
+    $description:it-IT: Regola la distanza tra gli elementi; valori più alti rendono la scia più densa.
+    $description:es-ES: Controla el espacio entre los elementos; los valores más altos hacen que el rastro sea más denso.
+    #! $min: 50
+    #! $max: 200
+    #! $format: slider
+  - Size: 100
+    $name: Trail Size
+    $name:pt-PT: Tamanho do rasto
+    $name:pt-BR: Tamanho do rastro
+    $name:fr-FR: Taille de la traînée
+    $name:de-DE: Spurgröße
+    $name:it-IT: Dimensione della scia
+    $name:es-ES: Tamaño del rastro
+    $description: Sets the overall trail size as a percentage.
+    $description:pt-PT: Define o tamanho geral do rasto em percentagem.
+    $description:pt-BR: Define o tamanho geral do rastro em porcentagem.
+    $description:fr-FR: Définit la taille globale de la traînée en pourcentage.
+    $description:de-DE: Legt die Gesamtgröße der Spur in Prozent fest.
+    $description:it-IT: Definisce la dimensione complessiva della scia in percentuale.
+    $description:es-ES: Define el tamaño general del rastro en porcentaje.
+    #! $min: 40
+    #! $max: 220
+    #! $format: slider
+  - Duration: 1250
+    $name: Trail Lifetime
+    $name:pt-PT: Duração do rasto
+    $name:pt-BR: Duração do rastro
+    $name:fr-FR: Durée de vie de la traînée
+    $name:de-DE: Lebensdauer der Spur
+    $name:it-IT: Durata della scia
+    $name:es-ES: Duración del rastro
+    $description: How long the trail takes to fade, in milliseconds.
+    $description:pt-PT: Tempo que o rasto demora a desaparecer, em milissegundos.
+    $description:pt-BR: Tempo que o rastro leva para desaparecer, em milissegundos.
+    $description:fr-FR: Durée d'estompement de la traînée, en millisecondes.
+    $description:de-DE: Gibt an, wie lange die Spur in Millisekunden zum Ausblenden benötigt.
+    $description:it-IT: Indica in millisecondi quanto impiega la scia a dissolversi.
+    $description:es-ES: Indica cuánto tarda en desvanecerse el rastro, en milisegundos.
+    #! $min: 300
+    #! $max: 3000
+    #! $format: slider
+  - Blur: 70
+    $name: Glow Softness
+    $name:pt-PT: Suavidade do brilho
+    $name:pt-BR: Suavidade do brilho
+    $name:fr-FR: Douceur de la lueur
+    $name:de-DE: Weichheit des Leuchteffekts
+    $name:it-IT: Morbidezza del bagliore
+    $name:es-ES: Suavidad del resplandor
+    $description: Controls the softness of the trail edges and glow.
+    $description:pt-PT: Controla a suavidade das margens e do brilho do rasto.
+    $description:pt-BR: Controla a suavidade das margens e do brilho do rastro.
+    $description:fr-FR: Règle la douceur des bords de la traînée et de la lueur.
+    $description:de-DE: Steuert die Weichheit der Spurränder und des Leuchteffekts.
+    $description:it-IT: Controlla la morbidezza dei bordi della scia e del bagliore.
+    $description:es-ES: Controla la suavidad de los bordes del rastro y del resplandor.
+    #! $min: 0
+    #! $max: 100
+    #! $format: slider
+  - Intensity: 100
+    $name: Trail Brightness
+    $name:pt-PT: Brilho do rasto
+    $name:pt-BR: Brilho do rastro
+    $name:fr-FR: Luminosité de la traînée
+    $name:de-DE: Helligkeit der Spur
+    $name:it-IT: Luminosità della scia
+    $name:es-ES: Brillo del rastro
+    $description: Controls the overall trail brightness.
+    $description:pt-PT: Controla o brilho geral do rasto.
+    $description:pt-BR: Controla o brilho geral do rastro.
+    $description:fr-FR: Règle la luminosité globale de la traînée.
+    $description:de-DE: Steuert die Gesamthelligkeit der Spur.
+    $description:it-IT: Controlla la luminosità complessiva della scia.
+    $description:es-ES: Controla el brillo general del rastro.
+    #! $min: 10
+    #! $max: 200
+    #! $format: slider
+  - Swirl: 100
+    $name: Swirl
+    $name:pt-PT: Redemoinho
+    $name:pt-BR: Redemoinho
+    $name:fr-FR: Tourbillon
+    $name:de-DE: Wirbel
+    $name:it-IT: Vortice
+    $name:es-ES: Remolino
+    $description: Controls how far the curves drift from the cursor path.
+    $description:pt-PT: Controla o afastamento das curvas em relação ao percurso do cursor.
+    $description:pt-BR: Controla o afastamento das curvas em relação ao percurso do cursor.
+    $description:fr-FR: Règle l'écart des courbes par rapport au parcours du curseur.
+    $description:de-DE: Bestimmt, wie weit die Kurven vom Cursorpfad abweichen.
+    $description:it-IT: Regola quanto le curve si allontanano dal percorso del cursore.
+    $description:es-ES: Controla cuánto se desvían las curvas del recorrido del cursor.
+    #! $min: 0
+    #! $max: 200
+    #! $format: slider
+  - StopFlow: 100
+    $name: Drift After Stopping
+    $name:pt-PT: Deriva após parar
+    $name:pt-BR: Deriva após parar
+    $name:fr-FR: Dérive à l'arrêt
+    $name:de-DE: Nachdriften nach dem Anhalten
+    $name:it-IT: Deriva dopo l'arresto
+    $name:es-ES: Deriva al detenerse
+    $description: How strongly the trail continues moving after the cursor stops. Zero disables it.
+    $description:pt-PT: Intensidade com que o rasto continua a mover-se depois de o cursor parar. Zero desativa.
+    $description:pt-BR: Intensidade com que o rastro continua a mover-se depois de o cursor parar. Zero desativa.
+    $description:fr-FR: Règle la poursuite du mouvement après l'arrêt du curseur. Zéro désactive cette option.
+    $description:de-DE: Steuert, wie stark sich die Spur nach dem Anhalten des Cursors weiterbewegt. Null deaktiviert die Funktion.
+    $description:it-IT: Regola quanto la scia continua a muoversi dopo l'arresto del cursore. Zero disattiva la funzione.
+    $description:es-ES: Controla cuánto sigue moviéndose el rastro cuando se detiene el cursor. Cero lo desactiva.
+    #! $min: 0
+    #! $max: 200
+    #! $format: slider
+- click:
+  - $name: Click effects
+    $name:pt-PT: Efeitos de clique
+    $name:pt-BR: Efeitos de clique
+    $name:fr-FR: Effets de clic
+    $name:de-DE: Klickeffekte
+    $name:it-IT: Effetti di clic
+    $name:es-ES: Efectos de clic
+  - ClickEffect: impulse
+    $name: Default Click Animation
+    $name:pt-PT: Animação de clique predefinida
+    $name:pt-BR: Animação de clique padrão
+    $name:fr-FR: Animation du clic
+    $name:de-DE: Klickanimation
+    $name:it-IT: Animazione del clic
+    $name:es-ES: Animación del clic
+    $description: Default animation used by buttons set to inherit.
+    $description:pt-PT: Animação predefinida usada pelos botões configurados para herdar.
+    $description:pt-BR: Animação padrão usada pelos botões configurados para herdar.
+    $description:fr-FR: Animation par défaut utilisée par les boutons configurés pour hériter.
+    $description:de-DE: Standardanimation für Tasten, die die Standardeinstellung übernehmen.
+    $description:it-IT: Animazione predefinita usata dai pulsanti impostati su eredita.
+    $description:es-ES: Animación predeterminada usada por los botones configurados para heredar.
+    $options:
+    - off: Off
+    - impulse: Pulse Burst
+    - orbit: Orbiting Orbs
+    - particles: Particle Burst
+    - explosion: Radial Burst
+    - fireworks: Rocket Fireworks
+    - energy: Energy Arcs
+    - shockwave: Double Shockwave
+    - supernova: Starburst
+    - rings: Triple Rings
+    $options:pt-PT:
+    - off: Desativada
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:pt-BR:
+    - off: Desativado
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:fr-FR:
+    - off: Désactivée
+    - impulse: Impulsion
+    - orbit: Orbes en orbite
+    - particles: Explosion de particules
+    - explosion: Éclat radial
+    - fireworks: Feux d'artifice
+    - energy: Arcs d'énergie
+    - shockwave: Double onde de choc
+    - supernova: Supernova
+    - rings: Trois anneaux
+    $options:de-DE:
+    - off: Aus
+    - impulse: Impulswelle
+    - orbit: Kreisende Energiekugeln
+    - particles: Partikelausbruch
+    - explosion: Radialer Ausbruch
+    - fireworks: Raketenfeuerwerk
+    - energy: Energiebögen
+    - shockwave: Doppelte Schockwelle
+    - supernova: Sternenexplosion
+    - rings: Dreifachringe
+    $options:it-IT:
+    - off: Disattivata
+    - impulse: Impulso
+    - orbit: Sfere in orbita
+    - particles: Esplosione di particelle
+    - explosion: Esplosione radiale
+    - fireworks: Fuochi d'artificio a razzo
+    - energy: Archi di energia
+    - shockwave: Doppia onda d'urto
+    - supernova: Supernova
+    - rings: Tre anelli
+    $options:es-ES:
+    - off: Desactivado
+    - impulse: Pulso expansivo
+    - orbit: Orbes en órbita
+    - particles: Explosión de partículas
+    - explosion: Estallido radial
+    - fireworks: Fuegos artificiales con cohetes
+    - energy: Arcos de energía
+    - shockwave: Doble onda de choque
+    - supernova: Supernova
+    - rings: Triple anillo
+  - LeftClickEffect: inherit
+    $name: Left Button Animation
+    $name:pt-PT: Animação do botão esquerdo
+    $name:pt-BR: Animação do botão esquerdo
+    $name:fr-FR: Animation du bouton gauche
+    $name:de-DE: Animation der linken Taste
+    $name:it-IT: Animazione del pulsante sinistro
+    $name:es-ES: Animación del botón izquierdo
+    $description: Choose the left-click animation, or inherit the default setting.
+    $description:pt-PT: Escolhe a animação do clique esquerdo ou usa a animação predefinida.
+    $description:pt-BR: Escolha a animação do clique esquerdo ou use a animação padrão.
+    $description:fr-FR: Choisit l'animation du clic gauche ou utilise le réglage par défaut.
+    $description:de-DE: Wählt die Animation für den Klick mit der linken Taste oder verwendet die Standardeinstellung.
+    $description:it-IT: Sceglie l'animazione del clic sinistro o usa l'impostazione predefinita.
+    $description:es-ES: Elige la animación del clic izquierdo o usa la predeterminada.
+    $options:
+    - inherit: Use default
+    - off: Off
+    - impulse: Pulse Burst
+    - orbit: Orbiting Orbs
+    - particles: Particle Burst
+    - explosion: Radial Burst
+    - fireworks: Rocket Fireworks
+    - energy: Energy Arcs
+    - shockwave: Double Shockwave
+    - supernova: Starburst
+    - rings: Triple Rings
+    $options:pt-PT:
+    - inherit: Usar predefinição
+    - off: Desativada
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:pt-BR:
+    - inherit: Usar padrão
+    - off: Desativado
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:fr-FR:
+    - inherit: Utiliser le défaut
+    - off: Désactivée
+    - impulse: Impulsion
+    - orbit: Orbes en orbite
+    - particles: Explosion de particules
+    - explosion: Éclat radial
+    - fireworks: Feux d'artifice
+    - energy: Arcs d'énergie
+    - shockwave: Double onde de choc
+    - supernova: Supernova
+    - rings: Trois anneaux
+    $options:de-DE:
+    - inherit: Standard verwenden
+    - off: Aus
+    - impulse: Impulswelle
+    - orbit: Kreisende Energiekugeln
+    - particles: Partikelausbruch
+    - explosion: Radialer Ausbruch
+    - fireworks: Raketenfeuerwerk
+    - energy: Energiebögen
+    - shockwave: Doppelte Schockwelle
+    - supernova: Sternenexplosion
+    - rings: Dreifachringe
+    $options:it-IT:
+    - inherit: Usa predefinita
+    - off: Disattivata
+    - impulse: Impulso
+    - orbit: Sfere in orbita
+    - particles: Esplosione di particelle
+    - explosion: Esplosione radiale
+    - fireworks: Fuochi d'artificio a razzo
+    - energy: Archi di energia
+    - shockwave: Doppia onda d'urto
+    - supernova: Supernova
+    - rings: Tre anelli
+    $options:es-ES:
+    - inherit: Usar predeterminada
+    - off: Desactivado
+    - impulse: Pulso expansivo
+    - orbit: Orbes en órbita
+    - particles: Explosión de partículas
+    - explosion: Estallido radial
+    - fireworks: Fuegos artificiales con cohetes
+    - energy: Arcos de energía
+    - shockwave: Doble onda de choque
+    - supernova: Supernova
+    - rings: Triple anillo
+  - MiddleClickEffect: inherit
+    $name: Middle Button Animation
+    $name:pt-PT: Animação do botão do meio
+    $name:pt-BR: Animação do botão do meio
+    $name:fr-FR: Animation du bouton central
+    $name:de-DE: Animation der mittleren Taste
+    $name:it-IT: Animazione del pulsante centrale
+    $name:es-ES: Animación del botón central
+    $description: Choose the middle-click animation, or inherit the default setting.
+    $description:pt-PT: Escolhe a animação do clique do meio ou usa a animação predefinida.
+    $description:pt-BR: Escolha a animação do clique do meio ou use a animação padrão.
+    $description:fr-FR: Choisit l'animation du clic central ou utilise le réglage par défaut.
+    $description:de-DE: Wählt die Animation für den Klick mit der mittleren Taste oder verwendet die Standardeinstellung.
+    $description:it-IT: Sceglie l'animazione del clic centrale o usa l'impostazione predefinita.
+    $description:es-ES: Elige la animación del clic central o usa la predeterminada.
+    $options:
+    - inherit: Use default
+    - off: Off
+    - impulse: Pulse Burst
+    - orbit: Orbiting Orbs
+    - particles: Particle Burst
+    - explosion: Radial Burst
+    - fireworks: Rocket Fireworks
+    - energy: Energy Arcs
+    - shockwave: Double Shockwave
+    - supernova: Starburst
+    - rings: Triple Rings
+    $options:pt-PT:
+    - inherit: Usar predefinição
+    - off: Desativada
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:pt-BR:
+    - inherit: Usar padrão
+    - off: Desativado
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:fr-FR:
+    - inherit: Utiliser le défaut
+    - off: Désactivée
+    - impulse: Impulsion
+    - orbit: Orbes en orbite
+    - particles: Explosion de particules
+    - explosion: Éclat radial
+    - fireworks: Feux d'artifice
+    - energy: Arcs d'énergie
+    - shockwave: Double onde de choc
+    - supernova: Supernova
+    - rings: Trois anneaux
+    $options:de-DE:
+    - inherit: Standard verwenden
+    - off: Aus
+    - impulse: Impulswelle
+    - orbit: Kreisende Energiekugeln
+    - particles: Partikelausbruch
+    - explosion: Radialer Ausbruch
+    - fireworks: Raketenfeuerwerk
+    - energy: Energiebögen
+    - shockwave: Doppelte Schockwelle
+    - supernova: Sternenexplosion
+    - rings: Dreifachringe
+    $options:it-IT:
+    - inherit: Usa predefinita
+    - off: Disattivata
+    - impulse: Impulso
+    - orbit: Sfere in orbita
+    - particles: Esplosione di particelle
+    - explosion: Esplosione radiale
+    - fireworks: Fuochi d'artificio a razzo
+    - energy: Archi di energia
+    - shockwave: Doppia onda d'urto
+    - supernova: Supernova
+    - rings: Tre anelli
+    $options:es-ES:
+    - inherit: Usar predeterminada
+    - off: Desactivado
+    - impulse: Pulso expansivo
+    - orbit: Orbes en órbita
+    - particles: Explosión de partículas
+    - explosion: Estallido radial
+    - fireworks: Fuegos artificiales con cohetes
+    - energy: Arcos de energía
+    - shockwave: Doble onda de choque
+    - supernova: Supernova
+    - rings: Triple anillo
+  - RightClickEffect: inherit
+    $name: Right Button Animation
+    $name:pt-PT: Animação do botão direito
+    $name:pt-BR: Animação do botão direito
+    $name:fr-FR: Animation du bouton droit
+    $name:de-DE: Animation der rechten Taste
+    $name:it-IT: Animazione del pulsante destro
+    $name:es-ES: Animación del botón derecho
+    $description: Choose the right-click animation, or inherit the default setting.
+    $description:pt-PT: Escolhe a animação do clique direito ou usa a animação predefinida.
+    $description:pt-BR: Escolha a animação do clique direito ou use a animação padrão.
+    $description:fr-FR: Choisit l'animation du clic droit ou utilise le réglage par défaut.
+    $description:de-DE: Wählt die Animation für den Klick mit der rechten Taste oder verwendet die Standardeinstellung.
+    $description:it-IT: Sceglie l'animazione del clic destro o usa l'impostazione predefinita.
+    $description:es-ES: Elige la animación del clic derecho o usa la predeterminada.
+    $options:
+    - inherit: Use default
+    - off: Off
+    - impulse: Pulse Burst
+    - orbit: Orbiting Orbs
+    - particles: Particle Burst
+    - explosion: Radial Burst
+    - fireworks: Rocket Fireworks
+    - energy: Energy Arcs
+    - shockwave: Double Shockwave
+    - supernova: Starburst
+    - rings: Triple Rings
+    $options:pt-PT:
+    - inherit: Usar predefinição
+    - off: Desativada
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:pt-BR:
+    - inherit: Usar padrão
+    - off: Desativado
+    - impulse: Pulso expansivo
+    - orbit: Orbes em órbita
+    - particles: Explosão de partículas
+    - explosion: Expansão radial
+    - fireworks: Foguetes e fogo de artifício
+    - energy: Arcos de energia
+    - shockwave: Dupla onda de choque
+    - supernova: Explosão estelar
+    - rings: Três anéis
+    $options:fr-FR:
+    - inherit: Utiliser le défaut
+    - off: Désactivée
+    - impulse: Impulsion
+    - orbit: Orbes en orbite
+    - particles: Explosion de particules
+    - explosion: Éclat radial
+    - fireworks: Feux d'artifice
+    - energy: Arcs d'énergie
+    - shockwave: Double onde de choc
+    - supernova: Supernova
+    - rings: Trois anneaux
+    $options:de-DE:
+    - inherit: Standard verwenden
+    - off: Aus
+    - impulse: Impulswelle
+    - orbit: Kreisende Energiekugeln
+    - particles: Partikelausbruch
+    - explosion: Radialer Ausbruch
+    - fireworks: Raketenfeuerwerk
+    - energy: Energiebögen
+    - shockwave: Doppelte Schockwelle
+    - supernova: Sternenexplosion
+    - rings: Dreifachringe
+    $options:it-IT:
+    - inherit: Usa predefinita
+    - off: Disattivata
+    - impulse: Impulso
+    - orbit: Sfere in orbita
+    - particles: Esplosione di particelle
+    - explosion: Esplosione radiale
+    - fireworks: Fuochi d'artificio a razzo
+    - energy: Archi di energia
+    - shockwave: Doppia onda d'urto
+    - supernova: Supernova
+    - rings: Tre anelli
+    $options:es-ES:
+    - inherit: Usar predeterminada
+    - off: Desactivado
+    - impulse: Pulso expansivo
+    - orbit: Orbes en órbita
+    - particles: Explosión de partículas
+    - explosion: Estallido radial
+    - fireworks: Fuegos artificiales con cohetes
+    - energy: Arcos de energía
+    - shockwave: Doble onda de choque
+    - supernova: Supernova
+    - rings: Triple anillo
+  - ClickDuration: 850
+    $name: Click Animation Lifetime
+    $name:pt-PT: Duração da animação do clique
+    $name:pt-BR: Duração da animação do clique
+    $name:fr-FR: Durée de l'animation du clic
+    $name:de-DE: Lebensdauer der Klickanimation
+    $name:it-IT: Durata dell'animazione del clic
+    $name:es-ES: Duración de la animación del clic
+    $description: How long the click animation takes to fade, in milliseconds.
+    $description:pt-PT: Tempo que a animação de clique demora a desaparecer, em milissegundos.
+    $description:pt-BR: Tempo que a animação de clique leva para desaparecer, em milissegundos.
+    $description:fr-FR: Durée d'estompement de l'animation du clic, en millisecondes.
+    $description:de-DE: Gibt an, wie lange die Klickanimation in Millisekunden zum Ausblenden benötigt.
+    $description:it-IT: Indica in millisecondi quanto impiega l'animazione del clic a dissolversi.
+    $description:es-ES: Indica cuánto tarda en desvanecerse la animación del clic, en milisegundos.
+    #! $min: 250
+    #! $max: 1800
+    #! $format: slider
+  - ClickSize: 100
+    $name: Click Animation Size
+    $name:pt-PT: Tamanho da animação do clique
+    $name:pt-BR: Tamanho da animação do clique
+    $name:fr-FR: Taille de l'animation du clic
+    $name:de-DE: Größe der Klickanimation
+    $name:it-IT: Dimensione dell'animazione del clic
+    $name:es-ES: Tamaño de la animación del clic
+    $description: Sets the scale of the click animation.
+    $description:pt-PT: Define a escala da animação de clique.
+    $description:pt-BR: Define a escala da animação de clique.
+    $description:fr-FR: Définit l'échelle de l'animation du clic.
+    $description:de-DE: Legt die Skalierung der Klickanimation fest.
+    $description:it-IT: Imposta la scala dell'animazione del clic.
+    $description:es-ES: Define la escala de la animación del clic.
+    #! $min: 50
+    #! $max: 220
+    #! $format: slider
+  - ClickIntensity: 120
+    $name: Click Animation Brightness
+    $name:pt-PT: Brilho da animação do clique
+    $name:pt-BR: Brilho da animação do clique
+    $name:fr-FR: Luminosité de l'animation du clic
+    $name:de-DE: Helligkeit der Klickanimation
+    $name:it-IT: Luminosità dell'animazione del clic
+    $name:es-ES: Brillo de la animación del clic
+    $description: Controls the brightness of the click animation.
+    $description:pt-PT: Controla o brilho da animação de clique.
+    $description:pt-BR: Controla o brilho da animação de clique.
+    $description:fr-FR: Règle la luminosité de l'animation du clic.
+    $description:de-DE: Steuert die Helligkeit der Klickanimation.
+    $description:it-IT: Controlla la luminosità dell'animazione del clic.
+    $description:es-ES: Controla el brillo de la animación del clic.
+    #! $min: 10
+    #! $max: 200
+    #! $format: slider
+  - ClickParticles: 18
+    $name: Particles per Click
+    $name:pt-PT: Partículas por clique
+    $name:pt-BR: Partículas por clique
+    $name:fr-FR: Particules par clic
+    $name:de-DE: Partikel pro Klick
+    $name:it-IT: Particelle per clic
+    $name:es-ES: Partículas por clic
+    $description: Controls particle counts in particle bursts, radial bursts, rockets and starbursts.
+    $description:pt-PT: Controla o número de partículas nas explosões, foguetes e explosões estelares.
+    $description:pt-BR: Controla o número de partículas nas explosões, foguetes e explosões estelares.
+    $description:fr-FR: Règle le nombre de particules des explosions, effets radiaux, fusées et supernovas.
+    $description:de-DE: Steuert die Partikelanzahl bei Partikelausbrüchen, radialen Effekten, Raketen und Sternenexplosionen.
+    $description:it-IT: Regola il numero di particelle nelle esplosioni, negli effetti radiali, nei razzi e nelle supernove.
+    $description:es-ES: Controla el número de partículas en estallidos, efectos radiales, cohetes y supernovas.
+    #! $min: 6
+    #! $max: 48
+    #! $format: slider
+  - ClickBurst: true
+    $name: Original Click Burst
+    $name:pt-PT: Rasto original ao clicar
+    $name:pt-BR: Rastro original ao clicar
+    $name:fr-FR: Explosion de traînées d'origine
+    $name:de-DE: Ursprünglicher Klickausbruch
+    $name:it-IT: Scia originale al clic
+    $name:es-ES: Estallido original al hacer clic
+    $description: Also draws the original colorful streak burst when that button's animation is enabled.
+    $description:pt-PT: Desenha também o rasto colorido original quando a animação desse botão está ativa.
+    $description:pt-BR: Desenha também o rastro colorido original quando a animação desse botão está ativa.
+    $description:fr-FR: Dessine aussi l'explosion de traînées colorées d'origine quand l'animation de ce bouton est active.
+    $description:de-DE: Zeichnet zusätzlich den ursprünglichen farbigen Spurenausbruch, wenn die Animation dieser Taste aktiv ist.
+    $description:it-IT: Disegna anche l'esplosione originale di scie colorate quando l'animazione di quel pulsante è attiva.
+    $description:es-ES: También dibuja el estallido original de trazos de colores cuando la animación de ese botón está activa.
+- pointer:
+  - $name: Animated pointer
+    $name:pt-PT: Ponteiro animado
+    $name:pt-BR: Ponteiro animado
+    $name:fr-FR: Pointeur animé
+    $name:de-DE: Animierter Zeiger
+    $name:it-IT: Puntatore animato
+    $name:es-ES: Puntero animado
+  - UseAnimatedCursors: true
+    $name: Animated Neon Pointer
+    $name:pt-PT: Ponteiro neon animado
+    $name:pt-BR: Ponteiro neon animado
+    $name:fr-FR: Pointeur néon animé
+    $name:de-DE: Animierter Neonzeiger
+    $name:it-IT: Puntatore neon animato
+    $name:es-ES: Puntero de neón animado
+    $description: Draws original animated shapes for supported cursor roles using the selected palette, replacing their system cursors while active. The Windows cursor scheme is restored when disabled.
+    $description:pt-PT: Desenha formas animadas originais para os estados de cursor suportados com a paleta escolhida, substituindo os cursores de sistema enquanto está ativo. O esquema do Windows é restaurado ao desativar.
+    $description:pt-BR: Desenha formas animadas originais para os estados de cursor suportados com a paleta escolhida, substituindo os cursores de sistema enquanto está ativo. O esquema do Windows é restaurado ao desativar.
+    $description:fr-FR: Dessine des formes animées originales pour les rôles de curseur pris en charge avec la palette choisie, en remplaçant leurs curseurs système pendant l'activation. Le schéma Windows est restauré à la désactivation.
+    $description:de-DE: Zeichnet eigene animierte Formen für unterstützte Cursorrollen mit der gewählten Palette und ersetzt währenddessen die Systemcursor. Beim Deaktivieren wird das Windows-Schema wiederhergestellt.
+    $description:it-IT: Disegna forme animate originali per i ruoli supportati usando la palette scelta e sostituisce i relativi cursori di sistema mentre è attivo. Alla disattivazione viene ripristinato lo schema Windows.
+    $description:es-ES: Dibuja formas animadas originales para los roles compatibles con la paleta elegida y sustituye sus cursores del sistema mientras está activo. Al desactivarlo se restaura el esquema de Windows.
+  - CursorStyle: galaxy
+    $name: Pointer Design
+    $name:pt-PT: Design do ponteiro
+    $name:pt-BR: Design do ponteiro
+    $name:fr-FR: Design du pointeur
+    $name:de-DE: Zeigerdesign
+    $name:it-IT: Design del puntatore
+    $name:es-ES: Diseño del puntero
+    $description: Selects the base appearance of the animated pointer.
+    $description:pt-PT: Escolhe o aspeto base do ponteiro animado.
+    $description:pt-BR: Escolha o aspeto base do ponteiro animado.
+    $description:fr-FR: Choisit l'apparence de base du pointeur animé.
+    $description:de-DE: Wählt das Grunddesign des animierten Zeigers.
+    $description:it-IT: Sceglie l'aspetto base del puntatore animato.
+    $description:es-ES: Elige el aspecto base del puntero animado.
+    $options:
+    - galaxy: Galaxy Neon
+    - classic: Classic Aura
+    $options:pt-PT:
+    - galaxy: Galaxy Neon
+    - classic: Aura clássico
+    $options:pt-BR:
+    - galaxy: Galaxy Neon
+    - classic: Aura clássico
+    $options:fr-FR:
+    - galaxy: Galaxy Neon
+    - classic: Aura classique
+    $options:de-DE:
+    - galaxy: Galaxy Neon
+    - classic: Klassische Aura
+    $options:it-IT:
+    - galaxy: Galaxy Neon
+    - classic: Aura classica
+    $options:es-ES:
+    - galaxy: Galaxy Neon
+    - classic: Aura clásica
+  - CursorAddon: none
+    $name: Supplementary Animation
+    $name:pt-PT: Animação complementar
+    $name:pt-BR: Animação complementar
+    $name:fr-FR: Animation complémentaire
+    $name:de-DE: Zusatzanimation
+    $name:it-IT: Animazione aggiuntiva
+    $name:es-ES: Animación complementaria
+    $description: Adds an optional gradient contour, orbiting particles, or expanding pulse rings to either pointer design.
+    $description:pt-PT: Adiciona um contorno com degradé, partículas em órbita ou anéis Pulse expansivos a qualquer design do ponteiro.
+    $description:pt-BR: Adiciona um contorno com degradé, partículas em órbita ou anéis Pulse expansivos a qualquer design do ponteiro.
+    $description:fr-FR: Ajoute un contour dégradé, des particules en orbite ou des anneaux d'impulsion à l'un ou l'autre design.
+    $description:de-DE: Fügt beiden Zeigerdesigns eine Verlaufskontur, kreisende Partikel oder expandierende Impulsringe hinzu.
+    $description:it-IT: Aggiunge un contorno sfumato, particelle in orbita o anelli di impulso a entrambi i design.
+    $description:es-ES: Añade un contorno degradado, partículas en órbita o anillos de pulso a ambos diseños.
+    $options:
+    - none: None
+    - galaxy: Outline + rotating gradient
+    - orbital: Orbital (orbiting particles)
+    - pulse: Pulse (expanding energy rings)
+    $options:pt-PT:
+    - none: Nenhuma
+    - galaxy: Contorno + degradé rotativo
+    - orbital: Orbital (partículas em órbita)
+    - pulse: Pulse (anéis de energia expansivos)
+    $options:pt-BR:
+    - none: Nenhuma
+    - galaxy: Contorno + degradé rotativo
+    - orbital: Orbital (partículas em órbita)
+    - pulse: Pulse (anéis de energia expansivos)
+    $options:fr-FR:
+    - none: Aucune
+    - galaxy: Contour + dégradé rotatif
+    - orbital: Orbital (particules en orbite)
+    - pulse: Pulse (anneaux d'énergie en expansion)
+    $options:de-DE:
+    - none: Keine
+    - galaxy: Kontur + rotierender Verlauf
+    - orbital: Orbital (kreisende Partikel)
+    - pulse: Pulse (expandierende Energieringe)
+    $options:it-IT:
+    - none: Nessuna
+    - galaxy: Contorno + sfumatura rotante
+    - orbital: Orbitale (particelle in orbita)
+    - pulse: Pulse (anelli di energia in espansione)
+    $options:es-ES:
+    - none: Ninguna
+    - galaxy: Contorno + degradado rotativo
+    - orbital: Orbital (partículas en órbita)
+    - pulse: Pulse (anillos de energía en expansión)
+  - PointerFill: clear
+    $name: Pointer Fill
+    $name:pt-PT: Preenchimento do ponteiro
+    $name:pt-BR: Preenchimento do ponteiro
+    $name:fr-FR: Remplissage du pointeur
+    $name:de-DE: Zeigerfüllung
+    $name:it-IT: Riempimento del puntatore
+    $name:es-ES: Relleno del puntero
+    $description: Fill inside the pointer when "Outline + rotating gradient" is active. Transparent keeps the pointer see-through like all the other designs.
+    $description:pt-PT: Preenchimento interior do ponteiro quando "Contorno + degradé rotativo" está ativo. Transparente mantém o ponteiro translúcido como os outros designs.
+    $description:pt-BR: Preenchimento interno do ponteiro quando "Contorno + degradé rotativo" está ativo. Transparente mantém o ponteiro translúcido como os outros designs.
+    $description:fr-FR: Remplissage intérieur du pointeur quand "Contour + dégradé rotatif" est actif. Transparent garde le pointeur translucide comme les autres designs.
+    $description:de-DE: Füllung im Inneren des Zeigers, wenn "Kontur + rotierender Verlauf" aktiv ist. Transparent lässt den Zeiger wie alle anderen Designs durchsichtig.
+    $description:it-IT: Riempimento interno del puntatore quando "Contorno + sfumatura rotante" è attivo. Trasparente mantiene il puntatore semitrasparente come gli altri design.
+    $description:es-ES: Relleno interior del puntero cuando "Contorno + degradado rotativo" está activo. Transparente mantiene el puntero translúcido como los demás diseños.
+    $options:
+    - clear: Transparent
+    - tint: Soft color tint
+    - dark: Dark glass
+    $options:pt-PT:
+    - clear: Transparente
+    - tint: Tom de cor suave
+    - dark: Vidro escuro
+    $options:pt-BR:
+    - clear: Transparente
+    - tint: Tom de cor suave
+    - dark: Vidro escuro
+    $options:fr-FR:
+    - clear: Transparent
+    - tint: Teinte douce
+    - dark: Verre sombre
+    $options:de-DE:
+    - clear: Transparent
+    - tint: Sanfte Farbtönung
+    - dark: Dunkles Glas
+    $options:it-IT:
+    - clear: Trasparente
+    - tint: Tinta leggera
+    - dark: Vetro scuro
+    $options:es-ES:
+    - clear: Transparente
+    - tint: Tinte suave
+    - dark: Cristal oscuro
+  - CursorSize: 100
+    $name: Animated Pointer Size
+    $name:pt-PT: Tamanho do ponteiro animado
+    $name:pt-BR: Tamanho do ponteiro animado
+    $name:fr-FR: Taille du pointeur animé
+    $name:de-DE: Größe des animierten Zeigers
+    $name:it-IT: Dimensione del puntatore animato
+    $name:es-ES: Tamaño del puntero animado
+    $description: Sets the scale of the animated cursor independently of the trail.
+    $description:pt-PT: Define a escala do cursor animado independentemente do rasto.
+    $description:pt-BR: Define a escala do cursor animado independentemente do rastro.
+    $description:fr-FR: Définit l'échelle du curseur animé indépendamment de la traînée.
+    $description:de-DE: Legt die Skalierung des animierten Cursors unabhängig von der Spur fest.
+    $description:it-IT: Imposta la scala del cursore animato indipendentemente dalla scia.
+    $description:es-ES: Define la escala del cursor animado independientemente del rastro.
+    #! $min: 40
+    #! $max: 220
+    #! $format: slider
+- music:
+  - $name: Music reaction
+    $name:pt-PT: Reação à música
+    $name:pt-BR: Reação à música
+    $name:fr-FR: Réaction à la musique
+    $name:de-DE: Musikreaktion
+    $name:it-IT: Reazione alla musica
+    $name:es-ES: Reacción a la música
+  - MusicReactive: true
+    $name: Pulse with the music
+    $name:pt-PT: Vibrar com a música
+    $name:pt-BR: Vibrar com a música
+    $name:fr-FR: Vibrer avec la musique
+    $name:de-DE: Mit der Musik pulsieren
+    $name:it-IT: Pulsare con la musica
+    $name:es-ES: Vibrar con la música
+    $description: The pointer, its glow and the trail pulse with whatever is playing on the default audio output (only the loudness level is read, no audio is recorded). Also available in the tray menu.
+    $description:pt-PT: O ponteiro, o brilho e o rasto pulsam com o que estiver a tocar na saída de áudio predefinida (só o nível de volume é lido, nada é gravado). Também disponível no menu do ícone da bandeja.
+    $description:pt-BR: O ponteiro, o brilho e o rastro pulsam com o que estiver tocando na saída de áudio padrão (apenas o nível de volume é lido, nada é gravado). Também disponível no menu do ícone da bandeja.
+    $description:fr-FR: Le pointeur, sa lueur et la traînée pulsent avec ce qui est lu sur la sortie audio par défaut (seul le niveau sonore est lu, rien n'est enregistré). Aussi disponible dans le menu de la zone de notification.
+    $description:de-DE: Zeiger, Leuchten und Spur pulsieren mit der Wiedergabe auf dem Standard-Audioausgang (nur der Lautstärkepegel wird gelesen, es wird nichts aufgenommen). Auch im Tray-Menü verfügbar.
+    $description:it-IT: Il puntatore, il bagliore e la scia pulsano con ciò che viene riprodotto sull'uscita audio predefinita (si legge solo il livello del volume, non si registra nulla). Disponibile anche nel menu dell'icona nella barra.
+    $description:es-ES: El puntero, su brillo y el rastro laten con lo que suene en la salida de audio predeterminada (solo se lee el nivel de volumen, no se graba nada). También disponible en el menú del icono de la bandeja.
+  - MusicStrength: 100
+    $name: Pulse strength
+    $name:pt-PT: Intensidade da pulsação
+    $name:pt-BR: Intensidade da pulsação
+    $name:fr-FR: Intensité de la pulsation
+    $name:de-DE: Pulsstärke
+    $name:it-IT: Intensità della pulsazione
+    $name:es-ES: Intensidad del pulso
+    $description: How strongly the cursor reacts to the music (100 = default).
+    $description:pt-PT: Quão forte o cursor reage à música (100 = normal).
+    $description:pt-BR: Quão forte o cursor reage à música (100 = padrão).
+    $description:fr-FR: Force de la réaction du curseur à la musique (100 = normal).
+    $description:de-DE: Wie stark der Cursor auf die Musik reagiert (100 = normal).
+    $description:it-IT: Quanto intensamente il cursore reagisce alla musica (100 = normale).
+    $description:es-ES: Con qué fuerza reacciona el cursor a la música (100 = normal).
+    #! $min: 20
+    #! $max: 250
+    #! $format: slider
+- tools:
+  - $name: Smart cursor helpers
+    $name:pt-PT: Ajudas inteligentes do cursor
+    $name:pt-BR: Ajudas inteligentes do cursor
+    $name:fr-FR: Aides intelligentes du curseur
+    $name:de-DE: Intelligente Cursor-Helfer
+    $name:it-IT: Aiuti intelligenti del cursore
+    $name:es-ES: Ayudas inteligentes del cursor
+  - FileTypeLabel: true
+    $name: File type label
+    $name:pt-PT: Etiqueta do tipo de ficheiro
+    $name:pt-BR: Etiqueta do tipo de arquivo
+    $name:fr-FR: Étiquette du type de fichier
+    $name:de-DE: Dateityp-Beschriftung
+    $name:it-IT: Etichetta del tipo di file
+    $name:es-ES: Etiqueta del tipo de archivo
+    $description: Shows the file type (extension, e.g. PNG) next to the cursor when it is over a file in File Explorer, the desktop or file dialogs.
+    $description:pt-PT: Mostra o tipo de ficheiro (extensão, p. ex. PNG) junto ao cursor quando está sobre um ficheiro no Explorador de Ficheiros, no ambiente de trabalho ou em janelas de ficheiros.
+    $description:pt-BR: Mostra o tipo de arquivo (extensão, p. ex. PNG) junto ao cursor quando está sobre um arquivo no Explorador de Arquivos, na área de trabalho ou em janelas de arquivos.
+    $description:fr-FR: Affiche le type de fichier (extension, p. ex. PNG) près du curseur au-dessus d'un fichier dans l'Explorateur, le Bureau ou les boîtes de dialogue de fichiers.
+    $description:de-DE: Zeigt den Dateityp (Erweiterung, z. B. PNG) neben dem Cursor an, wenn er über einer Datei im Explorer, auf dem Desktop oder in Dateidialogen steht.
+    $description:it-IT: Mostra il tipo di file (estensione, ad es. PNG) accanto al cursore quando si trova su un file in Esplora file, sul desktop o nelle finestre di dialogo dei file.
+    $description:es-ES: Muestra el tipo de archivo (extensión, p. ej. PNG) junto al cursor cuando está sobre un archivo en el Explorador, el escritorio o los cuadros de diálogo de archivos.
+  - CapsLockBadge: true
+    $name: Caps Lock badge
+    $name:pt-PT: Aviso de Caps Lock
+    $name:pt-BR: Aviso de Caps Lock
+    $name:fr-FR: Indicateur Verr. Maj
+    $name:de-DE: Feststelltaste-Anzeige
+    $name:it-IT: Indicatore Bloc Maiusc
+    $name:es-ES: Aviso de Bloq Mayús
+    $description: Shows a small CAPS badge next to the cursor while Caps Lock is on.
+    $description:pt-PT: Mostra um pequeno aviso CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
+    $description:pt-BR: Mostra um pequeno aviso CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
+    $description:fr-FR: Affiche un petit badge CAPS près du curseur quand Verr. Maj est activé.
+    $description:de-DE: Zeigt ein kleines CAPS-Symbol neben dem Cursor, solange die Feststelltaste aktiv ist.
+    $description:it-IT: Mostra un piccolo badge CAPS accanto al cursore finché Bloc Maiusc è attivo.
+    $description:es-ES: Muestra una pequeña insignia CAPS junto al cursor mientras Bloq Mayús está activado.
+  - ShakeToFind: true
+    $name: Shake to find
+    $name:pt-PT: Abanar para encontrar
+    $name:pt-BR: Balançar para encontrar
+    $name:fr-FR: Secouer pour retrouver
+    $name:de-DE: Schütteln zum Finden
+    $name:it-IT: Scuoti per trovare
+    $name:es-ES: Agitar para encontrar
+    $description: Shaking the mouse quickly back and forth briefly enlarges the pointer with pulse rings so it is easy to find.
+    $description:pt-PT: Abanar o rato rapidamente de um lado para o outro aumenta brevemente o ponteiro com anéis de pulso para o encontrar facilmente.
+    $description:pt-BR: Balançar o mouse rapidamente de um lado para o outro aumenta brevemente o ponteiro com anéis de pulso para encontrá-lo facilmente.
+    $description:fr-FR: Secouer rapidement la souris agrandit brièvement le pointeur avec des anneaux d'impulsion pour le retrouver facilement.
+    $description:de-DE: Schnelles Hin- und Herbewegen der Maus vergrößert den Zeiger kurz mit Impulsringen, damit er leicht zu finden ist.
+    $description:it-IT: Agitare rapidamente il mouse ingrandisce per un attimo il puntatore con anelli di impulso per ritrovarlo facilmente.
+    $description:es-ES: Mover el ratón rápidamente de un lado a otro agranda brevemente el puntero con anillos de pulso para localizarlo con facilidad.
+- seasons:
+  - $name: Seasons & festive themes
+    $name:pt-PT: Estações e temas festivos
+    $name:pt-BR: Estações e temas festivos
+    $name:fr-FR: Saisons et thèmes festifs
+    $name:de-DE: Jahreszeiten und Festtagsthemen
+    $name:it-IT: Stagioni e temi festivi
+    $name:es-ES: Estaciones y temas festivos
+  - SeasonTheme: off
+    $name: Seasonal / festive theme
+    $name:pt-PT: Tema sazonal / festivo
+    $name:pt-BR: Tema sazonal / festivo
+    $name:fr-FR: Thème saisonnier / festif
+    $name:de-DE: Jahreszeiten-/Festtagsthema
+    $name:it-IT: Tema stagionale / festivo
+    $name:es-ES: Tema estacional / festivo
+    $description: Changes the colors, trail and click animation to match a season or holiday. "Automatic" picks the theme from today's date. Also available in the tray menu.
+    $description:pt-PT: Muda as cores, o rasto e a animação de clique para combinar com uma estação ou festividade. "Automático" escolhe o tema pela data de hoje. Também disponível no menu da bandeja.
+    $description:pt-BR: Muda as cores, o rastro e a animação de clique para combinar com uma estação ou festividade. "Automático" escolhe o tema pela data de hoje. Também disponível no menu da bandeja.
+    $description:fr-FR: Adapte les couleurs, la traînée et l'animation de clic à une saison ou une fête. « Automatique » choisit le thème selon la date du jour. Aussi disponible dans le menu de la zone de notification.
+    $description:de-DE: Passt Farben, Spur und Klickanimation an eine Jahreszeit oder ein Fest an. „Automatisch" wählt das Thema nach dem heutigen Datum. Auch im Tray-Menü verfügbar.
+    $description:it-IT: Adatta colori, scia e animazione del clic a una stagione o a una festività. "Automatico" sceglie il tema in base alla data odierna. Disponibile anche nel menu della barra.
+    $description:es-ES: Adapta los colores, el rastro y la animación de clic a una estación o festividad. "Automático" elige el tema según la fecha de hoy. También disponible en el menú de la bandeja.
+    $options:
+    - off: Off
+    - auto: Automatic (by date)
+    - spring: Spring
+    - summer: Summer
+    - autumn: Autumn
+    - winter: Winter
+    - newyear: New Year
+    - valentine: Valentine's Day
+    - carnival: Carnival
+    - easter: Easter
+    - halloween: Halloween
+    - christmas: Christmas
+    $options:pt-PT:
+    - off: Desativado
+    - auto: Automático (pela data)
+    - spring: Primavera
+    - summer: Verão
+    - autumn: Outono
+    - winter: Inverno
+    - newyear: Ano Novo
+    - valentine: Dia dos Namorados
+    - carnival: Carnaval
+    - easter: Páscoa
+    - halloween: Halloween
+    - christmas: Natal
+    $options:pt-BR:
+    - off: Desativado
+    - auto: Automático (pela data)
+    - spring: Primavera
+    - summer: Verão
+    - autumn: Outono
+    - winter: Inverno
+    - newyear: Ano-Novo
+    - valentine: Dia dos Namorados
+    - carnival: Carnaval
+    - easter: Páscoa
+    - halloween: Halloween
+    - christmas: Natal
+    $options:fr-FR:
+    - off: Désactivé
+    - auto: Automatique (selon la date)
+    - spring: Printemps
+    - summer: Été
+    - autumn: Automne
+    - winter: Hiver
+    - newyear: Nouvel An
+    - valentine: Saint-Valentin
+    - carnival: Carnaval
+    - easter: Pâques
+    - halloween: Halloween
+    - christmas: Noël
+    $options:de-DE:
+    - off: Aus
+    - auto: Automatisch (nach Datum)
+    - spring: Frühling
+    - summer: Sommer
+    - autumn: Herbst
+    - winter: Winter
+    - newyear: Neujahr
+    - valentine: Valentinstag
+    - carnival: Karneval
+    - easter: Ostern
+    - halloween: Halloween
+    - christmas: Weihnachten
+    $options:it-IT:
+    - off: Disattivato
+    - auto: Automatico (in base alla data)
+    - spring: Primavera
+    - summer: Estate
+    - autumn: Autunno
+    - winter: Inverno
+    - newyear: Capodanno
+    - valentine: San Valentino
+    - carnival: Carnevale
+    - easter: Pasqua
+    - halloween: Halloween
+    - christmas: Natale
+    $options:es-ES:
+    - off: Desactivado
+    - auto: Automático (según la fecha)
+    - spring: Primavera
+    - summer: Verano
+    - autumn: Otoño
+    - winter: Invierno
+    - newyear: Año Nuevo
+    - valentine: San Valentín
+    - carnival: Carnaval
+    - easter: Pascua
+    - halloween: Halloween
+    - christmas: Navidad
+  - SeasonColors: true
+    $name: Theme colors
+    $name:pt-PT: Cores do tema
+    $name:pt-BR: Cores do tema
+    $name:fr-FR: Couleurs du thème
+    $name:de-DE: Themenfarben
+    $name:it-IT: Colori del tema
+    $name:es-ES: Colores del tema
+    $description: Use the theme palette instead of your chosen colors.
+    $description:pt-PT: Usa a paleta do tema em vez das cores escolhidas.
+    $description:pt-BR: Usa a paleta do tema em vez das cores escolhidas.
+    $description:fr-FR: Utilise la palette du thème au lieu de vos couleurs.
+    $description:de-DE: Verwendet die Themenpalette statt der gewählten Farben.
+    $description:it-IT: Usa la tavolozza del tema invece dei colori scelti.
+    $description:es-ES: Usa la paleta del tema en lugar de los colores elegidos.
+  - SeasonTrail: true
+    $name: Theme trail
+    $name:pt-PT: Rasto do tema
+    $name:pt-BR: Rastro do tema
+    $name:fr-FR: Traînée du thème
+    $name:de-DE: Themenspur
+    $name:it-IT: Scia del tema
+    $name:es-ES: Rastro del tema
+    $description: Use the theme trail (leaves, snow, hearts, fireworks...) instead of your chosen trail style.
+    $description:pt-PT: Usa o rasto do tema (folhas, neve, corações, fogo de artifício...) em vez do estilo escolhido.
+    $description:pt-BR: Usa o rastro do tema (folhas, neve, corações, fogos de artifício...) em vez do estilo escolhido.
+    $description:fr-FR: Utilise la traînée du thème (feuilles, neige, cœurs, feux d'artifice...) au lieu du style choisi.
+    $description:de-DE: Verwendet die Themenspur (Blätter, Schnee, Herzen, Feuerwerk...) statt des gewählten Stils.
+    $description:it-IT: Usa la scia del tema (foglie, neve, cuori, fuochi d'artificio...) invece dello stile scelto.
+    $description:es-ES: Usa el rastro del tema (hojas, nieve, corazones, fuegos artificiales...) en lugar del estilo elegido.
+  - SeasonClick: true
+    $name: Theme click animation
+    $name:pt-PT: Animação de clique do tema
+    $name:pt-BR: Animação de clique do tema
+    $name:fr-FR: Animation de clic du thème
+    $name:de-DE: Themen-Klickanimation
+    $name:it-IT: Animazione di clic del tema
+    $name:es-ES: Animación de clic del tema
+    $description: Use the theme click animation instead of your chosen one.
+    $description:pt-PT: Usa a animação de clique do tema em vez da escolhida.
+    $description:pt-BR: Usa a animação de clique do tema em vez da escolhida.
+    $description:fr-FR: Utilise l'animation de clic du thème au lieu de la vôtre.
+    $description:de-DE: Verwendet die Themen-Klickanimation statt der gewählten.
+    $description:it-IT: Usa l'animazione di clic del tema invece di quella scelta.
+    $description:es-ES: Usa la animación de clic del tema en lugar de la elegida.
+- behavior:
+  - $name: Behavior
+    $name:pt-PT: Comportamento
+    $name:pt-BR: Comportamento
+    $name:fr-FR: Comportement
+    $name:de-DE: Verhalten
+    $name:it-IT: Comportamento
+    $name:es-ES: Comportamiento
+  - NativeCursorOnPreviews: true
+    $name: Native Cursor on Taskbar Previews
+    $name:pt-PT: Cursor nativo nas pré-visualizações da barra de tarefas
+    $name:pt-BR: Cursor nativo nas pré-visualizações da barra de tarefas
+    $name:fr-FR: Curseur natif sur les aperçus de la barre des tâches
+    $name:de-DE: Standardcursor bei Taskleisten-Vorschauen
+    $name:it-IT: Cursore nativo sulle anteprime della barra delle applicazioni
+    $name:es-ES: Cursor nativo en las vistas previas de la barra de tareas
+    $description: Shows the regular Windows cursor while hovering taskbar and Alt+Tab previews, so the pointer never disappears there. The animated pointer returns as soon as you leave the preview.
+    $description:pt-PT: Mostra o cursor normal do Windows ao passar sobre as pré-visualizações da barra de tarefas e do Alt+Tab, para que o ponteiro nunca desapareça. O ponteiro animado volta ao sair da pré-visualização.
+    $description:pt-BR: Mostra o cursor normal do Windows ao passar sobre as pré-visualizações da barra de tarefas e do Alt+Tab, para que o ponteiro nunca desapareça. O ponteiro animado volta ao sair da pré-visualização.
+    $description:fr-FR: Affiche le curseur Windows normal au survol des aperçus de la barre des tâches et d'Alt+Tab, pour que le pointeur ne disparaisse jamais. Le pointeur animé revient dès que vous quittez l'aperçu.
+    $description:de-DE: Zeigt den normalen Windows-Cursor über Vorschauen der Taskleiste und von Alt+Tab, damit der Zeiger dort nie verschwindet. Der animierte Zeiger kehrt zurück, sobald die Vorschau verlassen wird.
+    $description:it-IT: Mostra il cursore normale di Windows sopra le anteprime della barra delle applicazioni e di Alt+Tab, così il puntatore non scompare mai. Il puntatore animato torna appena esci dall'anteprima.
+    $description:es-ES: Muestra el cursor normal de Windows sobre las vistas previas de la barra de tareas y de Alt+Tab, para que el puntero nunca desaparezca. El puntero animado vuelve al salir de la vista previa.
+  - PauseInFullscreen: true
+    $name: Pause in Fullscreen Apps and Games
+    $name:pt-PT: Pausar em jogos e aplicações em ecrã inteiro
+    $name:pt-BR: Pausar em jogos e aplicativos em tela cheia
+    $name:fr-FR: Pause dans les jeux et applications plein écran
+    $name:de-DE: Bei Vollbild-Apps und Spielen pausieren
+    $name:it-IT: Pausa nelle app e nei giochi a schermo intero
+    $name:es-ES: Pausar en juegos y apps a pantalla completa
+    $description: Hides trails and effects and gives the normal Windows cursor back while a fullscreen game or presentation is running. Saves performance and avoids conflicts with games.
+    $description:pt-PT: Oculta rastos e efeitos e devolve o cursor normal do Windows enquanto um jogo ou apresentação em ecrã inteiro está a decorrer. Poupa desempenho e evita conflitos com jogos.
+    $description:pt-BR: Oculta rastros e efeitos e devolve o cursor normal do Windows enquanto um jogo ou apresentação em tela cheia está em execução. Economiza desempenho e evita conflitos com jogos.
+    $description:fr-FR: Masque les traînées et effets et rend le curseur Windows normal pendant un jeu ou une présentation en plein écran. Économise des ressources et évite les conflits avec les jeux.
+    $description:de-DE: Blendet Spuren und Effekte aus und gibt den normalen Windows-Cursor zurück, solange ein Vollbildspiel oder eine Präsentation läuft. Spart Leistung und vermeidet Konflikte mit Spielen.
+    $description:it-IT: Nasconde scie ed effetti e restituisce il cursore normale di Windows mentre è in esecuzione un gioco o una presentazione a schermo intero. Risparmia prestazioni ed evita conflitti con i giochi.
+    $description:es-ES: Oculta rastros y efectos y devuelve el cursor normal de Windows mientras se ejecuta un juego o una presentación a pantalla completa. Ahorra rendimiento y evita conflictos con los juegos.
 */
 // ==/WindhawkModSettings==
 
@@ -863,20 +1388,13 @@ pointer and the effects always share the same colors.
 
 Credits: splitting the work into a tool process plus a small band window in Explorer follows the design of the Simple Cursor Trail mod (MIT license).
 
-New in 2.15: the mod is now a Windhawk tool mod. It runs in its own
-windhawk.exe process, so it no longer loads inside other programs; Explorer only
-hosts one small window. Exiting from the tray, disabling the mod or killing the
-process always restores your real cursors.
-
-New in 2.13: Color Preset setting with ready-made neon palettes
-(Darkwave, Synthwave, Cyberpunk, Vaporwave, Aurora, Neon Fire, Ghost Ice);
-choose Custom to keep using your own three colors.
-
-New in 2.12: darkwave neon default colors (magenta, ultraviolet, cyan); the
-outlined pointer is transparent again (new "Pointer Fill" setting); the normal
-Windows cursor is shown over taskbar and Alt+Tab previews so the pointer no
-longer vanishes there; trails pause automatically in fullscreen games and
-presentations.
+Smart extras (each one has its own on/off setting, grouped in the mod settings):
+- Music reaction: the pointer, its glow and the trail pulse with the audio that is playing (only the loudness level of the default output is read; nothing is recorded). It can also be toggled from the tray menu.
+- File type label: a small neon pill with the extension (for example PNG) or type appears next to the cursor over files in File Explorer, the desktop and file dialogs.
+- Caps Lock badge: a CAPS pill shows next to the cursor while Caps Lock is on.
+- Shake to find: shake the mouse quickly and the pointer briefly grows with pulse rings.
+- Seasonal and festive themes: spring, summer, autumn, winter, New Year, Valentine's Day, Carnival, Easter, Halloween and Christmas change the colors, the trail (leaves, snow, hearts, fireworks...) and the click animation. "Automatic" picks the theme from the date; there is also a tray menu toggle.
+- The tray icon is a generated neon cursor in your palette colors.
 
 ## Português (Portugal)
 
@@ -929,20 +1447,13 @@ por isso o ponteiro e os efeitos partilham sempre as mesmas cores.
 
 Créditos: a divisão em processo próprio mais uma pequena janela no Explorer segue o desenho do mod Simple Cursor Trail (licença MIT).
 
-Novo na 2.15: o mod passou a ser um "tool mod" do Windhawk. Corre no seu
-próprio processo windhawk.exe e já não é carregado dentro de outros programas;
-o Explorer apenas aloja uma pequena janela. Sair pela bandeja, desativar o mod
-ou terminar o processo devolve sempre os teus cursores.
-
-Novo na 2.13: opção "Paleta de cores" com paletas neon prontas (Darkwave,
-Synthwave, Cyberpunk, Vaporwave, Aurora, Fogo neon, Gelo fantasma); escolhe
-Personalizada para continuares a usar as tuas três cores.
-
-Novo na 2.12: cores predefinidas neon darkwave (magenta, ultravioleta, ciano);
-o ponteiro com contorno volta a ser transparente (nova opção "Preenchimento do
-ponteiro"); o cursor normal do Windows aparece nas pré-visualizações da barra de
-tarefas e do Alt+Tab, por isso o ponteiro deixa de desaparecer; os efeitos
-pausam automaticamente em jogos e apresentações em ecrã inteiro.
+Extras inteligentes (cada um com a sua opção de ligar/desligar, agrupados nas definições do mod):
+- Reação à música: o ponteiro, o brilho e o rasto pulsam com o áudio que está a tocar (só é lido o nível de volume da saída predefinida; nada é gravado). Também se liga/desliga no menu da bandeja.
+- Etiqueta do tipo de ficheiro: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre ficheiros no Explorador de Ficheiros, no ambiente de trabalho e em janelas de ficheiros.
+- Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
+- Abanar para encontrar: abana o rato rapidamente e o ponteiro cresce por instantes com anéis de pulso.
+- Temas sazonais e festivos: primavera, verão, outono, inverno, Ano Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rasto (folhas, neve, corações, fogo de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
+- O ícone da bandeja é um cursor neon gerado nas cores da tua paleta.
 
 ## Português (Brasil)
 
@@ -982,20 +1493,13 @@ por isso o ponteiro e os efeitos partilham sempre as mesmas cores.
 
 Créditos: a divisão em processo próprio mais uma pequena janela no Explorer segue o desenho do mod Simple Cursor Trail (licença MIT).
 
-Novo na 2.15: o mod passou a ser um "tool mod" do Windhawk. Corre no seu
-próprio processo windhawk.exe e já não é carregado dentro de outros programas;
-o Explorer apenas hospeda uma pequena janela. Sair pela bandeja, desativar o mod
-ou encerrar o processo devolve sempre os seus cursores.
-
-Novo na 2.13: opção "Paleta de cores" com paletas neon prontas (Darkwave,
-Synthwave, Cyberpunk, Vaporwave, Aurora, Fogo neon, Gelo fantasma); escolha
-Personalizada para continuar usando suas três cores.
-
-Novo na 2.12: cores predefinidas neon darkwave (magenta, ultravioleta, ciano);
-o ponteiro com contorno volta a ser transparente (nova opção "Preenchimento do
-ponteiro"); o cursor normal do Windows aparece nas pré-visualizações da barra de
-tarefas e do Alt+Tab, por isso o ponteiro deixa de sumir; os efeitos
-pausam automaticamente em jogos e apresentações em tela cheia.
+Extras inteligentes (cada um com sua própria opção de ligar/desligar, agrupados nas configurações do mod):
+- Reação à música: o ponteiro, o brilho e o rastro pulsam com o áudio que está tocando (só o nível de volume da saída padrão é lido; nada é gravado). Também liga/desliga no menu da bandeja.
+- Etiqueta do tipo de arquivo: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre arquivos no Explorador de Arquivos, na área de trabalho e em janelas de arquivos.
+- Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
+- Balançar para encontrar: balance o mouse rapidamente e o ponteiro cresce por instantes com anéis de pulso.
+- Temas sazonais e festivos: primavera, verão, outono, inverno, Ano-Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rastro (folhas, neve, corações, fogos de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
+- O ícone da bandeja é um cursor neon gerado nas cores da sua paleta.
 
 ## Français
 
@@ -1039,18 +1543,13 @@ clic et des palettes prêtes à l'emploi.
 
 Crédits : la séparation en un processus dédié et une petite fenêtre dans Explorer s'inspire du mod Simple Cursor Trail (licence MIT).
 
-Nouveautés 2.15 : le mod est désormais un tool mod Windhawk. Il s'exécute dans
-son propre processus windhawk.exe ; Explorer n'héberge qu'une petite fenêtre.
-Quitter depuis la barre, désactiver le mod ou arrêter le processus restaure
-toujours vos curseurs.
-
-Nouveautés 2.13 : option « Palette de couleurs » avec des palettes néon prêtes
-à l'emploi ; choisissez Personnalisée pour garder vos trois couleurs.
-
-Nouveautés 2.12 : couleurs néon darkwave par défaut ; le pointeur à contour est
-de nouveau transparent (option « Remplissage du pointeur ») ; le curseur Windows
-normal s'affiche sur les aperçus de la barre des tâches et d'Alt+Tab ; pause
-automatique en plein écran.
+Extras intelligents (chacun avec son propre réglage, regroupés dans les paramètres du mod) :
+- Réaction à la musique : le pointeur, sa lueur et la traînée pulsent avec l'audio en cours (seul le niveau sonore de la sortie par défaut est lu ; rien n'est enregistré). Aussi activable depuis le menu de la zone de notification.
+- Étiquette du type de fichier : une petite pastille néon avec l'extension (par exemple PNG) ou le type apparaît près du curseur sur les fichiers dans l'Explorateur, le Bureau et les boîtes de dialogue.
+- Indicateur Verr. Maj : une pastille CAPS s'affiche près du curseur tant que Verr. Maj est actif.
+- Secouer pour retrouver : secouez la souris et le pointeur grossit brièvement avec des anneaux d'impulsion.
+- Thèmes saisonniers et festifs : printemps, été, automne, hiver, Nouvel An, Saint-Valentin, Carnaval, Pâques, Halloween et Noël changent couleurs, traînée (feuilles, neige, cœurs, feux d'artifice...) et animation de clic. « Automatique » choisit selon la date ; un bouton existe aussi dans le menu de la zone de notification.
+- L'icône de la zone de notification est un curseur néon généré aux couleurs de votre palette.
 
 ## Deutsch
 
@@ -1092,17 +1591,13 @@ Farbpaletten in einem Mod.
 
 Danksagung: Die Aufteilung in einen eigenen Prozess und ein kleines Fenster in Explorer folgt dem Design des Mods Simple Cursor Trail (MIT-Lizenz).
 
-Neu in 2.15: Der Mod ist jetzt ein Windhawk-Tool-Mod und läuft in einem
-eigenen windhawk.exe-Prozess; Explorer hostet nur ein kleines Fenster. Beenden
-über das Tray-Symbol, Deaktivieren oder Beenden des Prozesses stellt immer
-deine Cursor wieder her.
-
-Neu in 2.13: Option "Farbvorlage" mit fertigen Neon-Paletten; mit
-Benutzerdefiniert bleiben deine drei Farben erhalten.
-
-Neu in 2.12: Darkwave-Neon-Standardfarben; der Zeiger mit Kontur ist wieder
-transparent (Option "Zeigerfüllung"); über Vorschauen der Taskleiste und von
-Alt+Tab erscheint der normale Windows-Cursor; automatische Pause im Vollbild.
+Intelligente Extras (jedes mit eigenem Schalter, in den Mod-Einstellungen gruppiert):
+- Musikreaktion: Zeiger, Leuchten und Spur pulsieren mit der laufenden Wiedergabe (nur der Lautstärkepegel des Standardausgangs wird gelesen; es wird nichts aufgenommen). Auch im Tray-Menü schaltbar.
+- Dateityp-Beschriftung: Eine kleine Neon-Pille mit der Erweiterung (z. B. PNG) oder dem Typ erscheint neben dem Cursor über Dateien im Explorer, auf dem Desktop und in Dateidialogen.
+- Feststelltaste-Anzeige: Eine CAPS-Pille erscheint neben dem Cursor, solange die Feststelltaste aktiv ist.
+- Schütteln zum Finden: Schnelles Schütteln der Maus lässt den Zeiger kurz mit Impulsringen wachsen.
+- Jahreszeiten- und Festtagsthemen: Frühling, Sommer, Herbst, Winter, Neujahr, Valentinstag, Karneval, Ostern, Halloween und Weihnachten ändern Farben, Spur (Blätter, Schnee, Herzen, Feuerwerk...) und Klickanimation. „Automatisch" wählt nach Datum; es gibt auch einen Schalter im Tray-Menü.
+- Das Tray-Symbol ist ein generierter Neon-Cursor in Ihren Palettenfarben.
 
 ## Italiano
 
@@ -1144,17 +1639,13 @@ tavolozze pronte.
 
 Crediti: la divisione in un processo dedicato e una piccola finestra in Explorer segue il design del mod Simple Cursor Trail (licenza MIT).
 
-Novità 2.15: il mod è ora un tool mod di Windhawk e gira nel proprio processo
-windhawk.exe; Explorer ospita solo una piccola finestra. Uscire dalla barra,
-disattivare il mod o terminare il processo ripristina sempre i tuoi cursori.
-
-Novità 2.13: opzione "Tavolozza colori" con tavolozze neon pronte; con
-Personalizzata mantieni i tuoi tre colori.
-
-Novità 2.12: colori neon darkwave predefiniti; il puntatore con contorno è di
-nuovo trasparente (opzione "Riempimento del puntatore"); il cursore normale di
-Windows appare sulle anteprime della barra e di Alt+Tab; pausa automatica a
-schermo intero.
+Extra intelligenti (ognuno con la propria opzione, raggruppati nelle impostazioni del mod):
+- Reazione alla musica: puntatore, bagliore e scia pulsano con l'audio in riproduzione (si legge solo il livello del volume dell'uscita predefinita; non si registra nulla). Attivabile anche dal menu della barra.
+- Etichetta del tipo di file: una piccola pillola neon con l'estensione (ad es. PNG) o il tipo compare accanto al cursore sui file in Esplora file, sul desktop e nelle finestre di dialogo.
+- Badge Bloc Maiusc: una pillola CAPS compare accanto al cursore finché Bloc Maiusc è attivo.
+- Scuoti per trovare: scuotendo rapidamente il mouse il puntatore si ingrandisce un attimo con anelli di impulso.
+- Temi stagionali e festivi: primavera, estate, autunno, inverno, Capodanno, San Valentino, Carnevale, Pasqua, Halloween e Natale cambiano colori, scia (foglie, neve, cuori, fuochi d'artificio...) e animazione del clic. "Automatico" sceglie in base alla data; c'è anche un interruttore nel menu della barra.
+- L'icona nella barra è un cursore neon generato con i colori della tavolozza.
 
 ## Español
 
@@ -1196,18 +1687,13 @@ listas para usar.
 
 Créditos: la división en un proceso propio y una pequeña ventana en Explorer sigue el diseño del mod Simple Cursor Trail (licencia MIT).
 
-Novedades 2.15: el mod ahora es un tool mod de Windhawk y se ejecuta en su
-propio proceso windhawk.exe; Explorer solo aloja una pequeña ventana. Salir
-desde la bandeja, desactivar el mod o terminar el proceso restaura siempre tus
-cursores.
-
-Novedades 2.13: opción "Paleta de colores" con paletas neón listas; con
-Personalizada conservas tus tres colores.
-
-Novedades 2.12: colores neón darkwave por defecto; el puntero con contorno vuelve
-a ser transparente (opción "Relleno del puntero"); el cursor normal de Windows
-aparece en las vistas previas de la barra de tareas y de Alt+Tab; pausa
-automática a pantalla completa.
+Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del mod):
+- Reacción a la música: el puntero, su brillo y el rastro laten con el audio que suena (solo se lee el nivel de volumen de la salida predeterminada; no se graba nada). También se activa desde el menú de la bandeja.
+- Etiqueta del tipo de archivo: una pequeña píldora neón con la extensión (por ejemplo PNG) o el tipo aparece junto al cursor sobre archivos en el Explorador, el escritorio y los cuadros de diálogo.
+- Insignia de Bloq Mayús: una píldora CAPS aparece junto al cursor mientras Bloq Mayús está activado.
+- Agitar para encontrar: agita el ratón rápidamente y el puntero crece un instante con anillos de pulso.
+- Temas estacionales y festivos: primavera, verano, otoño, invierno, Año Nuevo, San Valentín, Carnaval, Pascua, Halloween y Navidad cambian colores, rastro (hojas, nieve, corazones, fuegos artificiales...) y animación de clic. "Automático" elige según la fecha; también hay un botón en el menú de la bandeja.
+- El icono de la bandeja es un cursor neón generado con los colores de tu paleta.
 */
 // ==/WindhawkModReadme==
 
@@ -1215,6 +1701,10 @@ automática a pantalla completa.
 #define NOMINMAX
 #include <windows.h>
 #include <shellapi.h>
+#include <dwmapi.h>
+#include <mmdeviceapi.h>
+#include <uiautomationclient.h>
+#include <windhawk_utils.h>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -1235,6 +1725,8 @@ constexpr UINT kRefreshCursorRolesMessage = WM_APP + 2;
 constexpr UINT_PTR kTimerId = 1;
 constexpr UINT kTrayIconId = 1;
 constexpr UINT kMenuToggle = 2001;
+constexpr UINT kMenuMusic = 2003;
+constexpr UINT kMenuSeason = 2004;
 constexpr UINT kMenuExit = 2002;
 constexpr int kTimerIntervalMs = 16;
 constexpr float kTrailSpacing = 6.0f;
@@ -1338,6 +1830,15 @@ struct Settings {
     bool pauseInFullscreen = true;
 
     int colorSpeed = 100;
+    bool musicReactive = true;
+    int musicStrength = 100;
+    bool fileTypeLabel = true;
+    bool capsLockBadge = true;
+    bool shakeToFind = true;
+    int seasonTheme = 0;   // see SeasonTheme enum
+    bool seasonColors = true;
+    bool seasonTrail = true;
+    bool seasonClick = true;
 };
 struct TrailPoint { float x, y, vx, vy, phase, age; bool burst, drifting; };
 struct ClickAnimation { float x, y, age, phase; int style; };
@@ -1660,31 +2161,162 @@ bool IsShellCursorContextAtPoint(POINT point) {
     return false;
 }
 
+enum SeasonTheme {
+    kSeasonOff = 0,
+    kSeasonAuto,
+    kSeasonSpring,
+    kSeasonSummer,
+    kSeasonAutumn,
+    kSeasonWinter,
+    kSeasonNewYear,
+    kSeasonValentine,
+    kSeasonCarnival,
+    kSeasonEaster,
+    kSeasonHalloween,
+    kSeasonChristmas,
+    kSeasonCount,
+};
+
+constexpr PCWSTR kSeasonNames[] = {
+    L"off", L"auto", L"spring", L"summer", L"autumn", L"winter", L"newyear",
+    L"valentine", L"carnival", L"easter", L"halloween", L"christmas",
+};
+
+struct SeasonDefinition {
+    Color colors[3];
+    int trail;
+    int click;
+};
+
+constexpr SeasonDefinition kSeasonDefinitions[kSeasonCount] = {
+    {{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, kTrailNeon, kClickEffectImpulse},
+    {{{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}, kTrailNeon, kClickEffectImpulse},
+    // spring: blossom pink, fresh green, pale yellow
+    {{{255, 140, 190}, {140, 225, 110}, {255, 238, 130}}, kTrailButterflies, kClickEffectParticles},
+    // summer: sun yellow, coral, sea cyan
+    {{{255, 196, 40}, {255, 98, 70}, {40, 210, 255}}, kTrailBubbles, kClickEffectSupernova},
+    // autumn: amber, rust, gold
+    {{{255, 138, 28}, {198, 58, 24}, {242, 200, 64}}, kTrailLeaves, kClickEffectExplosion},
+    // winter: ice blue, periwinkle, white
+    {{{170, 224, 255}, {110, 160, 255}, {255, 255, 255}}, kTrailSnow, kClickEffectRings},
+    // new year: gold, white, magenta
+    {{{255, 214, 0}, {255, 255, 255}, {255, 70, 200}}, kTrailFireworks, kClickEffectFireworks},
+    // valentine: rose, pink, crimson
+    {{{255, 60, 120}, {255, 150, 190}, {210, 30, 90}}, kTrailHearts, kClickEffectImpulse},
+    // carnival: magenta, green, yellow
+    {{{255, 60, 200}, {60, 220, 90}, {255, 220, 40}}, kTrailStars, kClickEffectExplosion},
+    // easter: lilac, mint, butter
+    {{{214, 170, 255}, {150, 232, 190}, {255, 236, 150}}, kTrailButterflies, kClickEffectOrbit},
+    // halloween: orange, violet, toxic green
+    {{{255, 120, 0}, {150, 50, 220}, {120, 255, 60}}, kTrailStars, kClickEffectEnergy},
+    // christmas: red, green, warm gold
+    {{{255, 48, 56}, {30, 200, 96}, {255, 226, 120}}, kTrailSnow, kClickEffectSupernova},
+};
+
+int ParseSeasonTheme(PCWSTR value) {
+    for (int i = 0; value && i < kSeasonCount; ++i) {
+        if (lstrcmpiW(value, kSeasonNames[i]) == 0) return i;
+    }
+    return kSeasonOff;
+}
+
+int DayOfYear(int year, int month, int day) {
+    static const int cumulative[] = {0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334};
+    const bool leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    return cumulative[month - 1] + day + ((leap && month > 2) ? 1 : 0);
+}
+
+// Gregorian Easter Sunday (anonymous algorithm), as a day of the year.
+int EasterDayOfYear(int year) {
+    const int a = year % 19, b = year / 100, c = year % 100;
+    const int d = b / 4, e = b % 4, f = (b + 8) / 25, g = (b - f + 1) / 3;
+    const int h = (19 * a + b - d - g + 15) % 30;
+    const int i = c / 4, k = c % 4;
+    const int l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const int m = (a + 11 * h + 22 * l) / 451;
+    const int month = (h + l - 7 * m + 114) / 31;
+    const int day = (h + l - 7 * m + 114) % 31 + 1;
+    return DayOfYear(year, month, day);
+}
+
+// Picks the theme for today's date (northern-hemisphere seasons).
+int AutoSeasonForDate(int year, int month, int day) {
+    const int doy = DayOfYear(year, month, day);
+    if (month == 12 && day >= 20 && day <= 26) return kSeasonChristmas;
+    if ((month == 12 && day >= 27) || (month == 1 && day <= 3)) return kSeasonNewYear;
+    if (month == 2 && day >= 12 && day <= 14) return kSeasonValentine;
+    if ((month == 10 && day >= 25) || (month == 11 && day == 1)) return kSeasonHalloween;
+    const int easter = EasterDayOfYear(year);
+    if (doy >= easter - 48 - 3 && doy <= easter - 47 + 1) return kSeasonCarnival;
+    if (doy >= easter - 7 && doy <= easter + 1) return kSeasonEaster;
+    if ((month == 3 && day >= 20) || month == 4 || month == 5 || (month == 6 && day <= 20)) return kSeasonSpring;
+    if ((month == 6 && day >= 21) || month == 7 || month == 8 || (month == 9 && day <= 22)) return kSeasonSummer;
+    if ((month == 9 && day >= 23) || month == 10 || month == 11 || (month == 12 && day <= 19)) return kSeasonAutumn;
+    return kSeasonWinter;
+}
+
+int CurrentAutoSeason() {
+    static DWORD lastCheck = 0;
+    static int cached = kSeasonSpring;
+    const DWORD now = GetTickCount();
+    if (lastCheck && now - lastCheck < 60000) return cached;
+    lastCheck = now;
+    SYSTEMTIME time{};
+    GetLocalTime(&time);
+    cached = AutoSeasonForDate(time.wYear, time.wMonth, time.wDay);
+    return cached;
+}
+
+// Overrides colors / trail / click animation with the active seasonal theme.
+void ApplySeasonTheme(Settings& settings) {
+    int theme = settings.seasonTheme;
+    if (theme == kSeasonAuto) theme = CurrentAutoSeason();
+    if (theme <= kSeasonAuto || theme >= kSeasonCount) return;
+    const SeasonDefinition& definition = kSeasonDefinitions[theme];
+    if (settings.seasonColors) {
+        settings.primary = definition.colors[0];
+        settings.secondary = definition.colors[1];
+        settings.tertiary = definition.colors[2];
+    }
+    if (settings.seasonTrail) settings.trailStyle = definition.trail;
+    if (settings.seasonClick) {
+        settings.clickEffect = definition.click;
+        settings.leftClickEffect = kClickEffectInherit;
+        settings.middleClickEffect = kClickEffectInherit;
+        settings.rightClickEffect = kClickEffectInherit;
+    }
+}
+
 Settings ReadSettings() {
     Settings settings;
-    PCWSTR primary = Wh_GetStringSetting(L"PrimaryColor");
-    PCWSTR secondary = Wh_GetStringSetting(L"SecondaryColor");
-    PCWSTR tertiary = Wh_GetStringSetting(L"TertiaryColor");
+    const auto primarySetting = WindhawkUtils::StringSetting::make(L"colors.PrimaryColor");
+    PCWSTR primary = primarySetting.get();
+    const auto secondarySetting = WindhawkUtils::StringSetting::make(L"colors.SecondaryColor");
+    PCWSTR secondary = secondarySetting.get();
+    const auto tertiarySetting = WindhawkUtils::StringSetting::make(L"colors.TertiaryColor");
+    PCWSTR tertiary = tertiarySetting.get();
     settings.primary = ParseColor(primary, settings.primary);
     settings.secondary = ParseColor(secondary, settings.secondary);
     settings.tertiary = ParseColor(tertiary, settings.tertiary);
-    Wh_FreeStringSetting(primary);
-    Wh_FreeStringSetting(secondary);
-    Wh_FreeStringSetting(tertiary);
-    PCWSTR colorPreset = Wh_GetStringSetting(L"ColorPreset");
+    const auto colorPresetSetting = WindhawkUtils::StringSetting::make(L"colors.ColorPreset");
+    PCWSTR colorPreset = colorPresetSetting.get();
     settings.colorPreset = ParseColorPreset(colorPreset);
-    Wh_FreeStringSetting(colorPreset);
     if (settings.colorPreset > 0) {
         settings.primary = kColorPresets[settings.colorPreset][0];
         settings.secondary = kColorPresets[settings.colorPreset][1];
         settings.tertiary = kColorPresets[settings.colorPreset][2];
     }
 
-    PCWSTR trailStyle = Wh_GetStringSetting(L"TrailStyle");
-    PCWSTR clickEffect = Wh_GetStringSetting(L"ClickEffect");
-    PCWSTR leftClickEffect = Wh_GetStringSetting(L"LeftClickEffect");
-    PCWSTR middleClickEffect = Wh_GetStringSetting(L"MiddleClickEffect");
-    PCWSTR rightClickEffect = Wh_GetStringSetting(L"RightClickEffect");
+    const auto trailStyleSetting = WindhawkUtils::StringSetting::make(L"trail.TrailStyle");
+    PCWSTR trailStyle = trailStyleSetting.get();
+    const auto clickEffectSetting = WindhawkUtils::StringSetting::make(L"click.ClickEffect");
+    PCWSTR clickEffect = clickEffectSetting.get();
+    const auto leftClickEffectSetting = WindhawkUtils::StringSetting::make(L"click.LeftClickEffect");
+    PCWSTR leftClickEffect = leftClickEffectSetting.get();
+    const auto middleClickEffectSetting = WindhawkUtils::StringSetting::make(L"click.MiddleClickEffect");
+    PCWSTR middleClickEffect = middleClickEffectSetting.get();
+    const auto rightClickEffectSetting = WindhawkUtils::StringSetting::make(L"click.RightClickEffect");
+    PCWSTR rightClickEffect = rightClickEffectSetting.get();
     settings.trailStyle = ParseTrailStyle(trailStyle);
     settings.clickEffect = ParseClickEffect(clickEffect);
     settings.leftClickEffect =
@@ -1693,44 +2325,53 @@ Settings ReadSettings() {
         ParseClickEffect(middleClickEffect, kClickEffectInherit, true);
     settings.rightClickEffect =
         ParseClickEffect(rightClickEffect, kClickEffectInherit, true);
-    Wh_FreeStringSetting(trailStyle);
-    Wh_FreeStringSetting(clickEffect);
-    Wh_FreeStringSetting(leftClickEffect);
-    Wh_FreeStringSetting(middleClickEffect);
-    Wh_FreeStringSetting(rightClickEffect);
     settings.trailDensity = std::clamp(
-        Wh_GetIntSetting(L"TrailDensity"), 50, 200);
-    settings.size = std::clamp(Wh_GetIntSetting(L"Size"), 40, 220);
-    settings.durationMs = std::clamp(Wh_GetIntSetting(L"Duration"), 300, 3000);
-    settings.blur = std::clamp(Wh_GetIntSetting(L"Blur"), 0, 100);
-    settings.intensity = std::clamp(Wh_GetIntSetting(L"Intensity"), 10, 200);
-    settings.swirl = std::clamp(Wh_GetIntSetting(L"Swirl"), 0, 200);
-    settings.stopFlow = std::clamp(Wh_GetIntSetting(L"StopFlow"), 0, 200);
+        Wh_GetIntSetting(L"trail.TrailDensity"), 50, 200);
+    settings.size = std::clamp(Wh_GetIntSetting(L"trail.Size"), 40, 220);
+    settings.durationMs = std::clamp(Wh_GetIntSetting(L"trail.Duration"), 300, 3000);
+    settings.blur = std::clamp(Wh_GetIntSetting(L"trail.Blur"), 0, 100);
+    settings.intensity = std::clamp(Wh_GetIntSetting(L"trail.Intensity"), 10, 200);
+    settings.swirl = std::clamp(Wh_GetIntSetting(L"trail.Swirl"), 0, 200);
+    settings.stopFlow = std::clamp(Wh_GetIntSetting(L"trail.StopFlow"), 0, 200);
     settings.clickDurationMs = std::clamp(
-        Wh_GetIntSetting(L"ClickDuration"), 250, 1800);
-    settings.clickSize = std::clamp(Wh_GetIntSetting(L"ClickSize"), 50, 220);
+        Wh_GetIntSetting(L"click.ClickDuration"), 250, 1800);
+    settings.clickSize = std::clamp(Wh_GetIntSetting(L"click.ClickSize"), 50, 220);
     settings.clickIntensity = std::clamp(
-        Wh_GetIntSetting(L"ClickIntensity"), 10, 200);
+        Wh_GetIntSetting(L"click.ClickIntensity"), 10, 200);
     settings.clickParticles = std::clamp(
-        Wh_GetIntSetting(L"ClickParticles"), 6, 48);
-    settings.clickBurst = Wh_GetIntSetting(L"ClickBurst") != 0;
+        Wh_GetIntSetting(L"click.ClickParticles"), 6, 48);
+    settings.clickBurst = Wh_GetIntSetting(L"click.ClickBurst") != 0;
     settings.useAnimatedCursors =
-        Wh_GetIntSetting(L"UseAnimatedCursors") != 0;
+        Wh_GetIntSetting(L"pointer.UseAnimatedCursors") != 0;
     settings.cursorSize = std::clamp(
-        Wh_GetIntSetting(L"CursorSize"), 40, 220);
-    PCWSTR cursorStyle = Wh_GetStringSetting(L"CursorStyle");
+        Wh_GetIntSetting(L"pointer.CursorSize"), 40, 220);
+    const auto cursorStyleSetting = WindhawkUtils::StringSetting::make(L"pointer.CursorStyle");
+    PCWSTR cursorStyle = cursorStyleSetting.get();
     settings.cursorDesign = ParseCursorDesign(cursorStyle);
-    Wh_FreeStringSetting(cursorStyle);
-    PCWSTR cursorAddon = Wh_GetStringSetting(L"CursorAddon");
+    const auto cursorAddonSetting = WindhawkUtils::StringSetting::make(L"pointer.CursorAddon");
+    PCWSTR cursorAddon = cursorAddonSetting.get();
     settings.cursorAddon = ParseCursorAddon(cursorAddon);
-    Wh_FreeStringSetting(cursorAddon);
-    PCWSTR pointerFill = Wh_GetStringSetting(L"PointerFill");
+    const auto pointerFillSetting = WindhawkUtils::StringSetting::make(L"pointer.PointerFill");
+    PCWSTR pointerFill = pointerFillSetting.get();
     settings.pointerFill = ParsePointerFill(pointerFill);
-    Wh_FreeStringSetting(pointerFill);
     settings.nativeCursorOnPreviews =
-        Wh_GetIntSetting(L"NativeCursorOnPreviews") != 0;
-    settings.pauseInFullscreen = Wh_GetIntSetting(L"PauseInFullscreen") != 0;
-    settings.colorSpeed = std::clamp(Wh_GetIntSetting(L"ColorSpeed"), 0, 300);
+        Wh_GetIntSetting(L"behavior.NativeCursorOnPreviews") != 0;
+    settings.pauseInFullscreen = Wh_GetIntSetting(L"behavior.PauseInFullscreen") != 0;
+    settings.colorSpeed = std::clamp(Wh_GetIntSetting(L"colors.ColorSpeed"), 0, 300);
+    settings.musicReactive = Wh_GetIntSetting(L"music.MusicReactive") != 0;
+    settings.musicStrength = std::clamp(
+        Wh_GetIntSetting(L"music.MusicStrength"), 20, 250);
+    settings.fileTypeLabel = Wh_GetIntSetting(L"tools.FileTypeLabel") != 0;
+    settings.capsLockBadge = Wh_GetIntSetting(L"tools.CapsLockBadge") != 0;
+    settings.shakeToFind = Wh_GetIntSetting(L"tools.ShakeToFind") != 0;
+    {
+        const auto themeSetting =
+            WindhawkUtils::StringSetting::make(L"seasons.SeasonTheme");
+        settings.seasonTheme = ParseSeasonTheme(themeSetting.get());
+    }
+    settings.seasonColors = Wh_GetIntSetting(L"seasons.SeasonColors") != 0;
+    settings.seasonTrail = Wh_GetIntSetting(L"seasons.SeasonTrail") != 0;
+    settings.seasonClick = Wh_GetIntSetting(L"seasons.SeasonClick") != 0;
     return settings;
 }
 
@@ -1896,8 +2537,9 @@ void RefreshSettings() {
 
 Settings SnapshotSettings() {
     AcquireSRWLockShared(&g_settingsLock);
-    const Settings settings = g_settings;
+    Settings settings = g_settings;
     ReleaseSRWLockShared(&g_settingsLock);
+    ApplySeasonTheme(settings);
     return settings;
 }
 
@@ -3261,15 +3903,611 @@ void MarkBandFailed() {
     g_drawWindow = nullptr;
 }
 
+
+// ===== 2.16 FEATURES BEGIN =====
+// Music reaction, file-type label, Caps Lock badge, shake-to-find and the
+// generated neon tray icon.
+
+const GUID kClsidMMDeviceEnumerator =
+    {0xBCDE0395, 0xE52F, 0x467C, {0x8E, 0x3D, 0xC4, 0x57, 0x92, 0x91, 0x69, 0x2E}};
+const GUID kIidIMMDeviceEnumerator =
+    {0xA95664D2, 0x9614, 0x4F35, {0xA7, 0x46, 0xDE, 0x8D, 0xB6, 0x36, 0x17, 0xE6}};
+const GUID kIidIAudioMeterInformation =
+    {0xC02216F6, 0x8C67, 0x4B5B, {0x9D, 0x00, 0xD0, 0x08, 0xE7, 0x3E, 0x00, 0x64}};
+const GUID kClsidCUIAutomation =
+    {0xFF48DBA4, 0x60EF, 0x4201, {0xAA, 0x87, 0x54, 0x10, 0x3E, 0xEF, 0x59, 0x4E}};
+const GUID kIidIUIAutomation =
+    {0x30CBE57D, 0xD9D0, 0x452A, {0xAB, 0x13, 0x7A, 0xC5, 0xAC, 0x48, 0x25, 0xEE}};
+
+// Minimal declaration of IAudioMeterInformation (vtable order per Windows SDK).
+struct AuraAudioMeter : public IUnknown {
+    virtual HRESULT STDMETHODCALLTYPE GetPeakValue(float* peak) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetMeteringChannelCount(UINT* count) = 0;
+    virtual HRESULT STDMETHODCALLTYPE GetChannelsPeakValues(UINT count, float* peaks) = 0;
+    virtual HRESULT STDMETHODCALLTYPE QueryHardwareSupport(DWORD* mask) = 0;
+};
+
+// ---- Music reaction (overlay thread only) ----
+AuraAudioMeter* g_meter = nullptr;
+DWORD g_meterTryTick = 0;
+DWORD g_meterAcquiredTick = 0;
+float g_musicEnvelope = 0.0f;   // fast attack / slow release
+float g_musicReference = 0.25f; // slowly decaying peak for auto gain
+float g_pulse = 0.0f;           // 0..1 value used by the renderer
+
+void ReleaseMeter() {
+    if (g_meter) {
+        g_meter->Release();
+        g_meter = nullptr;
+    }
+}
+
+bool AcquireMeter() {
+    ReleaseMeter();
+    IMMDeviceEnumerator* enumerator = nullptr;
+    if (FAILED(CoCreateInstance(kClsidMMDeviceEnumerator, nullptr, CLSCTX_ALL,
+                                kIidIMMDeviceEnumerator,
+                                reinterpret_cast<void**>(&enumerator))) ||
+        !enumerator) {
+        return false;
+    }
+    IMMDevice* device = nullptr;
+    HRESULT hr = enumerator->GetDefaultAudioEndpoint(eRender, eMultimedia, &device);
+    enumerator->Release();
+    if (FAILED(hr) || !device) return false;
+    hr = device->Activate(kIidIAudioMeterInformation, CLSCTX_ALL, nullptr,
+                          reinterpret_cast<void**>(&g_meter));
+    device->Release();
+    if (FAILED(hr)) {
+        g_meter = nullptr;
+        return false;
+    }
+    g_meterAcquiredTick = GetTickCount();
+    return true;
+}
+
+void UpdateMusic(const Settings& settings, float elapsed) {
+    float target = 0.0f;
+    if (settings.musicReactive && g_enabled && !g_fullscreenPaused) {
+        const DWORD now = GetTickCount();
+        // The default output device can change: look it up again now and then.
+        if (g_meter && now - g_meterAcquiredTick > 15000) ReleaseMeter();
+        if (!g_meter && now - g_meterTryTick > 2000) {
+            g_meterTryTick = now;
+            AcquireMeter();
+        }
+        float peak = 0.0f;
+        if (g_meter && FAILED(g_meter->GetPeakValue(&peak))) {
+            ReleaseMeter();
+            peak = 0.0f;
+        }
+        peak = std::clamp(peak, 0.0f, 1.0f);
+        // Auto gain so quiet and loud listening levels both look alive.
+        g_musicReference = std::max(0.12f, g_musicReference - elapsed * 0.05f);
+        g_musicReference = std::max(g_musicReference, peak);
+        target = peak / g_musicReference;
+        if (peak < 0.004f) target = 0.0f;
+    } else if (g_meter) {
+        ReleaseMeter();
+    }
+    const float rate = target > g_musicEnvelope ? 38.0f : 5.5f;
+    g_musicEnvelope += (target - g_musicEnvelope) *
+                       std::min(1.0f, rate * elapsed);
+    g_pulse = std::clamp(
+        g_musicEnvelope * settings.musicStrength / 100.0f, 0.0f, 1.0f);
+}
+
+// ---- Shake to find ----
+float g_shakeBoost = 0.0f;
+int g_shakeDirX = 0;
+int g_shakeDirY = 0;
+std::vector<DWORD> g_shakeTimes;
+
+void UpdateShake(const Settings& settings, float dx, float dy, DWORD now,
+                 float elapsed) {
+    g_shakeBoost = std::max(0.0f, g_shakeBoost - elapsed / 1.3f);
+    if (!settings.shakeToFind) {
+        g_shakeTimes.clear();
+        g_shakeBoost = 0.0f;
+        return;
+    }
+    auto track = [&](float delta, int& direction) {
+        if (std::fabs(delta) < 7.0f) return;
+        const int next = delta > 0 ? 1 : -1;
+        if (direction && next != direction) g_shakeTimes.push_back(now);
+        direction = next;
+    };
+    track(dx, g_shakeDirX);
+    track(dy, g_shakeDirY);
+    g_shakeTimes.erase(
+        std::remove_if(g_shakeTimes.begin(), g_shakeTimes.end(),
+                       [now](DWORD t) { return now - t > 700; }),
+        g_shakeTimes.end());
+    if (g_shakeTimes.size() >= 5 && g_shakeBoost < 0.5f) {
+        g_shakeBoost = 1.0f;
+        g_shakeTimes.clear();
+    }
+}
+
+// ---- Small text pills (file type label, Caps Lock badge) ----
+struct Pill {
+    std::wstring text;
+    int w = 0;
+    int h = 0;
+    std::vector<BYTE> coverage;
+    float alpha = 0.0f;
+};
+Pill g_filePill;
+Pill g_capsPill;
+
+void BuildPill(Pill& pill, const std::wstring& text) {
+    pill.text = text;
+    pill.w = pill.h = 0;
+    pill.coverage.clear();
+    if (text.empty()) return;
+    HDC dc = CreateCompatibleDC(nullptr);
+    if (!dc) return;
+    HFONT font = CreateFontW(-15, 0, 0, 0, FW_SEMIBOLD, FALSE, FALSE, FALSE,
+                             DEFAULT_CHARSET, OUT_DEFAULT_PRECIS,
+                             CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY,
+                             DEFAULT_PITCH | FF_DONTCARE, L"Segoe UI");
+    HGDIOBJ oldFont = SelectObject(dc, font);
+    SIZE size{};
+    GetTextExtentPoint32W(dc, text.c_str(), static_cast<int>(text.size()), &size);
+    const int w = size.cx + 20;
+    const int h = size.cy + 8;
+    BITMAPINFO info{};
+    info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    info.bmiHeader.biWidth = w;
+    info.bmiHeader.biHeight = -h;
+    info.bmiHeader.biPlanes = 1;
+    info.bmiHeader.biBitCount = 32;
+    info.bmiHeader.biCompression = BI_RGB;
+    void* bits = nullptr;
+    HBITMAP bitmap = CreateDIBSection(dc, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
+    if (bitmap && bits) {
+        HGDIOBJ oldBitmap = SelectObject(dc, bitmap);
+        SetBkMode(dc, TRANSPARENT);
+        SetTextColor(dc, RGB(255, 255, 255));
+        TextOutW(dc, 10, 4, text.c_str(), static_cast<int>(text.size()));
+        GdiFlush();
+        const auto* source = static_cast<const std::uint32_t*>(bits);
+        pill.coverage.resize(static_cast<size_t>(w) * h);
+        for (size_t i = 0; i < pill.coverage.size(); ++i) {
+            pill.coverage[i] = static_cast<BYTE>((source[i] >> 8) & 0xff);
+        }
+        pill.w = w;
+        pill.h = h;
+        SelectObject(dc, oldBitmap);
+    }
+    if (bitmap) DeleteObject(bitmap);
+    SelectObject(dc, oldFont);
+    DeleteObject(font);
+    DeleteDC(dc);
+}
+
+// Composites a rounded neon-outlined pill with text onto the premultiplied
+// frame buffer. (x, y) is the pill's top-left corner inside the buffer.
+void DrawPill(std::uint32_t* pixels, int width, int height, int x, int y,
+              const Pill& pill, float fade, const Settings& settings) {
+    if (pill.w <= 0 || pill.h <= 0 || fade <= 0.01f) return;
+    const float radius = pill.h * 0.5f;
+    for (int ly = 0; ly < pill.h; ++ly) {
+        const int py = y + ly;
+        if (py < 0 || py >= height) continue;
+        for (int lx = 0; lx < pill.w; ++lx) {
+            const int px = x + lx;
+            if (px < 0 || px >= width) continue;
+            const float cx = std::max(std::fabs(lx + 0.5f - pill.w * 0.5f) -
+                                      (pill.w * 0.5f - radius), 0.0f);
+            const float cy = ly + 0.5f - pill.h * 0.5f;
+            const float sd = std::sqrt(cx * cx + cy * cy) - radius;
+            const float shape = std::clamp(0.5f - sd, 0.0f, 1.0f);
+            if (shape <= 0.0f) continue;
+            const float border = std::clamp(1.0f - std::fabs(sd + 0.8f) / 0.9f,
+                                            0.0f, 1.0f);
+            const float text =
+                pill.coverage[static_cast<size_t>(ly) * pill.w + lx] / 255.0f;
+            const Color edge = MixThree(settings.primary, settings.secondary,
+                                        settings.tertiary,
+                                        static_cast<float>(lx) / pill.w);
+            // straight-alpha layers: fill, border, text
+            float a = 0.84f * shape;
+            float r = 14, g = 12, b = 32;
+            auto over = [&](float la, float lr, float lg, float lb) {
+                const float oa = la + a * (1.0f - la);
+                if (oa <= 0.0f) return;
+                r = (lr * la + r * a * (1.0f - la)) / oa;
+                g = (lg * la + g * a * (1.0f - la)) / oa;
+                b = (lb * la + b * a * (1.0f - la)) / oa;
+                a = oa;
+            };
+            over(border * 0.95f * shape, edge.r, edge.g, edge.b);
+            over(text * shape, 255, 255, 255);
+            const float finalAlpha = a * fade;
+            const std::uint32_t sa = static_cast<std::uint32_t>(finalAlpha * 255.0f);
+            const std::uint32_t sr = static_cast<std::uint32_t>(r * finalAlpha);
+            const std::uint32_t sg = static_cast<std::uint32_t>(g * finalAlpha);
+            const std::uint32_t sb = static_cast<std::uint32_t>(b * finalAlpha);
+            std::uint32_t& dst = pixels[py * width + px];
+            const std::uint32_t inv = 255 - sa;
+            const std::uint32_t da = (dst >> 24) & 0xff;
+            const std::uint32_t dr = (dst >> 16) & 0xff;
+            const std::uint32_t dg = (dst >> 8) & 0xff;
+            const std::uint32_t db = dst & 0xff;
+            dst = (std::min(255u, sa + da * inv / 255) << 24) |
+                  (std::min(255u, sr + dr * inv / 255) << 16) |
+                  (std::min(255u, sg + dg * inv / 255) << 8) |
+                  std::min(255u, sb + db * inv / 255);
+        }
+    }
+}
+
+// ---- File type label: UI Automation worker ----
+SRWLOCK g_labelLock = SRWLOCK_INIT;
+WCHAR g_labelText[32] = L"";
+DWORD g_labelStamp = 0;
+POINT g_labelPoint{};
+volatile LONG g_uiaStop = 0;
+volatile LONG g_uiaWanted = 0;
+HANDLE g_uiaThread = nullptr;
+
+void PublishLabel(PCWSTR text, POINT point) {
+    AcquireSRWLockExclusive(&g_labelLock);
+    lstrcpynW(g_labelText, text ? text : L"", ARRAYSIZE(g_labelText));
+    g_labelStamp = GetTickCount();
+    g_labelPoint = point;
+    ReleaseSRWLockExclusive(&g_labelLock);
+}
+
+bool IsFileBrowsingWindow(POINT point) {
+    HWND window = WindowFromPoint(point);
+    if (!window) return false;
+    HWND root = GetAncestor(window, GA_ROOT);
+    WCHAR name[64]{};
+    if (!root || !GetClassNameW(root, name, ARRAYSIZE(name))) return false;
+    return lstrcmpW(name, L"CabinetWClass") == 0 ||
+           lstrcmpW(name, L"ExploreWClass") == 0 ||
+           lstrcmpW(name, L"Progman") == 0 ||
+           lstrcmpW(name, L"WorkerW") == 0 ||
+           lstrcmpW(name, L"#32770") == 0;
+}
+
+// Returns the text for the item under the mouse, or an empty string.
+std::wstring DescribeItem(IUIAutomationElement* element) {
+    CONTROLTYPEID controlType = 0;
+    if (FAILED(element->get_CurrentControlType(&controlType))) return L"";
+    if (controlType != UIA_ListItemControlTypeId &&
+        controlType != UIA_DataItemControlTypeId &&
+        controlType != UIA_TreeItemControlTypeId) {
+        return L"";
+    }
+    std::wstring result;
+    BSTR name = nullptr;
+    if (SUCCEEDED(element->get_CurrentName(&name)) && name) {
+        const std::wstring fileName(name, SysStringLen(name));
+        const size_t dot = fileName.find_last_of(L'.');
+        if (dot != std::wstring::npos && dot > 0 && fileName.size() - dot - 1 >= 1 &&
+            fileName.size() - dot - 1 <= 8) {
+            bool valid = true;
+            for (size_t i = dot + 1; i < fileName.size(); ++i) {
+                if (!iswalnum(fileName[i])) valid = false;
+            }
+            if (valid) {
+                result = fileName.substr(dot + 1);
+                for (wchar_t& ch : result) ch = static_cast<wchar_t>(towupper(ch));
+            }
+        }
+        SysFreeString(name);
+    }
+    if (result.empty()) {
+        VARIANT value;
+        VariantInit(&value);
+        if (SUCCEEDED(element->GetCurrentPropertyValue(UIA_ItemTypePropertyId,
+                                                       &value)) &&
+            value.vt == VT_BSTR && value.bstrVal) {
+            result.assign(value.bstrVal, SysStringLen(value.bstrVal));
+        }
+        VariantClear(&value);
+    }
+    if (result.size() > 24) result.resize(24);
+    return result;
+}
+
+DWORD WINAPI UiaThread(void*) {
+    const HRESULT initResult = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    IUIAutomation* automation = nullptr;
+    POINT lastProbe{-1, -1};
+    while (!g_uiaStop) {
+        Sleep(110);
+        if (g_uiaStop) break;
+        if (!g_uiaWanted) {
+            if (lastProbe.x != -1) {
+                PublishLabel(L"", lastProbe);
+                lastProbe = POINT{-1, -1};
+            }
+            continue;
+        }
+        POINT point{};
+        if (!GetCursorPos(&point)) continue;
+        if (point.x == lastProbe.x && point.y == lastProbe.y) {
+            // Keep the previous answer alive while the mouse rests.
+            AcquireSRWLockExclusive(&g_labelLock);
+            g_labelStamp = GetTickCount();
+            ReleaseSRWLockExclusive(&g_labelLock);
+            continue;
+        }
+        lastProbe = point;
+        if (!IsFileBrowsingWindow(point)) {
+            PublishLabel(L"", point);
+            continue;
+        }
+        if (!automation &&
+            FAILED(CoCreateInstance(kClsidCUIAutomation, nullptr, CLSCTX_INPROC_SERVER,
+                                    kIidIUIAutomation,
+                                    reinterpret_cast<void**>(&automation)))) {
+            automation = nullptr;
+            Sleep(2000);
+            continue;
+        }
+        std::wstring text;
+        IUIAutomationElement* element = nullptr;
+        if (SUCCEEDED(automation->ElementFromPoint(point, &element)) && element) {
+            text = DescribeItem(element);
+            element->Release();
+        }
+        PublishLabel(text.c_str(), point);
+    }
+    if (automation) automation->Release();
+    if (SUCCEEDED(initResult)) CoUninitialize();
+    return 0;
+}
+
+void StartUiaThread() {
+    if (g_uiaThread) return;
+    g_uiaStop = 0;
+    g_uiaThread = CreateThread(nullptr, 0, UiaThread, nullptr, 0, nullptr);
+}
+
+void StopUiaThread() {
+    if (!g_uiaThread) return;
+    g_uiaStop = 1;
+    WaitForSingleObject(g_uiaThread, 1500);
+    CloseHandle(g_uiaThread);
+    g_uiaThread = nullptr;
+}
+
+float g_capsFade = 0.0f;
+float g_fileFade = 0.0f;
+bool g_hasPendingFileLabel = false;
+
+// Called every tick from the overlay thread.
+void UpdateOverlayExtras(const Settings& settings, POINT point, float elapsed) {
+    g_uiaWanted = settings.fileTypeLabel && g_enabled && !g_fullscreenPaused &&
+                  !g_nativeModeActive;
+    float fileTarget = 0.0f;
+    if (g_uiaWanted) {
+        WCHAR text[32]{};
+        DWORD stamp = 0;
+        POINT where{};
+        AcquireSRWLockShared(&g_labelLock);
+        lstrcpynW(text, g_labelText, ARRAYSIZE(text));
+        stamp = g_labelStamp;
+        where = g_labelPoint;
+        ReleaseSRWLockShared(&g_labelLock);
+        const bool fresh = text[0] && GetTickCount() - stamp < 700 &&
+                           std::abs(where.x - point.x) < 80 &&
+                           std::abs(where.y - point.y) < 80;
+        if (fresh) {
+            fileTarget = 1.0f;
+            if (g_filePill.text != text) BuildPill(g_filePill, text);
+        }
+    }
+    const float step = std::min(1.0f, elapsed * 14.0f);
+    g_fileFade += (fileTarget - g_fileFade) * step;
+    if (g_fileFade < 0.01f && fileTarget == 0.0f) g_fileFade = 0.0f;
+
+    const bool caps = settings.capsLockBadge && g_enabled && !g_fullscreenPaused &&
+                      (GetKeyState(VK_CAPITAL) & 1);
+    if (caps && g_capsPill.text.empty()) BuildPill(g_capsPill, L"CAPS");
+    g_capsFade += ((caps ? 1.0f : 0.0f) - g_capsFade) * step;
+    if (g_capsFade < 0.01f && !caps) g_capsFade = 0.0f;
+}
+
+bool HasExtraVisuals() {
+    return g_fileFade > 0.02f || g_capsFade > 0.02f || g_shakeBoost > 0.02f ||
+           g_pulse > 0.05f;
+}
+
+// Pulse / shake modifiers applied to the per-frame copy of the settings.
+void ApplyDynamicEffects(Settings& settings) {
+    const float pulse = g_pulse;
+    const float shake = g_shakeBoost;
+    settings.cursorSize = static_cast<int>(
+        settings.cursorSize * (1.0f + 0.4f * pulse + 1.8f * shake));
+    settings.size = static_cast<int>(settings.size * (1.0f + 0.3f * pulse));
+    settings.intensity = std::min(
+        300, static_cast<int>(settings.intensity * (1.0f + 0.6f * pulse)));
+}
+
+void DrawExtras(std::uint32_t* pixels, int width, int height, int left, int top,
+                POINT point, const Settings& settings,
+                const std::array<float, 256>& falloffLut) {
+    const float cx = static_cast<float>(point.x - left);
+    const float cy = static_cast<float>(point.y - top);
+    const Color palette[] = {settings.primary, settings.secondary,
+                             settings.tertiary};
+    if (g_pulse > 0.05f) {
+        StampGlow(pixels, width, height, cx, cy, 16.0f + 40.0f * g_pulse,
+                  16.0f + 40.0f * g_pulse, 0.0f, settings.primary,
+                  95.0f * g_pulse, falloffLut);
+        StampGlow(pixels, width, height, cx, cy, 10.0f + 22.0f * g_pulse,
+                  10.0f + 22.0f * g_pulse, 0.0f, settings.tertiary,
+                  80.0f * g_pulse, falloffLut);
+    }
+    if (g_shakeBoost > 0.02f) {
+        const float b = g_shakeBoost;
+        for (int ring = 0; ring < 3; ++ring) {
+            const float radius = 26.0f + (1.0f - b) * 120.0f + ring * 20.0f;
+            for (int i = 0; i < 28; ++i) {
+                const float angle = 6.2831853f * i / 28.0f + g_phase * 0.6f;
+                StampGlow(pixels, width, height, cx + std::cos(angle) * radius,
+                          cy + std::sin(angle) * radius, 3.2f, 3.2f, angle,
+                          palette[ring], 150.0f * b, falloffLut);
+            }
+        }
+    }
+    const int virtualRight =
+        GetSystemMetrics(SM_XVIRTUALSCREEN) + GetSystemMetrics(SM_CXVIRTUALSCREEN);
+    const int virtualBottom =
+        GetSystemMetrics(SM_YVIRTUALSCREEN) + GetSystemMetrics(SM_CYVIRTUALSCREEN);
+    if (g_fileFade > 0.02f) {
+        int x = static_cast<int>(cx) + 26;
+        int y = static_cast<int>(cy) + 28;
+        if (point.x + 26 + g_filePill.w > virtualRight) {
+            x = static_cast<int>(cx) - 26 - g_filePill.w;
+        }
+        if (point.y + 28 + g_filePill.h > virtualBottom) {
+            y = static_cast<int>(cy) - 28 - g_filePill.h;
+        }
+        DrawPill(pixels, width, height, x, y, g_filePill, g_fileFade, settings);
+    }
+    if (g_capsFade > 0.02f) {
+        int x = static_cast<int>(cx) + 26;
+        int y = static_cast<int>(cy) - 30 - g_capsPill.h;
+        if (point.x + 26 + g_capsPill.w > virtualRight) {
+            x = static_cast<int>(cx) - 26 - g_capsPill.w;
+        }
+        DrawPill(pixels, width, height, x, y, g_capsPill, g_capsFade, settings);
+    }
+}
+
+// ---- Generated neon tray icon ----
+HICON CreateNeonTrayIcon(const Settings& settings, bool active) {
+    const int size = std::clamp(GetSystemMetrics(SM_CXSMICON), 16, 48);
+    BITMAPINFO info{};
+    info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    info.bmiHeader.biWidth = size;
+    info.bmiHeader.biHeight = -size;
+    info.bmiHeader.biPlanes = 1;
+    info.bmiHeader.biBitCount = 32;
+    info.bmiHeader.biCompression = BI_RGB;
+    void* bits = nullptr;
+    HDC screen = GetDC(nullptr);
+    HBITMAP color = CreateDIBSection(screen, &info, DIB_RGB_COLORS, &bits, nullptr, 0);
+    ReleaseDC(nullptr, screen);
+    if (!color || !bits) {
+        if (color) DeleteObject(color);
+        return nullptr;
+    }
+    static constexpr float poly[][2] = {
+        {0.20f, 0.08f}, {0.20f, 0.84f}, {0.38f, 0.67f}, {0.51f, 0.93f},
+        {0.63f, 0.87f}, {0.50f, 0.62f}, {0.74f, 0.62f}};
+    constexpr int n = ARRAYSIZE(poly);
+    auto* pixels = static_cast<std::uint32_t*>(bits);
+    const float pw = 1.0f / size;
+    for (int py = 0; py < size; ++py) {
+        for (int px = 0; px < size; ++px) {
+            const float u = (px + 0.5f) * pw;
+            const float v = (py + 0.5f) * pw;
+            float best = 1e9f;
+            bool inside = false;
+            for (int i = 0, j = n - 1; i < n; j = i++) {
+                const float ax = poly[j][0], ay = poly[j][1];
+                const float bx = poly[i][0], by = poly[i][1];
+                if (((ay > v) != (by > v)) &&
+                    (u < (bx - ax) * (v - ay) / (by - ay) + ax)) {
+                    inside = !inside;
+                }
+                const float ex = bx - ax, ey = by - ay;
+                const float t = std::clamp(
+                    ((u - ax) * ex + (v - ay) * ey) / (ex * ex + ey * ey),
+                    0.0f, 1.0f);
+                const float dx = u - (ax + ex * t), dy = v - (ay + ey * t);
+                best = std::min(best, std::sqrt(dx * dx + dy * dy));
+            }
+            const float sd = inside ? -best : best;
+            const Color base = MixThree(settings.primary, settings.secondary,
+                                        settings.tertiary,
+                                        std::clamp((u + v) * 0.62f - 0.08f, 0.0f, 1.0f));
+            const float glow = std::exp(-std::max(sd, 0.0f) * 9.0f / 1.0f) * 0.5f *
+                               (sd > 0 ? 1.0f : 0.0f);
+            const float fillA = std::clamp(-sd / pw + 0.5f, 0.0f, 1.0f) * 0.4f;
+            const float strokeA = std::clamp(
+                (0.65f * pw * 1.6f - std::fabs(sd)) / pw + 0.5f, 0.0f, 1.0f);
+            float a = 0, r = 0, g = 0, b = 0;
+            auto over = [&](float la, float lr, float lg, float lb) {
+                const float oa = la + a * (1.0f - la);
+                if (oa <= 0.0f) return;
+                r = (lr * la + r * a * (1.0f - la)) / oa;
+                g = (lg * la + g * a * (1.0f - la)) / oa;
+                b = (lb * la + b * a * (1.0f - la)) / oa;
+                a = oa;
+            };
+            over(glow, base.r, base.g, base.b);
+            over(fillA, base.r * 0.55f, base.g * 0.55f, base.b * 0.55f);
+            over(strokeA, base.r + (255 - base.r) * 0.55f,
+                 base.g + (255 - base.g) * 0.55f,
+                 base.b + (255 - base.b) * 0.55f);
+            if (!active) {
+                const float gray = (r + g + b) / 3.0f;
+                r = g = b = gray * 0.8f;
+                a *= 0.5f;
+            }
+            pixels[py * size + px] =
+                (static_cast<std::uint32_t>(std::clamp(a, 0.0f, 1.0f) * 255.0f) << 24) |
+                (static_cast<std::uint32_t>(std::clamp(r, 0.0f, 255.0f)) << 16) |
+                (static_cast<std::uint32_t>(std::clamp(g, 0.0f, 255.0f)) << 8) |
+                static_cast<std::uint32_t>(std::clamp(b, 0.0f, 255.0f));
+        }
+    }
+    std::vector<BYTE> maskBits(static_cast<size_t>((size + 15) / 16) * 2 * size, 0);
+    HBITMAP mask = CreateBitmap(size, size, 1, 1, maskBits.data());
+    ICONINFO iconInfo{TRUE, 0, 0, mask, color};
+    HICON icon = CreateIconIndirect(&iconInfo);
+    DeleteObject(mask);
+    DeleteObject(color);
+    return icon;
+}
+
+// Rebuilds the tray icon when the palette or the active state changes.
+void UpdateTrayIcon(const Settings& settings, bool force = false) {
+    static std::uint64_t lastKey = 0;
+    static HICON current = nullptr;
+    const std::uint64_t key =
+        (static_cast<std::uint64_t>(settings.primary.r) << 0) |
+        (static_cast<std::uint64_t>(settings.primary.g) << 8) |
+        (static_cast<std::uint64_t>(settings.primary.b) << 16) |
+        (static_cast<std::uint64_t>(settings.secondary.r) << 24) |
+        (static_cast<std::uint64_t>(settings.secondary.g) << 32) |
+        (static_cast<std::uint64_t>(settings.secondary.b) << 40) |
+        (static_cast<std::uint64_t>(settings.tertiary.r ^ settings.tertiary.g * 3 ^
+                                    settings.tertiary.b * 7) << 48) |
+        (static_cast<std::uint64_t>(g_enabled ? 1 : 2) << 60);
+    if (!force && key == lastKey && current) return;
+    HICON icon = CreateNeonTrayIcon(settings, g_enabled);
+    if (!icon) return;
+    lastKey = key;
+    g_tray.hIcon = icon;
+    if (g_tray.hWnd) {
+        g_tray.uFlags |= NIF_ICON;
+        Shell_NotifyIconW(NIM_MODIFY, &g_tray);
+    }
+    if (current) DestroyIcon(current);
+    current = icon;
+}
+// ===== 2.16 FEATURES END =====
+
 void KeepOverlayAboveShell();
 
 void DrawTrail() {
-    const Settings settings = SnapshotSettings();
+    Settings settings = SnapshotSettings();
+    ApplyDynamicEffects(settings);
     const bool drawCursorPointer = settings.useAnimatedCursors &&
         !g_nativeModeActive &&
         g_cursorVisible && IsSupportedSystemCursorRole(g_cursorRole);
     if (g_trail.empty() && g_clickAnimations.empty() &&
-        !drawCursorPointer) {
+        !drawCursorPointer && !HasExtraVisuals()) {
         HideDrawWindows();
         return;
     }
@@ -3279,10 +4517,10 @@ void DrawTrail() {
     const int virtualRight = virtualLeft + GetSystemMetrics(SM_CXVIRTUALSCREEN);
     const int virtualBottom = virtualTop + GetSystemMetrics(SM_CYVIRTUALSCREEN);
     const float clickScale = settings.clickSize / 100.0f;
-    const int padding = g_clickAnimations.empty()
+    const int padding = std::max(HasExtraVisuals() ? 240 : 0, g_clickAnimations.empty()
         ? 180
         : std::max(180, static_cast<int>(
-              std::ceil(160.0f * clickScale + 40.0f)));
+              std::ceil(160.0f * clickScale + 40.0f))));
     const TrailPoint* firstTrailPoint =
         g_trail.empty() ? nullptr : &g_trail.front();
     float minX = firstTrailPoint
@@ -3303,7 +4541,7 @@ void DrawTrail() {
         minX = std::min(minX, animation.x); maxX = std::max(maxX, animation.x);
         minY = std::min(minY, animation.y); maxY = std::max(maxY, animation.y);
     }
-    if (drawCursorPointer) {
+    if (drawCursorPointer || HasExtraVisuals()) {
         minX = std::min(minX, static_cast<float>(g_lastPoint.x));
         maxX = std::max(maxX, static_cast<float>(g_lastPoint.x));
         minY = std::min(minY, static_cast<float>(g_lastPoint.y));
@@ -3581,6 +4819,9 @@ void DrawTrail() {
                         settings, falloffLut);
     }
 
+    DrawExtras(pixels, width, height, left, top, g_lastPoint, settings,
+               falloffLut);
+
     POINT source{0, 0};
     POINT destination{left, top};
     SIZE size{width, height};
@@ -3605,6 +4846,8 @@ struct UiStrings {
     PCWSTR pause;
     PCWSTR resume;
     PCWSTR exit;
+    PCWSTR music;
+    PCWSTR season;
 };
 
 const UiStrings& GetUiStrings() {
@@ -3612,43 +4855,50 @@ const UiStrings& GetUiStrings() {
         L"Aura Cursor - Trails & Click FX",
         L"Aura Cursor - Trails & Click FX - Active",
         L"Aura Cursor - Trails & Click FX - Paused",
-        L"Pause effects", L"Resume effects", L"Exit"
+        L"Pause effects", L"Resume effects", L"Exit",
+        L"Pulse with the music", L"Seasonal theme (auto)"
     };
     static constexpr UiStrings portuguese{
         L"Aura Cursor - Rastros e Efeitos de Clique",
         L"Aura Cursor - Rastros e Efeitos de Clique - Ativo",
         L"Aura Cursor - Rastros e Efeitos de Clique - Pausado",
-        L"Pausar efeitos", L"Retomar efeitos", L"Sair"
+        L"Pausar efeitos", L"Retomar efeitos", L"Sair",
+        L"Vibrar com a música", L"Tema sazonal (automático)"
     };
     static constexpr UiStrings brazilianPortuguese{
         L"Aura Cursor - Rastros e Efeitos de Clique",
         L"Aura Cursor - Rastros e Efeitos de Clique - Ativo",
         L"Aura Cursor - Rastros e Efeitos de Clique - Pausado",
-        L"Pausar efeitos", L"Retomar efeitos", L"Sair"
+        L"Pausar efeitos", L"Retomar efeitos", L"Sair",
+        L"Vibrar com a música", L"Tema sazonal (automático)"
     };
     static constexpr UiStrings french{
         L"Aura Cursor - Traînées et effets de clic",
         L"Aura Cursor - Traînées et effets de clic - Actif",
         L"Aura Cursor - Traînées et effets de clic - En pause",
-        L"Mettre en pause", L"Reprendre les effets", L"Quitter"
+        L"Mettre en pause", L"Reprendre les effets", L"Quitter",
+        L"Vibrer avec la musique", L"Thème saisonnier (auto)"
     };
     static constexpr UiStrings german{
         L"Aura Cursor - Cursor-Spuren und Klickeffekte",
         L"Aura Cursor - Cursor-Spuren und Klickeffekte - Aktiv",
         L"Aura Cursor - Cursor-Spuren und Klickeffekte - Pausiert",
-        L"Effekte pausieren", L"Effekte fortsetzen", L"Beenden"
+        L"Effekte pausieren", L"Effekte fortsetzen", L"Beenden",
+        L"Mit der Musik pulsieren", L"Jahreszeiten-Thema (auto)"
     };
     static constexpr UiStrings italian{
         L"Aura Cursor - Scie del cursore ed effetti di clic",
         L"Aura Cursor - Scie del cursore ed effetti di clic - Attivo",
         L"Aura Cursor - Scie del cursore ed effetti di clic - In pausa",
-        L"Metti in pausa", L"Riprendi gli effetti", L"Esci"
+        L"Metti in pausa", L"Riprendi gli effetti", L"Esci",
+        L"Pulsare con la musica", L"Tema stagionale (auto)"
     };
     static constexpr UiStrings spanish{
         L"Aura Cursor - Rastros y efectos de clic",
         L"Aura Cursor - Rastros y efectos de clic - Activo",
         L"Aura Cursor - Rastros y efectos de clic - En pausa",
-        L"Pausar efectos", L"Reanudar efectos", L"Salir"
+        L"Pausar efectos", L"Reanudar efectos", L"Salir",
+        L"Vibrar con la música", L"Tema estacional (auto)"
     };
 
     LANGID uiLanguage = GetUserDefaultUILanguage();
@@ -3689,6 +4939,7 @@ void ToggleEnabled() {
         RestoreCustomPointer();
     }
     UpdateTrayTip();
+    UpdateTrayIcon(SnapshotSettings());
 }
 
 void ShowTrayMenu(HWND hwnd) {
@@ -3697,6 +4948,11 @@ void ShowTrayMenu(HWND hwnd) {
     const UiStrings& strings = GetUiStrings();
     AppendMenuW(menu, MF_STRING | (g_enabled ? MF_CHECKED : 0), kMenuToggle,
                 g_enabled ? strings.pause : strings.resume);
+    const Settings current = SnapshotSettings();
+    AppendMenuW(menu, MF_STRING | (current.musicReactive ? MF_CHECKED : 0),
+                kMenuMusic, strings.music);
+    AppendMenuW(menu, MF_STRING | (current.seasonTheme != kSeasonOff ? MF_CHECKED : 0),
+                kMenuSeason, strings.season);
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, kMenuExit, strings.exit);
     POINT point{};
@@ -3869,6 +5125,15 @@ void Tick() {
     const float elapsed = g_lastTick ? std::min((now - g_lastTick) / 1000.0f, 0.1f) : 0.016f;
     g_phase += elapsed * 3.0f;
     g_lastTick = now;
+    UpdateMusic(settings, elapsed);
+    UpdateOverlayExtras(settings, point, elapsed);
+    {
+        static DWORD lastIconCheck = 0;
+        if (now - lastIconCheck > 500) {
+            lastIconCheck = now;
+            UpdateTrayIcon(settings);
+        }
+    }
 
     if (distance > 1.0f) {
         g_lastMotionTick = now;
@@ -3945,6 +5210,7 @@ void Tick() {
                                vx, vy, g_phase + t * 0.45f, 0.0f, false, false});
         }
     }
+    UpdateShake(settings, dx, dy, now, elapsed);
     g_lastPoint = point;
 
     const float trailLifetime = settings.durationMs / 1000.0f;
@@ -4026,7 +5292,7 @@ void Tick() {
         g_cursorVisible && IsSupportedSystemCursorRole(g_cursorRole);
     if (g_enabled && !g_fullscreenPaused &&
         (!g_trail.empty() || !g_clickAnimations.empty() ||
-         drawCursorPointer)) {
+         drawCursorPointer || HasExtraVisuals())) {
         HWND target = SelectDrawWindow();
         if (target == g_overlay) {
             if (!IsWindowVisible(g_overlay)) {
@@ -4067,6 +5333,22 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
         case kMenuToggle:
             ToggleEnabled();
             break;
+        case kMenuMusic: {
+            const bool next = !SnapshotSettings().musicReactive;
+            Wh_SetIntSetting(L"music.MusicReactive", next ? 1 : 0);
+            AcquireSRWLockExclusive(&g_settingsLock);
+            g_settings.musicReactive = next;
+            ReleaseSRWLockExclusive(&g_settingsLock);
+            break;
+        }
+        case kMenuSeason: {
+            const bool next = SnapshotSettings().seasonTheme == kSeasonOff;
+            Wh_SetStringSetting(L"seasons.SeasonTheme", next ? L"auto" : L"off");
+            AcquireSRWLockExclusive(&g_settingsLock);
+            g_settings.seasonTheme = next ? kSeasonAuto : kSeasonOff;
+            ReleaseSRWLockExclusive(&g_settingsLock);
+            break;
+        }
         case kMenuExit:
             // Exit from the tray: hand the user's cursors back first.
             g_enabled = false;
@@ -4094,6 +5376,7 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
 }
 
 DWORD WINAPI OverlayThread(void*) {
+    const HRESULT comResult = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     MSG message{};
     PeekMessageW(&message, nullptr, WM_USER, WM_USER, PM_NOREMOVE);
     g_workerThreadId = GetCurrentThreadId();
@@ -4112,34 +5395,28 @@ DWORD WINAPI OverlayThread(void*) {
         0, 0, 1, 1, nullptr, nullptr, wc.hInstance, nullptr);
     if (g_overlay) {
         // Keep the overlay visible while Windows Peek previews a window.
-        if (HMODULE dwmapi = LoadLibraryW(L"dwmapi.dll")) {
-            using DwmSetWindowAttribute_t =
-                HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD);
-            auto setAttribute = reinterpret_cast<DwmSetWindowAttribute_t>(
-                GetProcAddress(dwmapi, "DwmSetWindowAttribute"));
-            if (setAttribute) {
-                constexpr DWORD kExcludedFromPeek = 12;
-                const BOOL excluded = TRUE;
-                setAttribute(g_overlay, kExcludedFromPeek, &excluded,
-                             sizeof(excluded));
-            }
-            FreeLibrary(dwmapi);
+        {
+            const BOOL excluded = TRUE;
+            DwmSetWindowAttribute(g_overlay, DWMWA_EXCLUDED_FROM_PEEK,
+                                  &excluded, sizeof(excluded));
         }
         g_taskbarCreatedMessage = RegisterWindowMessageW(L"TaskbarCreated");
+        UpdateTrayIcon(SnapshotSettings(), true);
         g_tray.cbSize = sizeof(g_tray);
         g_tray.hWnd = g_overlay;
         g_tray.uID = kTrayIconId;
         g_tray.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
         g_tray.uCallbackMessage = kTrayMessage;
-        g_tray.hIcon = LoadIconW(nullptr, MAKEINTRESOURCEW(32512));
         lstrcpynW(g_tray.szTip, GetTrayTip(), ARRAYSIZE(g_tray.szTip));
         Shell_NotifyIconW(NIM_ADD, &g_tray);
+        StartUiaThread();
         SetTimer(g_overlay, kTimerId, kTimerIntervalMs, nullptr);
     }
 
     if (g_readyEvent) SetEvent(g_readyEvent);
     if (!g_overlay) {
         UnregisterClassW(kWindowClass, wc.hInstance);
+        if (SUCCEEDED(comResult)) CoUninitialize();
         return 1;
     }
 
@@ -4147,7 +5424,12 @@ DWORD WINAPI OverlayThread(void*) {
         TranslateMessage(&message);
         DispatchMessageW(&message);
     }
+    StopUiaThread();
+    ReleaseMeter();
+    if (g_tray.hIcon) DestroyIcon(g_tray.hIcon);
+    g_tray.hIcon = nullptr;
     UnregisterClassW(kWindowClass, wc.hInstance);
+    if (SUCCEEDED(comResult)) CoUninitialize();
     return 0;
 }
 
@@ -4344,16 +5626,10 @@ DWORD WINAPI BandThread(void*) {
         return 0;
     }
 
-    if (HMODULE dwmapi = LoadLibraryW(L"dwmapi.dll")) {
-        using DwmSetWindowAttribute_t =
-            HRESULT(WINAPI*)(HWND, DWORD, LPCVOID, DWORD);
-        auto setAttribute = reinterpret_cast<DwmSetWindowAttribute_t>(
-            GetProcAddress(dwmapi, "DwmSetWindowAttribute"));
-        if (setAttribute) {
-            const BOOL excluded = TRUE;
-            setAttribute(g_explorerBand, 12, &excluded, sizeof(excluded));
-        }
-        FreeLibrary(dwmapi);
+    {
+        const BOOL excluded = TRUE;
+        DwmSetWindowAttribute(g_explorerBand, DWMWA_EXCLUDED_FROM_PEEK,
+                              &excluded, sizeof(excluded));
     }
 
     SetTimer(g_explorerBand, kBandKeepTopTimerId, 250, nullptr);

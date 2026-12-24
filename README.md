@@ -23,6 +23,16 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp).
 4. Enable the mod and adjust the settings.
 
+## What's new in 2.16
+
+- Music reaction: the pointer, glow and trail pulse with the audio that is playing (loudness only, nothing is recorded); toggle in settings or in the tray menu.
+- File type label (extension) next to the cursor over files in File Explorer, desktop and file dialogs.
+- Caps Lock badge and "shake to find" (shake the mouse to enlarge the pointer).
+- Seasonal and festive themes (spring, summer, autumn, winter, New Year, Valentine's, Carnival, Easter, Halloween, Christmas) with matching colors, trail and click animation; Automatic mode follows the date.
+- Generated neon tray icon in your palette colors.
+- Settings are now grouped into sections (Colors, Trail, Click effects, Animated pointer, Music reaction, Smart helpers, Seasons, Behavior). Settings keys changed to `group.Name`, so settings from older versions reset to defaults.
+- Missing fr/de/it/es translations completed; dwmapi and string settings use the Windhawk-recommended APIs.
+
 ## What's new in 2.15
 
 - The mod is now a Windhawk tool mod: it runs in its own `windhawk.exe` process and Explorer only hosts one small window, so it no longer loads inside other programs.
