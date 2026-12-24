@@ -27,13 +27,6 @@
 // ==WindhawkModSettings==
 /*
 - colors:
-  - $name: Colors
-    $name:pt-PT: Cores
-    $name:pt-BR: Cores
-    $name:fr-FR: Couleurs
-    $name:de-DE: Farben
-    $name:it-IT: Colori
-    $name:es-ES: Colores
   - ColorPreset: custom
     $name: Color Preset
     $name:pt-PT: Paleta de cores
@@ -175,14 +168,14 @@
     $description:de-DE: Wie schnell die Farben um den Zeiger rotieren (0 = still, 100 = normal, 300 = schnell).
     $description:it-IT: Velocità con cui i colori ruotano attorno al puntatore (0 = fermo, 100 = normale, 300 = veloce).
     $description:es-ES: Velocidad a la que giran los colores alrededor del puntero (0 = parado, 100 = normal, 300 = rápido).
+  $name: Colors
+  $name:pt-PT: Cores
+  $name:pt-BR: Cores
+  $name:fr-FR: Couleurs
+  $name:de-DE: Farben
+  $name:it-IT: Colori
+  $name:es-ES: Colores
 - trail:
-  - $name: Trail
-    $name:pt-PT: Rasto
-    $name:pt-BR: Rastro
-    $name:fr-FR: Traînée
-    $name:de-DE: Spur
-    $name:it-IT: Scia
-    $name:es-ES: Rastro
   - TrailStyle: neon
     $name: Trail Style
     $name:pt-PT: Estilo do rasto
@@ -387,14 +380,14 @@
     #! $min: 0
     #! $max: 200
     #! $format: slider
+  $name: Trail
+  $name:pt-PT: Rasto
+  $name:pt-BR: Rastro
+  $name:fr-FR: Traînée
+  $name:de-DE: Spur
+  $name:it-IT: Scia
+  $name:es-ES: Rastro
 - click:
-  - $name: Click effects
-    $name:pt-PT: Efeitos de clique
-    $name:pt-BR: Efeitos de clique
-    $name:fr-FR: Effets de clic
-    $name:de-DE: Klickeffekte
-    $name:it-IT: Effetti di clic
-    $name:es-ES: Efectos de clic
   - ClickEffect: impulse
     $name: Default Click Animation
     $name:pt-PT: Animação de clique predefinida
@@ -871,14 +864,14 @@
     $description:de-DE: Zeichnet zusätzlich den ursprünglichen farbigen Spurenausbruch, wenn die Animation dieser Taste aktiv ist.
     $description:it-IT: Disegna anche l'esplosione originale di scie colorate quando l'animazione di quel pulsante è attiva.
     $description:es-ES: También dibuja el estallido original de trazos de colores cuando la animación de ese botón está activa.
+  $name: Click effects
+  $name:pt-PT: Efeitos de clique
+  $name:pt-BR: Efeitos de clique
+  $name:fr-FR: Effets de clic
+  $name:de-DE: Klickeffekte
+  $name:it-IT: Effetti di clic
+  $name:es-ES: Efectos de clic
 - pointer:
-  - $name: Animated pointer
-    $name:pt-PT: Ponteiro animado
-    $name:pt-BR: Ponteiro animado
-    $name:fr-FR: Pointeur animé
-    $name:de-DE: Animierter Zeiger
-    $name:it-IT: Puntatore animato
-    $name:es-ES: Puntero animado
   - UseAnimatedCursors: true
     $name: Animated Neon Pointer
     $name:pt-PT: Ponteiro neon animado
@@ -1041,14 +1034,14 @@
     #! $min: 40
     #! $max: 220
     #! $format: slider
+  $name: Animated pointer
+  $name:pt-PT: Ponteiro animado
+  $name:pt-BR: Ponteiro animado
+  $name:fr-FR: Pointeur animé
+  $name:de-DE: Animierter Zeiger
+  $name:it-IT: Puntatore animato
+  $name:es-ES: Puntero animado
 - music:
-  - $name: Music reaction
-    $name:pt-PT: Reação à música
-    $name:pt-BR: Reação à música
-    $name:fr-FR: Réaction à la musique
-    $name:de-DE: Musikreaktion
-    $name:it-IT: Reazione alla musica
-    $name:es-ES: Reacción a la música
   - MusicReactive: true
     $name: Pulse with the music
     $name:pt-PT: Vibrar com a música
@@ -1082,14 +1075,14 @@
     #! $min: 20
     #! $max: 250
     #! $format: slider
+  $name: Music reaction
+  $name:pt-PT: Reação à música
+  $name:pt-BR: Reação à música
+  $name:fr-FR: Réaction à la musique
+  $name:de-DE: Musikreaktion
+  $name:it-IT: Reazione alla musica
+  $name:es-ES: Reacción a la música
 - tools:
-  - $name: Smart cursor helpers
-    $name:pt-PT: Ajudas inteligentes do cursor
-    $name:pt-BR: Ajudas inteligentes do cursor
-    $name:fr-FR: Aides intelligentes du curseur
-    $name:de-DE: Intelligente Cursor-Helfer
-    $name:it-IT: Aiuti intelligenti del cursore
-    $name:es-ES: Ayudas inteligentes del cursor
   - FileTypeLabel: true
     $name: File type label
     $name:pt-PT: Etiqueta do tipo de ficheiro
@@ -1135,14 +1128,14 @@
     $description:de-DE: Schnelles Hin- und Herbewegen der Maus vergrößert den Zeiger kurz mit Impulsringen, damit er leicht zu finden ist.
     $description:it-IT: Agitare rapidamente il mouse ingrandisce per un attimo il puntatore con anelli di impulso per ritrovarlo facilmente.
     $description:es-ES: Mover el ratón rápidamente de un lado a otro agranda brevemente el puntero con anillos de pulso para localizarlo con facilidad.
+  $name: Smart cursor helpers
+  $name:pt-PT: Ajudas inteligentes do cursor
+  $name:pt-BR: Ajudas inteligentes do cursor
+  $name:fr-FR: Aides intelligentes du curseur
+  $name:de-DE: Intelligente Cursor-Helfer
+  $name:it-IT: Aiuti intelligenti del cursore
+  $name:es-ES: Ayudas inteligentes del cursor
 - seasons:
-  - $name: Seasons & festive themes
-    $name:pt-PT: Estações e temas festivos
-    $name:pt-BR: Estações e temas festivos
-    $name:fr-FR: Saisons et thèmes festifs
-    $name:de-DE: Jahreszeiten und Festtagsthemen
-    $name:it-IT: Stagioni e temi festivi
-    $name:es-ES: Estaciones y temas festivos
   - SeasonTheme: off
     $name: Seasonal / festive theme
     $name:pt-PT: Tema sazonal / festivo
@@ -1294,14 +1287,14 @@
     $description:de-DE: Verwendet die Themen-Klickanimation statt der gewählten.
     $description:it-IT: Usa l'animazione di clic del tema invece di quella scelta.
     $description:es-ES: Usa la animación de clic del tema en lugar de la elegida.
+  $name: Seasons & festive themes
+  $name:pt-PT: Estações e temas festivos
+  $name:pt-BR: Estações e temas festivos
+  $name:fr-FR: Saisons et thèmes festifs
+  $name:de-DE: Jahreszeiten und Festtagsthemen
+  $name:it-IT: Stagioni e temi festivi
+  $name:es-ES: Estaciones y temas festivos
 - behavior:
-  - $name: Behavior
-    $name:pt-PT: Comportamento
-    $name:pt-BR: Comportamento
-    $name:fr-FR: Comportement
-    $name:de-DE: Verhalten
-    $name:it-IT: Comportamento
-    $name:es-ES: Comportamiento
   - NativeCursorOnPreviews: true
     $name: Native Cursor on Taskbar Previews
     $name:pt-PT: Cursor nativo nas pré-visualizações da barra de tarefas
@@ -1332,7 +1325,14 @@
     $description:de-DE: Blendet Spuren und Effekte aus und gibt den normalen Windows-Cursor zurück, solange ein Vollbildspiel oder eine Präsentation läuft. Spart Leistung und vermeidet Konflikte mit Spielen.
     $description:it-IT: Nasconde scie ed effetti e restituisce il cursore normale di Windows mentre è in esecuzione un gioco o una presentazione a schermo intero. Risparmia prestazioni ed evita conflitti con i giochi.
     $description:es-ES: Oculta rastros y efectos y devuelve el cursor normal de Windows mientras se ejecuta un juego o una presentación a pantalla completa. Ahorra rendimiento y evita conflictos con los juegos.
-*/
+
+  $name: Behavior
+  $name:pt-PT: Comportamento
+  $name:pt-BR: Comportamento
+  $name:fr-FR: Comportement
+  $name:de-DE: Verhalten
+  $name:it-IT: Comportamento
+  $name:es-ES: Comportamiento*/
 // ==/WindhawkModSettings==
 
 // ==WindhawkModReadme==
