@@ -4279,7 +4279,6 @@ void StopUiaThread() {
 
 float g_capsFade = 0.0f;
 float g_fileFade = 0.0f;
-bool g_hasPendingFileLabel = false;
 
 // Called every tick from the overlay thread.
 void UpdateOverlayExtras(const Settings& settings, POINT point, float elapsed) {
