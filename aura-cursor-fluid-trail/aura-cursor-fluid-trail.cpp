@@ -1262,13 +1262,13 @@
     $name:de-DE: Klickzähler
     $name:it-IT: Contatore di clic
     $name:es-ES: Contador de clics
-    $description: Shows x2 or x3 on double and triple clicks.
-    $description:pt-PT: Mostra x2 ou x3 nos cliques duplos e triplos.
-    $description:pt-BR: Mostra x2 ou x3 nos cliques duplos e triplos.
-    $description:fr-FR: Affiche x2 ou x3 pour les doubles et triples clics.
-    $description:de-DE: Zeigt x2 oder x3 bei Doppel- und Dreifachklicks.
-    $description:it-IT: Mostra x2 o x3 per doppi e tripli clic.
-    $description:es-ES: Muestra x2 o x3 en dobles y triples clics.
+    $description: Shows x2, x3, x4... on repeated clicks.
+    $description:pt-PT: Mostra x2, x3, x4... nos cliques repetidos.
+    $description:pt-BR: Mostra x2, x3, x4... nos cliques repetidos.
+    $description:fr-FR: Affiche x2, x3, x4... pour les clics répétés.
+    $description:de-DE: Zeigt x2, x3, x4... bei wiederholten Klicks.
+    $description:it-IT: Mostra x2, x3, x4... per clic ripetuti.
+    $description:es-ES: Muestra x2, x3, x4... en clics repetidos.
   - MonitorBadge: true
     $name: Monitor badge
     $name:pt-PT: Aviso do ecrã
@@ -1307,13 +1307,13 @@
     $name:de-DE: Farbpipette (Strg+Alt)
     $name:it-IT: Contagocce colore (Ctrl+Alt)
     $name:es-ES: Cuentagotas de color (Ctrl+Alt)
-    $description: "Hold Ctrl+Alt to see the color under the cursor as #RRGGBB; press C while holding to copy it to the clipboard."
-    $description:pt-PT: "Mantém Ctrl+Alt para ver a cor debaixo do cursor como #RRGGBB; prime C enquanto seguras para a copiar para a área de transferência."
-    $description:pt-BR: "Mantenha Ctrl+Alt para ver a cor sob o cursor como #RRGGBB; pressione C enquanto segura para copiá-la para a área de transferência."
-    $description:fr-FR: "Maintenez Ctrl+Alt pour voir la couleur sous le curseur en #RRGGBB ; appuyez sur C pour la copier dans le presse-papiers."
-    $description:de-DE: "Halten Sie Strg+Alt, um die Farbe unter dem Cursor als #RRGGBB zu sehen; mit C wird sie in die Zwischenablage kopiert."
-    $description:it-IT: "Tieni premuto Ctrl+Alt per vedere il colore sotto il cursore come #RRGGBB; premi C per copiarlo negli appunti."
-    $description:es-ES: "Mantén Ctrl+Alt para ver el color bajo el cursor como #RRGGBB; pulsa C para copiarlo al portapapeles."
+    $description: "Hold Ctrl+Alt to see the color under the cursor as #RRGGBB; the color is copied to the clipboard when you release the keys."
+    $description:pt-PT: "Mantém Ctrl+Alt para ver a cor debaixo do cursor como #RRGGBB; ao largares as teclas a cor é copiada para a área de transferência."
+    $description:pt-BR: "Mantenha Ctrl+Alt para ver a cor sob o cursor como #RRGGBB; ao soltar as teclas a cor é copiada para a área de transferência."
+    $description:fr-FR: "Maintenez Ctrl+Alt pour voir la couleur sous le curseur en #RRGGBB ; la couleur est copiée dans le presse-papiers au relâchement des touches."
+    $description:de-DE: "Halten Sie Strg+Alt, um die Farbe unter dem Cursor als #RRGGBB zu sehen; beim Loslassen der Tasten wird sie in die Zwischenablage kopiert."
+    $description:it-IT: "Tieni premuto Ctrl+Alt per vedere il colore sotto il cursore come #RRGGBB; al rilascio dei tasti il colore viene copiato negli appunti."
+    $description:es-ES: "Mantén Ctrl+Alt para ver el color bajo el cursor como #RRGGBB; al soltar las teclas el color se copia al portapapeles."
   - QuickInfo: true
     $name: Quick info (Ctrl+Shift+Alt)
     $name:pt-PT: Informação rápida (Ctrl+Shift+Alt)
@@ -1329,6 +1329,51 @@
     $description:de-DE: Halten Sie Strg+Umschalt+Alt, um Uhrzeit, Datum und Akkustand neben dem Cursor zu sehen.
     $description:it-IT: Tieni premuto Ctrl+Maiusc+Alt per vedere ora, data e batteria accanto al cursore.
     $description:es-ES: Mantén Ctrl+Mayús+Alt para ver la hora, la fecha y la batería junto al cursor.
+  - ClipboardBadge: true
+    $name: Shortcut feedback (copy, cut, paste...)
+    $name:pt-PT: Confirmação de atalhos (copiar, cortar, colar...)
+    $name:pt-BR: Confirmação de atalhos (copiar, recortar, colar...)
+    $name:fr-FR: Retour des raccourcis (copier, couper, coller...)
+    $name:de-DE: Rückmeldung zu Tastenkürzeln (Kopieren, Ausschneiden, Einfügen...)
+    $name:it-IT: Conferma delle scorciatoie (copia, taglia, incolla...)
+    $name:es-ES: Confirmación de atajos (copiar, cortar, pegar...)
+    $description: Shows Copied, Cut, Pasted, Undo, Redo or Saved next to the cursor after Ctrl+C, X, V, Z, Y or S. Copy and Cut only appear when the clipboard really changed; the others show the key that was pressed.
+    $description:pt-PT: Mostra Copiado, Cortado, Colado, Anular, Refazer ou Guardado junto ao cursor após Ctrl+C, X, V, Z, Y ou S. Copiado e Cortado só aparecem se a área de transferência mudou mesmo; os outros mostram a tecla que foi premida.
+    $description:pt-BR: Mostra Copiado, Recortado, Colado, Desfazer, Refazer ou Salvo junto ao cursor após Ctrl+C, X, V, Z, Y ou S. Copiado e Recortado só aparecem se a área de transferência mudou de fato; os outros mostram a tecla pressionada.
+    $description:fr-FR: Affiche Copié, Coupé, Collé, Annuler, Rétablir ou Enregistré près du curseur après Ctrl+C, X, V, Z, Y ou S. Copié et Coupé n'apparaissent que si le presse-papiers a vraiment changé ; les autres reflètent la touche pressée.
+    $description:de-DE: Zeigt Kopiert, Ausgeschnitten, Eingefügt, Rückgängig, Wiederholen oder Gespeichert neben dem Cursor nach Strg+C, X, V, Z, Y oder S. Kopiert und Ausgeschnitten erscheinen nur, wenn sich die Zwischenablage wirklich geändert hat; die anderen zeigen die gedrückte Taste.
+    $description:it-IT: Mostra Copiato, Tagliato, Incollato, Annulla, Ripeti o Salvato accanto al cursore dopo Ctrl+C, X, V, Z, Y o S. Copiato e Tagliato compaiono solo se gli appunti sono davvero cambiati; gli altri mostrano il tasto premuto.
+    $description:es-ES: Muestra Copiado, Cortado, Pegado, Deshacer, Rehacer o Guardado junto al cursor tras Ctrl+C, X, V, Z, Y o S. Copiado y Cortado solo aparecen si el portapapeles cambió de verdad; los demás muestran la tecla pulsada.
+  - FileOpBadge: true
+    $name: File operations (progress and result)
+    $name:pt-PT: Operações com ficheiros (progresso e resultado)
+    $name:pt-BR: Operações com arquivos (progresso e resultado)
+    $name:fr-FR: Opérations sur fichiers (progression et résultat)
+    $name:de-DE: Dateivorgänge (Fortschritt und Ergebnis)
+    $name:it-IT: Operazioni sui file (avanzamento e risultato)
+    $name:es-ES: Operaciones con archivos (progreso y resultado)
+    $description: Shows the progress of long Explorer copy, move or delete operations in the background, a Done message at the end, and Copied, Moved or Linked after you drop files.
+    $description:pt-PT: Mostra o progresso de operações longas de copiar, mover ou apagar do Explorador em segundo plano, uma mensagem de Concluído no fim, e Copiado, Movido ou Atalho criado depois de largares ficheiros.
+    $description:pt-BR: Mostra o progresso de operações longas de copiar, mover ou excluir do Explorador em segundo plano, uma mensagem de Concluído no fim, e Copiado, Movido ou Atalho criado depois de soltar arquivos.
+    $description:fr-FR: Affiche la progression des longues opérations de copie, déplacement ou suppression de l'Explorateur en arrière-plan, un message Terminé à la fin, et Copié, Déplacé ou Lien créé après un dépôt de fichiers.
+    $description:de-DE: Zeigt den Fortschritt langer Explorer-Vorgänge (Kopieren, Verschieben, Löschen) im Hintergrund, am Ende Fertig, und nach dem Ablegen von Dateien Kopiert, Verschoben oder Verknüpft.
+    $description:it-IT: Mostra l'avanzamento delle operazioni lunghe di copia, spostamento o eliminazione di Esplora file in background, un messaggio Fatto alla fine, e Copiato, Spostato o Collegato dopo il rilascio dei file.
+    $description:es-ES: Muestra el progreso de las operaciones largas de copiar, mover o eliminar del Explorador en segundo plano, un mensaje Hecho al final, y Copiado, Movido o Vinculado al soltar archivos.
+  - DriveBadge: true
+    $name: Drive connected / removed
+    $name:pt-PT: Unidade ligada / removida
+    $name:pt-BR: Unidade conectada / removida
+    $name:fr-FR: Lecteur connecté / retiré
+    $name:de-DE: Laufwerk verbunden / entfernt
+    $name:it-IT: Unità collegata / rimossa
+    $name:es-ES: Unidad conectada / extraída
+    $description: Shows a message next to the cursor when a USB drive or other drive is connected or removed.
+    $description:pt-PT: Mostra uma mensagem junto ao cursor quando uma pen USB ou outra unidade é ligada ou removida.
+    $description:pt-BR: Mostra uma mensagem junto ao cursor quando um pen drive ou outra unidade é conectada ou removida.
+    $description:fr-FR: Affiche un message près du curseur quand une clé USB ou un autre lecteur est connecté ou retiré.
+    $description:de-DE: Zeigt neben dem Cursor eine Meldung, wenn ein USB-Stick oder ein anderes Laufwerk verbunden oder entfernt wird.
+    $description:it-IT: Mostra un messaggio accanto al cursore quando una chiavetta USB o un'altra unità viene collegata o rimossa.
+    $description:es-ES: Muestra un mensaje junto al cursor cuando se conecta o se extrae una unidad USB u otra unidad.
   $name: Info badges
   $name:pt-PT: Avisos de informação
   $name:pt-BR: Avisos de informação
@@ -1594,7 +1639,7 @@ Smart extras (each one has its own on/off setting, grouped in the mod settings):
 - File type label: a small neon pill with the extension (for example PNG) or type appears next to the cursor over files in File Explorer, the desktop and file dialogs.
 - Caps Lock badge: a CAPS pill shows next to the cursor while Caps Lock is on.
 - Shake to find: shake the mouse quickly and the pointer briefly grows with pulse rings.
-- Info badges (each can be switched off): held keys, keyboard language, copy/move/link while dragging files, "not responding" warning, window size while resizing, double/triple click counter, monitor change, and hold-a-hotkey tools: Ctrl+Shift = app and control under the cursor, Ctrl+Alt = color picker (press C to copy #RRGGBB), Ctrl+Shift+Alt = time, date and battery.
+- Info badges (each can be switched off): held keys, keyboard language, copy/move/link while dragging files, "not responding" warning, window size while resizing, double/triple click counter, monitor change, and hold-a-hotkey tools: Ctrl+Shift = app and control under the cursor, Ctrl+Alt = color picker (copied on release), Ctrl+Shift+Alt = time, date and battery.
 - Seasonal and festive themes: spring, summer, autumn, winter, New Year, Valentine's Day, Carnival, Easter, Halloween and Christmas change the colors, the trail (leaves, snow, hearts, fireworks...) and the click animation. "Automatic" picks the theme from the date; there is also a tray menu toggle.
 - The tray icon is a generated neon cursor in your palette colors.
 
@@ -1654,7 +1699,7 @@ Extras inteligentes (cada um com a sua opção de ligar/desligar, agrupados nas 
 - Etiqueta do tipo de ficheiro: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre ficheiros no Explorador de Ficheiros, no ambiente de trabalho e em janelas de ficheiros.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Abanar para encontrar: abana o rato rapidamente e o ponteiro cresce por instantes com anéis de pulso.
-- Avisos de informação (cada um pode ser desligado): teclas premidas, idioma do teclado, copiar/mover/atalho ao arrastar ficheiros, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de ecrã, e ferramentas por atalho: Ctrl+Shift = app e controlo debaixo do cursor, Ctrl+Alt = conta-gotas de cor (prime C para copiar #RRGGBB), Ctrl+Shift+Alt = hora, data e bateria.
+- Avisos de informação (cada um pode ser desligado): teclas premidas, idioma do teclado, copiar/mover/atalho ao arrastar ficheiros, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de ecrã, e ferramentas por atalho: Ctrl+Shift = app e controlo debaixo do cursor, Ctrl+Alt = conta-gotas de cor (copiada ao largar), Ctrl+Shift+Alt = hora, data e bateria.
 - Temas sazonais e festivos: primavera, verão, outono, inverno, Ano Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rasto (folhas, neve, corações, fogo de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
 - O ícone da bandeja é um cursor neon gerado nas cores da tua paleta.
 
@@ -1701,7 +1746,7 @@ Extras inteligentes (cada um com sua própria opção de ligar/desligar, agrupad
 - Etiqueta do tipo de arquivo: uma pequena pílula neon com a extensão (por exemplo PNG) ou o tipo aparece junto ao cursor sobre arquivos no Explorador de Arquivos, na área de trabalho e em janelas de arquivos.
 - Aviso de Caps Lock: aparece uma pílula CAPS junto ao cursor enquanto o Caps Lock estiver ligado.
 - Balançar para encontrar: balance o mouse rapidamente e o ponteiro cresce por instantes com anéis de pulso.
-- Avisos de informação (cada um pode ser desligado): teclas pressionadas, idioma do teclado, copiar/mover/atalho ao arrastar arquivos, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de monitor, e ferramentas por atalho: Ctrl+Shift = app e controle sob o cursor, Ctrl+Alt = conta-gotas de cor (pressione C para copiar #RRGGBB), Ctrl+Shift+Alt = hora, data e bateria.
+- Avisos de informação (cada um pode ser desligado): teclas pressionadas, idioma do teclado, copiar/mover/atalho ao arrastar arquivos, aviso de programa sem resposta, tamanho da janela ao redimensionar, contador de cliques duplos/triplos, mudança de monitor, e ferramentas por atalho: Ctrl+Shift = app e controle sob o cursor, Ctrl+Alt = conta-gotas de cor (copiada ao soltar), Ctrl+Shift+Alt = hora, data e bateria.
 - Temas sazonais e festivos: primavera, verão, outono, inverno, Ano-Novo, Dia dos Namorados, Carnaval, Páscoa, Halloween e Natal mudam as cores, o rastro (folhas, neve, corações, fogos de artifício...) e a animação de clique. "Automático" escolhe o tema pela data; também há um botão no menu da bandeja.
 - O ícone da bandeja é um cursor neon gerado nas cores da sua paleta.
 
@@ -1752,7 +1797,7 @@ Extras intelligents (chacun avec son propre réglage, regroupés dans les param�
 - Étiquette du type de fichier : une petite pastille néon avec l'extension (par exemple PNG) ou le type apparaît près du curseur sur les fichiers dans l'Explorateur, le Bureau et les boîtes de dialogue.
 - Indicateur Verr. Maj : une pastille CAPS s'affiche près du curseur tant que Verr. Maj est actif.
 - Secouer pour retrouver : secouez la souris et le pointeur grossit brièvement avec des anneaux d'impulsion.
-- Badges d'information (désactivables un par un) : touches maintenues, langue du clavier, copier/déplacer/lien pendant le glissement, alerte « ne répond pas », taille de la fenêtre au redimensionnement, compteur de double/triple clic, changement d'écran, et outils par raccourci : Ctrl+Maj = application et contrôle sous le curseur, Ctrl+Alt = pipette de couleur (C pour copier #RRGGBB), Ctrl+Maj+Alt = heure, date et batterie.
+- Badges d'information (désactivables un par un) : touches maintenues, langue du clavier, copier/déplacer/lien pendant le glissement, alerte « ne répond pas », taille de la fenêtre au redimensionnement, compteur de double/triple clic, changement d'écran, et outils par raccourci : Ctrl+Maj = application et contrôle sous le curseur, Ctrl+Alt = pipette de couleur (copiée au relâchement), Ctrl+Maj+Alt = heure, date et batterie.
 - Thèmes saisonniers et festifs : printemps, été, automne, hiver, Nouvel An, Saint-Valentin, Carnaval, Pâques, Halloween et Noël changent couleurs, traînée (feuilles, neige, cœurs, feux d'artifice...) et animation de clic. « Automatique » choisit selon la date ; un bouton existe aussi dans le menu de la zone de notification.
 - L'icône de la zone de notification est un curseur néon généré aux couleurs de votre palette.
 
@@ -1801,7 +1846,7 @@ Intelligente Extras (jedes mit eigenem Schalter, in den Mod-Einstellungen gruppi
 - Dateityp-Beschriftung: Eine kleine Neon-Pille mit der Erweiterung (z. B. PNG) oder dem Typ erscheint neben dem Cursor über Dateien im Explorer, auf dem Desktop und in Dateidialogen.
 - Feststelltaste-Anzeige: Eine CAPS-Pille erscheint neben dem Cursor, solange die Feststelltaste aktiv ist.
 - Schütteln zum Finden: Schnelles Schütteln der Maus lässt den Zeiger kurz mit Impulsringen wachsen.
-- Info-Anzeigen (einzeln abschaltbar): gedrückte Tasten, Tastatursprache, Kopieren/Verschieben/Verknüpfen beim Ziehen, Warnung bei hängendem Programm, Fenstergröße beim Ändern, Doppel-/Dreifachklick-Zähler, Monitorwechsel sowie Tastenkombinationen: Strg+Umschalt = App und Steuerelement unter dem Cursor, Strg+Alt = Farbpipette (C kopiert #RRGGBB), Strg+Umschalt+Alt = Uhrzeit, Datum und Akku.
+- Info-Anzeigen (einzeln abschaltbar): gedrückte Tasten, Tastatursprache, Kopieren/Verschieben/Verknüpfen beim Ziehen, Warnung bei hängendem Programm, Fenstergröße beim Ändern, Doppel-/Dreifachklick-Zähler, Monitorwechsel sowie Tastenkombinationen: Strg+Umschalt = App und Steuerelement unter dem Cursor, Strg+Alt = Farbpipette (wird beim Loslassen kopiert), Strg+Umschalt+Alt = Uhrzeit, Datum und Akku.
 - Jahreszeiten- und Festtagsthemen: Frühling, Sommer, Herbst, Winter, Neujahr, Valentinstag, Karneval, Ostern, Halloween und Weihnachten ändern Farben, Spur (Blätter, Schnee, Herzen, Feuerwerk...) und Klickanimation. „Automatisch" wählt nach Datum; es gibt auch einen Schalter im Tray-Menü.
 - Das Tray-Symbol ist ein generierter Neon-Cursor in Ihren Palettenfarben.
 
@@ -1850,7 +1895,7 @@ Extra intelligenti (ognuno con la propria opzione, raggruppati nelle impostazion
 - Etichetta del tipo di file: una piccola pillola neon con l'estensione (ad es. PNG) o il tipo compare accanto al cursore sui file in Esplora file, sul desktop e nelle finestre di dialogo.
 - Badge Bloc Maiusc: una pillola CAPS compare accanto al cursore finché Bloc Maiusc è attivo.
 - Scuoti per trovare: scuotendo rapidamente il mouse il puntatore si ingrandisce un attimo con anelli di impulso.
-- Badge informativi (disattivabili singolarmente): tasti premuti, lingua della tastiera, copia/sposta/collega durante il trascinamento, avviso di programma bloccato, dimensione della finestra durante il ridimensionamento, contatore di doppio/triplo clic, cambio di monitor e strumenti da scorciatoia: Ctrl+Maiusc = app e controllo sotto il cursore, Ctrl+Alt = contagocce colore (C copia #RRGGBB), Ctrl+Maiusc+Alt = ora, data e batteria.
+- Badge informativi (disattivabili singolarmente): tasti premuti, lingua della tastiera, copia/sposta/collega durante il trascinamento, avviso di programma bloccato, dimensione della finestra durante il ridimensionamento, contatore di doppio/triplo clic, cambio di monitor e strumenti da scorciatoia: Ctrl+Maiusc = app e controllo sotto il cursore, Ctrl+Alt = contagocce colore (copiato al rilascio), Ctrl+Maiusc+Alt = ora, data e batteria.
 - Temi stagionali e festivi: primavera, estate, autunno, inverno, Capodanno, San Valentino, Carnevale, Pasqua, Halloween e Natale cambiano colori, scia (foglie, neve, cuori, fuochi d'artificio...) e animazione del clic. "Automatico" sceglie in base alla data; c'è anche un interruttore nel menu della barra.
 - L'icona nella barra è un cursore neon generato con i colori della tavolozza.
 
@@ -1899,7 +1944,7 @@ Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del
 - Etiqueta del tipo de archivo: una pequeña píldora neón con la extensión (por ejemplo PNG) o el tipo aparece junto al cursor sobre archivos en el Explorador, el escritorio y los cuadros de diálogo.
 - Insignia de Bloq Mayús: una píldora CAPS aparece junto al cursor mientras Bloq Mayús está activado.
 - Agitar para encontrar: agita el ratón rápidamente y el puntero crece un instante con anillos de pulso.
-- Insignias de información (se pueden desactivar una a una): teclas pulsadas, idioma del teclado, copiar/mover/vincular al arrastrar, aviso de programa sin respuesta, tamaño de la ventana al redimensionar, contador de doble/triple clic, cambio de monitor y herramientas por atajo: Ctrl+Mayús = app y control bajo el cursor, Ctrl+Alt = cuentagotas de color (C copia #RRGGBB), Ctrl+Mayús+Alt = hora, fecha y batería.
+- Insignias de información (se pueden desactivar una a una): teclas pulsadas, idioma del teclado, copiar/mover/vincular al arrastrar, aviso de programa sin respuesta, tamaño de la ventana al redimensionar, contador de doble/triple clic, cambio de monitor y herramientas por atajo: Ctrl+Mayús = app y control bajo el cursor, Ctrl+Alt = cuentagotas de color (copiado al soltar), Ctrl+Mayús+Alt = hora, fecha y batería.
 - Temas estacionales y festivos: primavera, verano, otoño, invierno, Año Nuevo, San Valentín, Carnaval, Pascua, Halloween y Navidad cambian colores, rastro (hojas, nieve, corazones, fuegos artificiales...) y animación de clic. "Automático" elige según la fecha; también hay un botón en el menú de la bandeja.
 - El icono de la bandeja es un cursor neón generado con los colores de tu paleta.
 */
@@ -1910,6 +1955,7 @@ Extras inteligentes (cada uno con su propio ajuste, agrupados en los ajustes del
 #include <windows.h>
 #include <shellapi.h>
 #include <dwmapi.h>
+#include <dbt.h>
 #include <mmsystem.h>
 #include <mmreg.h>
 #include <mmdeviceapi.h>
@@ -2056,6 +2102,9 @@ struct Settings {
     bool appInfoBadge = true;
     bool colorPicker = true;
     bool quickInfo = true;
+    bool clipboardBadge = true;
+    bool fileOpBadge = true;
+    bool driveBadge = true;
     int seasonTheme = 0;   // see SeasonTheme enum
     bool seasonColors = true;
     bool seasonTrail = true;
@@ -2606,6 +2655,9 @@ Settings ReadSettings() {
     settings.appInfoBadge = Wh_GetIntSetting(L"info.AppInfoBadge") != 0;
     settings.colorPicker = Wh_GetIntSetting(L"info.ColorPicker") != 0;
     settings.quickInfo = Wh_GetIntSetting(L"info.QuickInfo") != 0;
+    settings.clipboardBadge = Wh_GetIntSetting(L"info.ClipboardBadge") != 0;
+    settings.fileOpBadge = Wh_GetIntSetting(L"info.FileOpBadge") != 0;
+    settings.driveBadge = Wh_GetIntSetting(L"info.DriveBadge") != 0;
     {
         const auto themeSetting =
             WindhawkUtils::StringSetting::make(L"seasons.SeasonTheme");
@@ -4810,17 +4862,18 @@ void StopUiaThread() {
 // ---- Info badges (keys, layout, drag operation, hung app, resize size,
 // click counter, monitor, app/control info, color picker, quick info) ----
 struct InfoStrings {
-    PCWSTR copy, move, link, notResponding, monitor, copied;
+    PCWSTR copy, move, link, notResponding, monitor, copied, cut, pasted, undo,
+        redo, saved, working, done, driveIn, driveOut, dropped, moved, linked;
 };
 
 const InfoStrings& GetInfoStrings() {
-    static constexpr InfoStrings english{L"Copy", L"Move", L"Link", L"Not responding", L"Monitor", L"Copied"};
-    static constexpr InfoStrings portuguese{L"Copiar", L"Mover", L"Atalho", L"Não responde", L"Monitor", L"Copiado"};
-    static constexpr InfoStrings brazilian{L"Copiar", L"Mover", L"Atalho", L"Não está respondendo", L"Monitor", L"Copiado"};
-    static constexpr InfoStrings french{L"Copier", L"Déplacer", L"Lien", L"Ne répond pas", L"Écran", L"Copié"};
-    static constexpr InfoStrings german{L"Kopieren", L"Verschieben", L"Verknüpfen", L"Reagiert nicht", L"Monitor", L"Kopiert"};
-    static constexpr InfoStrings italian{L"Copia", L"Sposta", L"Collega", L"Non risponde", L"Monitor", L"Copiato"};
-    static constexpr InfoStrings spanish{L"Copiar", L"Mover", L"Vincular", L"No responde", L"Monitor", L"Copiado"};
+    static constexpr InfoStrings english{L"Copy", L"Move", L"Link", L"Not responding", L"Monitor", L"Copied", L"Cut", L"Pasted", L"Undo", L"Redo", L"Saved", L"Working", L"Done", L"Drive connected", L"Drive removed", L"Dropped", L"Moved", L"Linked"};
+    static constexpr InfoStrings portuguese{L"Copiar", L"Mover", L"Atalho", L"Não responde", L"Monitor", L"Copiado", L"Cortado", L"Colado", L"Anular", L"Refazer", L"Guardado", L"A processar", L"Concluído", L"Unidade ligada", L"Unidade removida", L"Largado", L"Movido", L"Atalho criado"};
+    static constexpr InfoStrings brazilian{L"Copiar", L"Mover", L"Atalho", L"Não está respondendo", L"Monitor", L"Copiado", L"Recortado", L"Colado", L"Desfazer", L"Refazer", L"Salvo", L"Processando", L"Concluído", L"Unidade conectada", L"Unidade removida", L"Solto", L"Movido", L"Atalho criado"};
+    static constexpr InfoStrings french{L"Copier", L"Déplacer", L"Lien", L"Ne répond pas", L"Écran", L"Copié", L"Coupé", L"Collé", L"Annuler", L"Rétablir", L"Enregistré", L"En cours", L"Terminé", L"Lecteur connecté", L"Lecteur retiré", L"Déposé", L"Déplacé", L"Lien créé"};
+    static constexpr InfoStrings german{L"Kopieren", L"Verschieben", L"Verknüpfen", L"Reagiert nicht", L"Monitor", L"Kopiert", L"Ausgeschnitten", L"Eingefügt", L"Rückgängig", L"Wiederholen", L"Gespeichert", L"In Arbeit", L"Fertig", L"Laufwerk verbunden", L"Laufwerk entfernt", L"Abgelegt", L"Verschoben", L"Verknüpft"};
+    static constexpr InfoStrings italian{L"Copia", L"Sposta", L"Collega", L"Non risponde", L"Monitor", L"Copiato", L"Tagliato", L"Incollato", L"Annulla", L"Ripeti", L"Salvato", L"In corso", L"Fatto", L"Unità collegata", L"Unità rimossa", L"Rilasciato", L"Spostato", L"Collegato"};
+    static constexpr InfoStrings spanish{L"Copiar", L"Mover", L"Vincular", L"No responde", L"Monitor", L"Copiado", L"Cortado", L"Pegado", L"Deshacer", L"Rehacer", L"Guardado", L"En curso", L"Hecho", L"Unidad conectada", L"Unidad extraída", L"Soltado", L"Movido", L"Vinculado"};
     const LANGID language = GetUserDefaultUILanguage();
     switch (PRIMARYLANGID(language)) {
     case LANG_PORTUGUESE:
@@ -4833,9 +4886,13 @@ const InfoStrings& GetInfoStrings() {
     }
 }
 
+volatile DWORD g_driveEventTick = 0;
+volatile int g_driveEventKind = 0;  // 1 = connected, 2 = removed
+
 enum InfoBadgeId {
     kInfoKeys, kInfoLayout, kInfoDrag, kInfoHung, kInfoResize, kInfoClicks,
-    kInfoMonitor, kInfoApp, kInfoColor, kInfoQuick, kInfoCount
+    kInfoMonitor, kInfoApp, kInfoColor, kInfoQuick, kInfoEvent, kInfoOp,
+    kInfoDrive, kInfoCount
 };
 struct InfoBadge {
     Pill pill;
@@ -4919,9 +4976,18 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
 
     const bool ctrl = KeyDown(VK_CONTROL), shift = KeyDown(VK_SHIFT),
                alt = KeyDown(VK_MENU), win = KeyDown(VK_LWIN) || KeyDown(VK_RWIN);
-    const bool quickMode = ctrl && shift && alt;
-    const bool colorMode = ctrl && alt && !shift;
-    const bool appMode = ctrl && shift && !alt;
+    // Left Alt only: AltGr (Ctrl+Right Alt) is used to type characters.
+    const bool altLeft = KeyDown(VK_LMENU);
+    static DWORD modeSince = 0;
+    const bool quickRaw = ctrl && shift && altLeft;
+    const bool colorRaw = ctrl && altLeft && !shift;
+    const bool anyMode = quickRaw || colorRaw;
+    if (!anyMode) modeSince = 0;
+    else if (!modeSince) modeSince = now;
+    const bool modeHeld = anyMode && now - modeSince > 350;
+    const bool quickMode = quickRaw && modeHeld;
+    const bool colorMode = colorRaw && modeHeld;
+    const bool appMode = ctrl && shift && !altLeft;
 
     if (active) {
         // Held keys (only after a short hold, so Ctrl+C does not flash).
@@ -5010,7 +5076,7 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
         clickPrev = left;
         leftPrev = left;
         if (settings.clickBadge && now < clickUntil && clickCount >= 2) {
-            want[kInfoClicks] = L"x" + std::to_wstring(std::min(clickCount, 9));
+            want[kInfoClicks] = L"x" + std::to_wstring(std::min(clickCount, 99));
         }
 
         // Window under the cursor: frozen app / app info.
@@ -5101,23 +5167,116 @@ void UpdateInfoBadges(const Settings& settings, POINT point, float elapsed) {
         }
         if (settings.monitorBadge && now < monitorUntil) want[kInfoMonitor] = monitorText;
 
-        // Color picker (Ctrl+Alt), C copies the value.
-        static bool cPrev = false;
+        // Color picker (Ctrl+Alt): the color is copied when the keys are released.
         static DWORD copiedUntil = 0;
         static std::wstring copiedText;
-        const bool cDown = KeyDown('C');
+        static std::wstring pickedHex;
         Color picked{};
         if (settings.colorPicker && colorMode && SamplePixel(point, &picked)) {
             WCHAR hex[16];
             wsprintfW(hex, L"#%02X%02X%02X", picked.r, picked.g, picked.b);
-            if (cDown && !cPrev && CopyTextToClipboard(g_overlay, hex)) {
-                copiedUntil = now + 1200;
-                copiedText = std::wstring(strings.copied) + L" " + hex;
-            }
-            want[kInfoColor] = now < copiedUntil ? copiedText : std::wstring(hex);
+            pickedHex = hex;
+            copiedUntil = 0;
+            want[kInfoColor] = pickedHex;
             g_info[kInfoColor].pill.swatchColor = picked;
+        } else if (!pickedHex.empty() && !colorMode) {
+            if (!quickRaw && settings.colorPicker &&
+                CopyTextToClipboard(g_overlay, pickedHex)) {
+                copiedUntil = now + 1400;
+                copiedText = std::wstring(strings.copied) + L" " + pickedHex;
+            }
+            pickedHex.clear();
         }
-        cPrev = cDown;
+        if (now < copiedUntil) want[kInfoColor] = copiedText;
+
+        // Clipboard / undo / save shortcuts and the result of a drop.
+        static std::wstring eventText;
+        static DWORD eventUntil = 0;
+        static DWORD pendingClipboard = 0;
+        static int pendingKind = 0;
+        static DWORD pendingStart = 0;
+        static bool keyPrev[6] = {};
+        static bool dragWas = false;
+        const int shortcutKeys[6] = {'C', 'X', 'V', 'Z', 'Y', 'S'};
+        bool shortcutDown[6];
+        for (int i = 0; i < 6; ++i) shortcutDown[i] = KeyDown(shortcutKeys[i]);
+        if (settings.clipboardBadge && ctrl && !altLeft) {
+            if (shortcutDown[0] && !keyPrev[0]) { pendingKind = 1; pendingStart = now; pendingClipboard = GetClipboardSequenceNumber(); }
+            if (shortcutDown[1] && !keyPrev[1]) { pendingKind = 2; pendingStart = now; pendingClipboard = GetClipboardSequenceNumber(); }
+            auto flash = [&](PCWSTR text) { eventText = text; eventUntil = now + 1100; };
+            if (shortcutDown[2] && !keyPrev[2] && !shift) flash(strings.pasted);
+            if (shortcutDown[3] && !keyPrev[3]) flash(shift ? strings.redo : strings.undo);
+            if (shortcutDown[4] && !keyPrev[4]) flash(strings.redo);
+            if (shortcutDown[5] && !keyPrev[5] && !shift) flash(strings.saved);
+        }
+        for (int i = 0; i < 6; ++i) keyPrev[i] = shortcutDown[i];
+        if (pendingKind) {
+            if (GetClipboardSequenceNumber() != pendingClipboard) {
+                eventText = pendingKind == 1 ? strings.copied : strings.cut;
+                eventUntil = now + 1100;
+                pendingKind = 0;
+            } else if (now - pendingStart > 800) {
+                pendingKind = 0;
+            }
+        }
+        if (dragWas && !dragging && settings.fileOpBadge) {
+            if (ctrl && shift) eventText = strings.linked;
+            else if (ctrl) eventText = strings.copied;
+            else if (shift) eventText = strings.moved;
+            else if (alt) eventText = strings.linked;
+            else eventText = strings.dropped;
+            eventUntil = now + 1400;
+        }
+        dragWas = dragging;
+        if (now < eventUntil) want[kInfoEvent] = eventText;
+
+        // Long file operations (Explorer copy / move / delete progress window).
+        static DWORD opCheck = 0;
+        static int opPercent = -1;
+        static bool opActive = false;
+        static DWORD opSince = 0;
+        static DWORD doneUntil = 0;
+        if (settings.fileOpBadge && now - opCheck > 400) {
+            opCheck = now;
+            bool found = false;
+            int percent = -1;
+            for (HWND w = FindWindowExW(nullptr, nullptr, L"OperationStatusWindow", nullptr);
+                 w; w = FindWindowExW(nullptr, w, L"OperationStatusWindow", nullptr)) {
+                if (!IsWindowVisible(w)) continue;
+                found = true;
+                WCHAR title[96]{};
+                GetWindowTextW(w, title, ARRAYSIZE(title));
+                for (const WCHAR* c = title; *c; ++c) {
+                    if (*c >= L'0' && *c <= L'9') {
+                        percent = _wtoi(c);
+                        break;
+                    }
+                }
+                break;
+            }
+            if (found) {
+                if (!opActive) opSince = now;
+                opActive = true;
+                opPercent = percent;
+            } else if (opActive) {
+                if (now - opSince > 1200) doneUntil = now + 2200;
+                opActive = false;
+            }
+        }
+        if (settings.fileOpBadge) {
+            if (opActive) {
+                want[kInfoOp] = std::wstring(strings.working) +
+                    (opPercent >= 0 && opPercent <= 100
+                         ? L" " + std::to_wstring(opPercent) + L"%" : L"");
+            } else if (now < doneUntil) {
+                want[kInfoOp] = strings.done;
+            }
+        }
+
+        // Drive connected / removed (reported by the overlay window).
+        if (settings.driveBadge && g_driveEventTick && now - g_driveEventTick < 2500) {
+            want[kInfoDrive] = g_driveEventKind == 1 ? strings.driveIn : strings.driveOut;
+        }
 
         // Quick info: time, date and battery.
         if (settings.quickInfo && quickMode) {
@@ -6223,6 +6382,15 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
     case WM_TIMER:
         Tick();
         return 0;
+    case WM_DEVICECHANGE:
+        if ((wParam == 0x8000 || wParam == 0x8004) && lParam) {
+            const auto* header = reinterpret_cast<const DEV_BROADCAST_HDR*>(lParam);
+            if (header->dbch_devicetype == DBT_DEVTYP_VOLUME) {
+                g_driveEventKind = wParam == 0x8000 ? 1 : 2;
+                g_driveEventTick = GetTickCount();
+            }
+        }
+        return TRUE;
     case kRefreshCursorRolesMessage:
         InitializeCursorRoleHandles();
         return 0;
