@@ -5335,7 +5335,6 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
             break;
         case kMenuMusic: {
             const bool next = !SnapshotSettings().musicReactive;
-            Wh_SetIntSetting(L"music.MusicReactive", next ? 1 : 0);
             AcquireSRWLockExclusive(&g_settingsLock);
             g_settings.musicReactive = next;
             ReleaseSRWLockExclusive(&g_settingsLock);
@@ -5343,7 +5342,6 @@ LRESULT CALLBACK OverlayProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
         }
         case kMenuSeason: {
             const bool next = SnapshotSettings().seasonTheme == kSeasonOff;
-            Wh_SetStringSetting(L"seasons.SeasonTheme", next ? L"auto" : L"off");
             AcquireSRWLockExclusive(&g_settingsLock);
             g_settings.seasonTheme = next ? kSeasonAuto : kSeasonOff;
             ReleaseSRWLockExclusive(&g_settingsLock);
