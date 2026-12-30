@@ -23,6 +23,17 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp).
 4. Enable the mod and adjust the settings.
 
+## What's new in 2.17
+
+- Fixed an Explorer crash that could happen when two installed copies of the mod were swapped, or when it was unloaded.
+- The drag badge now stays visible for the whole drag ("Dragging", or Copy/Move/Link while a key is held), also for folders and files with a hidden extension. Pressing Esc hides it.
+- The file type label now works in Explorer's details view.
+- The control name (Ctrl+Shift) now also appears when the mouse is already resting.
+- New **Tray Icon** setting: the triangular pointer (default) or the classic arrow.
+- Fewer accessibility queries to other apps: outside File Explorer they wait until the mouse slows down.
+- Steadier switching between the neon pointer and the Windows cursor when settings change.
+- Long trails are never mistaken for a fullscreen app, which would hide an auto-hide taskbar.
+
 ## What's new in 2.16
 
 - Music reaction: the pointer, glow and trail pulse with the audio that is playing (loudness only, nothing is recorded); toggle in settings or in the tray menu.
