@@ -1774,6 +1774,7 @@ Neon trails, click effects and an animated pointer that always share the same co
 ### Tray menu
 
 - Right-click the tray icon to pause the effects or to change the palette, trail, clicks, pointer size, music reaction, seasonal theme and smart helpers.
+- The menu follows the light or dark mode of Windows.
 - These choices are remembered until you change the same option in the mod settings. One menu entry undoes them all.
 - **Exit** closes the mod. If the icon does not appear, restart Explorer or sign out and back in.
 
@@ -1814,6 +1815,7 @@ Rastos neon, efeitos de clique e um ponteiro animado, sempre com as mesmas cores
 ### Menu da bandeja
 
 - Clica com o botão direito no ícone para pausar os efeitos ou mudar a paleta, o rasto, os cliques, o tamanho do ponteiro, a reação à música, o tema sazonal e as ajudas inteligentes.
+- O menu segue o modo claro ou escuro do Windows.
 - As escolhas ficam guardadas até mudares a mesma opção nas definições do mod. Uma entrada do menu anula-as todas.
 - **Sair** fecha o mod. Se o ícone não aparecer, reinicia o Explorador ou termina e volta a iniciar a sessão.
 
@@ -1854,6 +1856,7 @@ Rastros neon, efeitos de clique e um ponteiro animado, sempre com as mesmas core
 ### Menu da bandeja
 
 - Clique com o botão direito no ícone para pausar os efeitos ou mudar a paleta, o rastro, os cliques, o tamanho do ponteiro, a reação à música, o tema sazonal e as ajudas inteligentes.
+- O menu segue o modo claro ou escuro do Windows.
 - As escolhas ficam guardadas até você mudar a mesma opção nas configurações do mod. Uma entrada do menu desfaz todas elas.
 - **Sair** fecha o mod. Se o ícone não aparecer, reinicie o Explorer ou encerre e inicie a sessão.
 
@@ -1894,6 +1897,7 @@ Des traînées néon, des effets de clic et un pointeur animé, toujours aux mê
 ### Menu de la zone de notification
 
 - Faites un clic droit sur l'icône pour suspendre les effets ou changer la palette, la traînée, les clics, la taille du pointeur, la réaction à la musique, le thème saisonnier et les aides intelligentes.
+- Le menu suit le mode clair ou sombre de Windows.
 - Ces choix sont conservés jusqu'à ce que vous changiez la même option dans les paramètres du mod. Une entrée du menu les annule tous.
 - **Quitter** ferme le mod. Si l'icône n'apparaît pas, redémarrez l'Explorateur ou reconnectez-vous.
 
@@ -1934,6 +1938,7 @@ Neonspuren, Klickeffekte und ein animierter Zeiger, immer in denselben Farben. A
 ### Tray-Menü
 
 - Ein Rechtsklick auf das Symbol pausiert die Effekte oder ändert Palette, Spur, Klicks, Zeigergröße, Musikreaktion, Jahreszeiten-Thema und intelligente Helfer.
+- Das Menü folgt dem hellen oder dunklen Modus von Windows.
 - Diese Auswahl bleibt gespeichert, bis du dieselbe Option in den Mod-Einstellungen änderst. Ein Menüeintrag verwirft alle Änderungen.
 - **Beenden** schließt das Mod. Falls das Symbol fehlt, starte den Explorer neu oder melde dich ab und wieder an.
 
@@ -1974,6 +1979,7 @@ Scie neon, effetti di clic e un puntatore animato, sempre con gli stessi colori.
 ### Menu nell'area di notifica
 
 - Fai clic destro sull'icona per mettere in pausa gli effetti o cambiare tavolozza, scia, clic, dimensione del puntatore, reazione alla musica, tema stagionale e aiuti intelligenti.
+- Il menu segue la modalità chiara o scura di Windows.
 - Queste scelte restano salvate finché non cambi la stessa opzione nelle impostazioni della mod. Una voce del menu le annulla tutte.
 - **Esci** chiude la mod. Se l'icona non appare, riavvia Esplora file oppure disconnettiti e accedi di nuovo.
 
@@ -2014,6 +2020,7 @@ Rastros neón, efectos de clic y un puntero animado, siempre con los mismos colo
 ### Menú de la bandeja
 
 - Haz clic derecho en el icono para pausar los efectos o cambiar la paleta, el rastro, los clics, el tamaño del puntero, la reacción a la música, el tema estacional y las ayudas inteligentes.
+- El menú sigue el modo claro u oscuro de Windows.
 - Estas elecciones se guardan hasta que cambies la misma opción en los ajustes del mod. Una entrada del menú las deshace todas.
 - **Salir** cierra el mod. Si el icono no aparece, reinicia el Explorador o cierra e inicia sesión.
 
@@ -7011,9 +7018,58 @@ void PickTrayChoice(int choice, int value) {
     UpdateTrayIcon(settings);
 }
 
+// The taskbar is dark when Windows is in dark mode (Settings > Colors).
+bool IsTaskbarDark() {
+    DWORD light = 1;
+    DWORD size = sizeof(light);
+    RegGetValueW(HKEY_CURRENT_USER,
+                 L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                 L"SystemUsesLightTheme", RRF_RT_REG_DWORD, nullptr, &light, &size);
+    return light == 0;
+}
+
+// Gives the menus of this process (the mod's own tool process) the light or
+// dark look of the taskbar. Windows has no documented way to do this; the
+// uxtheme functions are only exported by number, with this meaning since
+// Windows 10 1903. On older versions the menu keeps its standard look.
+void ApplyMenuTheme(bool dark) {
+    using RtlGetVersion_t = LONG(WINAPI*)(OSVERSIONINFOW*);
+    using SetPreferredAppMode_t = int(WINAPI*)(int);
+    using FlushMenuThemes_t = void(WINAPI*)();
+    static SetPreferredAppMode_t setPreferredAppMode = nullptr;
+    static FlushMenuThemes_t flushMenuThemes = nullptr;
+    static bool initialized = false;
+    if (!initialized) {
+        initialized = true;
+        const auto rtlGetVersion = reinterpret_cast<RtlGetVersion_t>(
+            reinterpret_cast<void*>(GetProcAddress(
+                GetModuleHandleW(L"ntdll.dll"), "RtlGetVersion")));
+        OSVERSIONINFOW version{};
+        version.dwOSVersionInfoSize = sizeof(version);
+        if (rtlGetVersion && rtlGetVersion(&version) == 0 &&
+            version.dwBuildNumber >= 18362) {
+            if (HMODULE uxtheme = LoadLibraryExW(L"uxtheme.dll", nullptr,
+                                                 LOAD_LIBRARY_SEARCH_SYSTEM32)) {
+                setPreferredAppMode = reinterpret_cast<SetPreferredAppMode_t>(
+                    reinterpret_cast<void*>(
+                        GetProcAddress(uxtheme, MAKEINTRESOURCEA(135))));
+                flushMenuThemes = reinterpret_cast<FlushMenuThemes_t>(
+                    reinterpret_cast<void*>(
+                        GetProcAddress(uxtheme, MAKEINTRESOURCEA(136))));
+            }
+        }
+    }
+    if (!setPreferredAppMode || !flushMenuThemes) return;
+    constexpr int kForceDark = 2;
+    constexpr int kForceLight = 3;
+    setPreferredAppMode(dark ? kForceDark : kForceLight);
+    flushMenuThemes();
+}
+
 void ShowTrayMenu(HWND hwnd) {
     HMENU menu = BuildTrayMenu();
     if (!menu) return;
+    ApplyMenuTheme(IsTaskbarDark());
     POINT point{};
     GetCursorPos(&point);
     SetForegroundWindow(hwnd);

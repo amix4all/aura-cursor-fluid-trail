@@ -27,7 +27,7 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 
 ## What's new in 2.18
 
-- Bigger tray menu: color palette, trail style, trail start point, click animation, pointer size, animated pointer, music reaction, seasonal theme and smart helpers. Choices made there are remembered after a restart, and one entry undoes them all.
+- Bigger tray menu: color palette, trail style, trail start point, click animation, pointer size, animated pointer, music reaction, seasonal theme and smart helpers. Choices made there are remembered after a restart, and one entry undoes them all. The menu follows the light or dark mode of Windows.
 - New **Trail Start Point** setting, also in the tray menu: the trail now leaves the bottom of the pointer by default, so it does not cover the text you are pointing at. It can also start in the middle or at the tip.
 - Where the normal Windows cursor is shown (taskbar previews, fullscreen and administrator windows), it is now your real cursor, with its own size, smooth edges and animation, instead of a rough copy.
 - The visualizer now makes the whole outline of the pointer ripple with the music, not only its corners.
