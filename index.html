@@ -1,52 +1,335 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aura Cursor - Trails &amp; Click FX</title>
+  <meta name="description" content="A Windhawk mod for Windows: an animated neon pointer, cursor trails and click effects that share one color palette.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aura Cursor - Trails &amp; Click FX">
+  <meta property="og:description" content="An animated neon pointer, cursor trails and click effects for Windows, in one Windhawk mod.">
+  <meta property="og:url" content="https://amix4all.github.io/aura-cursor-fluid-trail/">
+  <meta property="og:image" content="https://amix4all.github.io/aura-cursor-fluid-trail/aura-cursor-fluid-trail/demo_cursor.gif">
   <style>
-    :root { color-scheme: dark; font-family: Segoe UI, Arial, sans-serif; }
-    body { margin: 0; background: #090914; color: #f7f7ff; }
-    main { max-width: 860px; margin: auto; padding: 64px 24px; }
-    h1 { color: #ff40bf; font-size: clamp(40px, 8vw, 72px); margin-bottom: 12px; }
-    .subtitle { color: #c8c8dd; font-size: 20px; }
-    .card { background: #151528; border: 1px solid #822dff; border-radius: 16px; padding: 24px; margin: 28px 0; }
-    a { color: #ff40bf; }
-    code { background: #25253c; padding: 3px 6px; border-radius: 5px; }
+    :root {
+      color-scheme: dark;
+      --a: #ff2bd6; --b: #7b2fff; --c: #00e5ff;
+      --bg: #090914; --panel: #11111f; --line: #2a2a42;
+      --text: #f4f4fb; --muted: #b4b4ca;
+      --display: Bahnschrift, "DIN Alternate", "Segoe UI", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    * { box-sizing: border-box; }
+    html[lang="en"] .pt, html[lang="pt-PT"] .en { display: none; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--a); text-underline-offset: 3px; transition: color .3s; }
+    :focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.12; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(3rem, 7vw, 5rem); letter-spacing: -.02em; color: var(--a); transition: color .3s; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    h3 { font-size: 1.15rem; }
+    p { margin: 0; max-width: 62ch; }
+    ul, ol { margin: 0; }
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .lead { color: var(--muted); margin-top: 12px; }
+
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+    .lang { display: flex; gap: 4px; }
+    .lang button { font: inherit; min-height: 40px; padding: 0 14px; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 8px; cursor: pointer; }
+    .lang button:hover { color: var(--text); }
+    .lang button[aria-pressed="true"] { color: var(--text); border-color: var(--line); background: var(--panel); }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 72px; }
+    .hero p { font-size: 1.2rem; margin-top: 20px; }
+    .hero img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--panel); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 32px; }
+    .button { background: var(--a); color: #090914; font-weight: 600; text-decoration: none; padding: 12px 22px; border-radius: 8px; transition: background .3s; }
+    .button:hover { background: color-mix(in srgb, var(--a) 82%, white); }
+
+    .palettes { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 28px; }
+    .palette { font: inherit; color: var(--text); text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 14px; cursor: pointer; }
+    .palette:hover { border-color: var(--muted); }
+    .palette[aria-pressed="true"] { border-color: var(--a); }
+    .stroke { display: flex; align-items: flex-start; height: 40px; margin-bottom: 10px; }
+    .stroke i { flex: 1; height: 12px; margin-top: 1px; border-radius: 6px; background: linear-gradient(90deg, transparent, var(--c) 35%, var(--b) 68%, var(--a)); filter: blur(2px); }
+    .stroke svg { width: 28px; height: 32px; flex: none; margin-left: -4px; overflow: visible; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; margin-top: 32px; }
+    .names { list-style: none; padding: 0; margin-top: 14px; columns: 2; column-gap: 24px; }
+    .names li { padding: 5px 0; break-inside: avoid; }
+    .two p { color: var(--muted); margin-top: 10px; }
+
+    dl { margin: 28px 0 0; }
+    dl div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid var(--line); }
+    dt { font-weight: 600; }
+    dd { margin: 0; color: var(--muted); max-width: 66ch; }
+
+    .steps { padding-left: 1.4em; margin-top: 24px; }
+    .steps li { padding: 6px 0 6px 6px; max-width: 62ch; }
+    .steps li::marker { color: var(--a); font-weight: 600; }
+
+    .news { padding-left: 1.2em; margin-top: 16px; }
+    .news li { padding: 4px 0; max-width: 70ch; }
+    details { border-top: 1px solid var(--line); margin-top: 28px; }
+    details + details { margin-top: 0; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+    details p { color: var(--muted); padding-bottom: 18px; max-width: 70ch; }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding: 28px 0 48px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 16px; padding-bottom: 48px; }
+      .two { grid-template-columns: minmax(0, 1fr); }
+      dl div { grid-template-columns: minmax(0, 1fr); }
+      section { padding: 44px 0; }
+    }
+    @media (max-width: 480px) { .palettes { grid-template-columns: 1fr 1fr; } .palette { padding: 14px 12px 12px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
+  <header>
+    <div class="wrap">
+      <a href="https://github.com/amix4all/aura-cursor-fluid-trail">GitHub</a>
+      <div class="lang" role="group" aria-label="Language / Idioma">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="pt-PT" lang="pt-PT" aria-pressed="false">Português</button>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>Aura Cursor</h1>
-    <p class="subtitle">Trails &amp; Click FX para Windows via Windhawk</p>
-    <div class="card">
-      <h2>Instalação</h2>
-      <ol>
-        <li>Instale o <a href="https://windhawk.net/">Windhawk</a>.</li>
-        <li>Abra o editor de mods do Windhawk.</li>
-        <li>Use o conteúdo de <code>aura-cursor-fluid-trail.cpp</code>.</li>
-        <li>Ative o mod e personalize as configurações.</li>
-      </ol>
-      <p><a href="./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp">Abrir o script do mod</a></p>
+    <div class="wrap hero">
+      <div>
+        <h1>Aura Cursor</h1>
+        <p class="en">A neon pointer, cursor trails and click effects for Windows, all in the same colors. It can even vibrate with your music. It is a free, open-source mod for Windhawk.</p>
+        <p class="pt">Um ponteiro neon, rastos e efeitos de clique para o Windows, sempre nas mesmas cores. Até pode vibrar com a tua música. É um mod gratuito e de código aberto para o Windhawk.</p>
+        <div class="actions">
+          <a class="button" href="#install"><span class="en">Install the mod</span><span class="pt">Instalar o mod</span></a>
+          <a href="#news"><span class="en">What's new in 2.18</span><span class="pt">Novidades da 2.18</span></a>
+        </div>
+      </div>
+      <img src="aura-cursor-fluid-trail/demo_cursor.gif" onerror="this.onerror=null;this.src='demo_cursor.gif'" width="700" height="380" alt="Aura Cursor demo: a neon pointer with trails and click effects in four palettes, a folder being dragged with a Copy badge, and the pointer vibrating with music">
     </div>
-    <div class="card">
-      <h2>Recursos</h2>
-      <p>Rastros neon personalizáveis, estilos de partículas, efeitos de clique, ponteiros animados e suporte a português brasileiro.</p>
-    </div>
-    <div class="card">
-      <h2>Novidades</h2>
-      <ul>
-        <li><strong>2.17:</strong> corrigida uma falha do Explorer ao trocar entre cópias do mod; aviso de arrastar visível durante todo o arrasto, também com pastas; etiqueta do tipo de ficheiro na vista de detalhes; ícone da bandeja triangular ou em seta; menos consultas a outras apps.</li>
-        <li><strong>2.16:</strong> reação à música, etiqueta com a extensão do ficheiro, aviso de Caps Lock, abanar para encontrar, temas sazonais e festivos (4 estações, Natal, Halloween, etc.), novo ícone neon na bandeja e definições organizadas em secções.</li>
-        <li><strong>2.15:</strong> o mod passou a correr no seu próprio processo (tool mod do Windhawk); o Explorer só aloja uma pequena janela. Sair pela bandeja, desativar o mod ou terminar o processo devolve sempre os cursores do Windows.</li>
-        <li><strong>2.14:</strong> o mod carrega só no Explorer e deixa em paz os cursores próprios dos aplicativos; sair pela bandeja ou reiniciar o Explorer devolve sempre os cursores do Windows.</li>
-        <li><strong>2.13:</strong> opção <code>Paleta de cores</code> com 7 paletas neon prontas (Darkwave, Synthwave, Cyberpunk, Vaporwave, Aurora, Fogo neon, Gelo fantasma) ou cores personalizadas.</li>
-        <li>Paleta padrão neon darkwave: magenta, ultravioleta e ciano.</li>
-        <li>Ponteiro com contorno e degradê rotativo volta a ser transparente (nova opção <code>Preenchimento do ponteiro</code>).</li>
-        <li>O cursor não some mais nas pré-visualizações da barra de tarefas e do Alt+Tab.</li>
-        <li>Pausa automática em jogos e aplicativos em tela cheia.</li>
-      </ul>
-    </div>
+
+    <section>
+      <div class="wrap">
+        <h2><span class="en">Pick a palette</span><span class="pt">Escolhe uma paleta</span></h2>
+        <p class="lead en">The pointer, the trail and the clicks always share three colors. Choose one of the seven palettes to see it on this page, or set your own colors in the mod.</p>
+        <p class="lead pt">O ponteiro, o rasto e os cliques partilham sempre três cores. Escolhe uma das sete paletas para a veres nesta página, ou define as tuas cores no mod.</p>
+        <div class="palettes" id="palettes"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2><span class="en">Trails, clicks and pointer</span><span class="pt">Rastos, cliques e ponteiro</span></h2>
+        <div class="two">
+          <div>
+            <h3><span class="en">8 trail styles</span><span class="pt">8 estilos de rasto</span></h3>
+            <ul class="names en"><li>Neon Fluid</li><li>Snowflakes</li><li>Ember Sparks</li><li>Butterfly Flutter</li><li>Twinkling Stars</li><li>Bubbles</li><li>Drifting Leaves</li><li>Floating Hearts</li></ul>
+            <ul class="names pt"><li>Neon fluido</li><li>Flocos de neve</li><li>Rasto de brasas</li><li>Borboletas esvoaçantes</li><li>Estrelas cintilantes</li><li>Bolhas</li><li>Folhas à deriva</li><li>Corações flutuantes</li></ul>
+            <p class="en">The start point, density, size, lifetime, glow, brightness and motion are adjustable.</p>
+            <p class="pt">Podes ajustar o ponto de início, a densidade, o tamanho, a duração, o brilho, a intensidade e o movimento.</p>
+          </div>
+          <div>
+            <h3><span class="en">9 click animations</span><span class="pt">9 animações de clique</span></h3>
+            <ul class="names en"><li>Pulse Burst</li><li>Orbiting Orbs</li><li>Particle Burst</li><li>Radial Burst</li><li>Rocket Fireworks</li><li>Energy Arcs</li><li>Double Shockwave</li><li>Starburst</li><li>Triple Rings</li></ul>
+            <ul class="names pt"><li>Pulso expansivo</li><li>Orbes em órbita</li><li>Explosão de partículas</li><li>Expansão radial</li><li>Foguetes e fogo de artifício</li><li>Arcos de energia</li><li>Dupla onda de choque</li><li>Explosão estelar</li><li>Três anéis</li></ul>
+            <p class="en">The left, middle and right buttons can each have their own.</p>
+            <p class="pt">Os botões esquerdo, do meio e direito podem ter cada um a sua.</p>
+          </div>
+          <div>
+            <h3><span class="en">A pointer that follows what you do</span><span class="pt">Um ponteiro que acompanha o que fazes</span></h3>
+            <p class="en">The arrow, link hand, text beam, busy spinner, crosshair and resize arrows each have their own neon shape and animation.</p>
+            <p class="pt">A seta, a mão das ligações, o cursor de texto, o indicador de espera, a mira e as setas de redimensionar têm cada um a sua forma e animação neon.</p>
+          </div>
+          <div>
+            <h3><span class="en">Two designs</span><span class="pt">Dois estilos</span></h3>
+            <p class="en">Galaxy Neon is the default and Classic Aura keeps the original look. Both can add orbiting particles, energy rings or a rotating gradient.</p>
+            <p class="pt">O Galaxy Neon é o predefinido e o Aura clássico mantém o aspeto original. Ambos aceitam partículas em órbita, anéis de energia ou um degradé rotativo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2><span class="en">Optional extras</span><span class="pt">Extras opcionais</span></h2>
+        <p class="lead en">All of them are off until you turn them on in the settings.</p>
+        <p class="lead pt">Estão todos desligados até os ativares nas definições.</p>
+        <dl>
+          <div>
+            <dt><span class="en">Music reaction</span><span class="pt">Reação à música</span></dt>
+            <dd class="en">The pointer vibrates with the music: its whole outline ripples like an audio spectrum, from bass to treble, while the glow and trail pulse with the beat. Use one effect or both, and set the strength. Audio is analyzed in memory and is never recorded or sent.</dd>
+            <dd class="pt">O ponteiro vibra com a música: todo o contorno ondula como um espetro de áudio, dos graves aos agudos, enquanto o brilho e o rasto pulsam com a batida. Podes usar um dos efeitos ou os dois, e ajustar a força. O áudio é analisado em memória e nunca é gravado nem enviado.</dd>
+          </div>
+          <div>
+            <dt><span class="en">Seasonal themes</span><span class="pt">Temas sazonais</span></dt>
+            <dd class="en">Four seasons and six festive themes, such as Halloween and Christmas. Automatic mode follows the date.</dd>
+            <dd class="pt">Quatro estações e seis temas festivos, como o Halloween e o Natal. O modo automático segue a data.</dd>
+          </div>
+          <div>
+            <dt><span class="en">Files</span><span class="pt">Ficheiros</span></dt>
+            <dd class="en">See the file type next to the pointer, whether a drag will copy, move or link, and the progress of file operations.</dd>
+            <dd class="pt">Vê o tipo de ficheiro junto ao ponteiro, se ao arrastar vais copiar, mover ou criar um atalho, e o progresso das operações.</dd>
+          </div>
+          <div>
+            <dt><span class="en">Quick tools</span><span class="pt">Ferramentas rápidas</span></dt>
+            <dd class="en">Shake the mouse to find the pointer, pick a color from the screen, start a focus timer, or check the time, date and battery.</dd>
+            <dd class="pt">Abana o rato para encontrares o ponteiro, copia uma cor do ecrã, inicia um temporizador de foco ou vê a hora, a data e a bateria.</dd>
+          </div>
+          <div>
+            <dt><span class="en">System hints</span><span class="pt">Avisos do sistema</span></dt>
+            <dd class="en">Caps Lock, keyboard language, volume, network, battery, drives, notifications, and microphone or camera in use.</dd>
+            <dd class="pt">Caps Lock, idioma do teclado, volume, rede, bateria, unidades, notificações e microfone ou câmara em uso.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2><span class="en">Stays out of the way</span><span class="pt">Não atrapalha</span></h2>
+        <ul class="news en">
+          <li>Your Windows cursors come back when you exit or disable the mod.</li>
+          <li>Effects pause in fullscreen games and presentations.</li>
+          <li>The normal cursor is used over taskbar and Alt+Tab previews.</li>
+          <li>You can pause everything, or change the look, from the tray icon.</li>
+        </ul>
+        <ul class="news pt">
+          <li>Os cursores do Windows voltam quando sais do mod ou o desativas.</li>
+          <li>Os efeitos param em jogos e apresentações em ecrã inteiro.</li>
+          <li>O cursor normal é usado nas pré-visualizações da barra de tarefas e do Alt+Tab.</li>
+          <li>Podes pausar tudo, ou mudar o aspeto, a partir do ícone da bandeja.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2><span class="en">Install</span><span class="pt">Instalar</span></h2>
+        <ol class="steps en">
+          <li>Install <a href="https://windhawk.net/">Windhawk</a>.</li>
+          <li>Open the <a href="https://github.com/amix4all/aura-cursor-fluid-trail/blob/master/aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp">mod's source code</a> and copy all of it.</li>
+          <li>In Windhawk, create a new mod and replace its content with the code you copied.</li>
+          <li>Compile the mod, enable it and choose your settings.</li>
+        </ol>
+        <ol class="steps pt">
+          <li>Instala o <a href="https://windhawk.net/">Windhawk</a>.</li>
+          <li>Abre o <a href="https://github.com/amix4all/aura-cursor-fluid-trail/blob/master/aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp">código do mod</a> e copia-o todo.</li>
+          <li>No Windhawk, cria um mod novo e substitui o conteúdo pelo código que copiaste.</li>
+          <li>Compila o mod, ativa-o e escolhe as tuas definições.</li>
+        </ol>
+        <p class="lead en">The settings are available in English, Portuguese (Portugal and Brazil), French, German, Italian and Spanish.</p>
+        <p class="lead pt">As definições estão disponíveis em inglês, português (Portugal e Brasil), francês, alemão, italiano e espanhol.</p>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="wrap">
+        <h2><span class="en">What's new in 2.18</span><span class="pt">Novidades da 2.18</span></h2>
+        <ul class="news en">
+          <li>The tray menu now changes the palette, trail, clicks, pointer size, music reaction, seasonal theme and smart helpers. Your choices are remembered after a restart.</li>
+          <li>The trail now starts at the bottom of the pointer, so it does not cover the text you are pointing at. You can move it to the middle or the tip, in the settings or the tray menu.</li>
+          <li>Over taskbar previews, fullscreen apps and administrator windows you now see your real Windows cursor, not a rough copy of it.</li>
+          <li>The whole outline of the pointer ripples with the music, not only its corners.</li>
+        </ul>
+        <ul class="news pt">
+          <li>O menu da bandeja muda agora a paleta, o rasto, os cliques, o tamanho do ponteiro, a reação à música, o tema sazonal e as ajudas inteligentes. As escolhas ficam guardadas ao reiniciar.</li>
+          <li>O rasto começa agora na parte de baixo do ponteiro e não tapa o texto para onde apontas. Podes passá-lo para o meio ou para a ponta, nas definições ou no menu da bandeja.</li>
+          <li>Nas pré-visualizações da barra de tarefas, em ecrã inteiro e nas janelas de administrador aparece agora o teu cursor verdadeiro do Windows, e não uma cópia tosca.</li>
+          <li>Todo o contorno do ponteiro ondula com a música, e não só os cantos.</li>
+        </ul>
+
+        <details>
+          <summary>2.17</summary>
+          <p class="en">Fixed an Explorer crash when switching between two copies of the mod. The drag badge stays visible for the whole drag, the file type label works in details view, the tray icon can be a triangle or an arrow, and other apps are queried less often.</p>
+          <p class="pt">Corrigida uma falha do Explorador ao trocar entre duas cópias do mod. O aviso de arrastar fica visível durante todo o arrasto, a etiqueta do tipo de ficheiro funciona na vista de detalhes, o ícone da bandeja pode ser um triângulo ou uma seta e há menos consultas a outras aplicações.</p>
+        </details>
+        <details>
+          <summary>2.16</summary>
+          <p class="en">Music reaction, file type label, Caps Lock badge, shake to find, seasonal and festive themes, info badges, a neon tray icon, and settings grouped into sections.</p>
+          <p class="pt">Reação à música, etiqueta do tipo de ficheiro, aviso de Caps Lock, abanar para encontrar, temas sazonais e festivos, avisos informativos, ícone neon na bandeja e definições organizadas em secções.</p>
+        </details>
+        <details>
+          <summary>2.15</summary>
+          <p class="en">The mod runs in its own process and Explorer only hosts one small window. Exiting, disabling or ending the process gives the Windows cursors back.</p>
+          <p class="pt">O mod corre no seu próprio processo e o Explorador só aloja uma pequena janela. Sair, desativar ou terminar o processo devolve os cursores do Windows.</p>
+        </details>
+        <details>
+          <summary>2.14</summary>
+          <p class="en">Cursors that apps draw themselves are left alone, and the tray icon returns after Explorer restarts.</p>
+          <p class="pt">Os cursores desenhados pelas próprias aplicações ficam como estão, e o ícone da bandeja volta depois de o Explorador reiniciar.</p>
+        </details>
+        <details>
+          <summary>2.13</summary>
+          <p class="en">Seven ready-made neon palettes, plus custom colors.</p>
+          <p class="pt">Sete paletas neon prontas a usar, além das cores personalizadas.</p>
+        </details>
+        <details>
+          <summary>2.12</summary>
+          <p class="en">Darkwave default colors, a transparent pointer with a fill option, the normal cursor over previews, and automatic pause in fullscreen.</p>
+          <p class="pt">Cores Darkwave por omissão, ponteiro transparente com opção de preenchimento, cursor normal nas pré-visualizações e pausa automática em ecrã inteiro.</p>
+        </details>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span><span class="en">Made by</span><span class="pt">Criado por</span> <a href="https://github.com/amix4all">AMIX4ALL</a></span>
+      <span><span class="en">MIT license</span><span class="pt">Licença MIT</span></span>
+      <a href="https://github.com/amix4all/aura-cursor-fluid-trail/issues"><span class="en">Report a problem</span><span class="pt">Comunicar um problema</span></a>
+    </div>
+  </footer>
+
+  <script>
+    // Same colors as kColorPresets in the mod: primary, secondary, tertiary.
+    const presets = [
+      ['Darkwave Neon', 'Neon Darkwave', '#ff2bd6', '#7b2fff', '#00e5ff'],
+      ['Synthwave Sunset', 'Synthwave pôr do sol', '#ff2bd6', '#ff8a00', '#00e5ff'],
+      ['Cyberpunk', 'Cyberpunk', '#fcee0a', '#ff2a6d', '#05d9e8'],
+      ['Vaporwave', 'Vaporwave', '#ff71ce', '#b967ff', '#01cdfe'],
+      ['Aurora', 'Aurora', '#39ff14', '#00e5ff', '#7b2fff'],
+      ['Neon Fire', 'Fogo neon', '#ff3b30', '#ff2bd6', '#ffc400'],
+      ['Ghost Ice', 'Gelo fantasma', '#e0fbff', '#00b8ff', '#7b2fff']
+    ];
+    const root = document.documentElement;
+    const setColors = (el, p) => ['--a', '--b', '--c'].forEach((name, i) => el.style.setProperty(name, p[i + 2]));
+
+    const list = document.getElementById('palettes');
+    presets.forEach((p, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'palette';
+      button.setAttribute('aria-pressed', i === 0);
+      setColors(button, p);
+      button.innerHTML = '<span class="stroke" aria-hidden="true"><i></i><svg viewBox="0 0 28 32"><path d="M2 5 3.4 25Q3.7 30 8 27.5L22.5 19Q26 16.5 22.5 14.5L7 3Q2 0 2 5Z" fill="#090914" stroke="' + p[2] + '" stroke-width="2.4" stroke-linejoin="round"/></svg></span>' +
+        '<span class="en">' + p[0] + '</span><span class="pt">' + p[1] + '</span>';
+      button.addEventListener('click', () => {
+        setColors(root, p);
+        list.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === button));
+      });
+      list.append(button);
+    });
+
+    const langButtons = document.querySelectorAll('[data-lang]');
+    function setLang(lang) {
+      root.lang = lang;
+      langButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    }
+    langButtons.forEach(b => b.addEventListener('click', () => {
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('aura-lang', b.dataset.lang); } catch {}
+    }));
+    let saved = null;
+    try { saved = localStorage.getItem('aura-lang'); } catch {}
+    setLang(saved || (/^pt/i.test(navigator.language) ? 'pt-PT' : 'en'));
+  </script>
 </body>
 </html>

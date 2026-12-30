@@ -4,6 +4,8 @@ A customizable Windhawk mod that adds animated cursor trails, procedural click e
 
 Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 
+![Aura Cursor demo: neon trails, click effects, drag badge and music reaction](https://raw.githubusercontent.com/amix4all/aura-cursor-fluid-trail/master/aura-cursor-fluid-trail/demo_cursor.gif)
+
 ## Features
 
 - Customizable three-color neon trails
@@ -22,6 +24,13 @@ Public page: https://amix4all.github.io/aura-cursor-fluid-trail/
 2. Open the Windhawk mod editor.
 3. Install the contents of [`aura-cursor-fluid-trail.cpp`](./aura-cursor-fluid-trail/aura-cursor-fluid-trail.cpp).
 4. Enable the mod and adjust the settings.
+
+## What's new in 2.18
+
+- Bigger tray menu: color palette, trail style, trail start point, click animation, pointer size, animated pointer, music reaction, seasonal theme and smart helpers. Choices made there are remembered after a restart, and one entry undoes them all.
+- New **Trail Start Point** setting, also in the tray menu: the trail now leaves the bottom of the pointer by default, so it does not cover the text you are pointing at. It can also start in the middle or at the tip.
+- Where the normal Windows cursor is shown (taskbar previews, fullscreen and administrator windows), it is now your real cursor, with its own size, smooth edges and animation, instead of a rough copy.
+- The visualizer now makes the whole outline of the pointer ripple with the music, not only its corners.
 
 ## What's new in 2.17
 
